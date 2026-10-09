@@ -27,6 +27,10 @@ title: 經驗時間計算器
 {{ site.data._exps.s5 | jsonify }}
 {% endcapture %}
 
+{% capture s6_exp_data %}
+{{ site.data._exps.s6 | jsonify }}
+{% endcapture %}
+
 <link rel="stylesheet" href="{{ '/assets/css/calculator-common.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/exp-calculator.css' | relative_url }}">
 
@@ -222,7 +226,8 @@ title: 經驗時間計算器
       s2: {{ s2_exp_data }},
       s3: {{ s3_exp_data }},
       s4: {{ s4_exp_data }},
-      s5: {{ s5_exp_data }}
+      s5: {{ s5_exp_data }},
+      s6: {{ s6_exp_data }}
     }
   };
 </script>

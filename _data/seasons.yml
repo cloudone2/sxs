@@ -1,4 +1,4 @@
-current_season: s5
+current_season: s6
 
 # 建議在 _season.yml 添加常數配置
 constants:
@@ -100,6 +100,28 @@ seasons:
     star_start: 150
     theme_color: '#25358d'
     theme_gradient: 'linear-gradient(135deg, #25358d 0%, #75222c 100%)'
+    total_day: 115
+    bond_adventure:
+      bond_adventure_enabled: true
+      rewards:
+        - type: "premium"
+          amount: 160
+
+  - id: 's6'
+    title: 'S6: 閃耀羈絆'
+    season_number: 6
+    release_date: 2026-10-02
+    fixed_level: 250
+    fixed_relics_level: 25
+    score_level: 100
+    score_div: 2.6
+    score_gear: 20
+    score_skill: 6
+    score_relics: 35
+    score_pet: 12
+    star_start: 200
+    theme_color: '#6EB6F5'
+    theme_gradient: 'linear-gradient(180deg, #74BAFB 0%, #5B9CF6 50%, #4B86E8 100%);'
     total_day: 115
     bond_adventure:
       bond_adventure_enabled: true
