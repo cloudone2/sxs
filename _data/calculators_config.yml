@@ -62,6 +62,9 @@ upgrade:
   debounce_ms: 150
   default_release_time: "08:00:00"
   bond_adventure_daily_claims: 4
+  daily_mission_tools:
+    per_day: 5
+    default_enabled: true
   max_numeric_input: 999999999
   resources:
     - key: gold

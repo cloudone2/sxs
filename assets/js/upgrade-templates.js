@@ -174,20 +174,28 @@
         const rows = (config.resources || []).map((res) => {
             const cart = production.cart[res.key] || 0;
             const sr = production.secretRealm[res.key] || 0;
+            const dailyMission = production.dailyMissionTools?.[res.key] || 0;
             const stam = production.staminaUsage[res.key] || 0;
             const bond = production.bondAdventure[res.key] || 0;
-            const total = cart + sr + stam + bond;
+            const total = cart + sr + dailyMission + stam + bond;
             return `
                 <tr>
                     <td><span class="me-1">${res.icon}</span><strong>${res.name_zh}</strong></td>
                     <td class="text-end tabular-nums">${u.formatNumber(cart)}</td>
                     <td class="text-end tabular-nums">${u.formatNumber(sr)}</td>
+                    <td class="text-end tabular-nums">${u.formatNumber(dailyMission)}</td>
                     <td class="text-end tabular-nums">${u.formatNumber(stam)}</td>
                     <td class="text-end tabular-nums">${u.formatNumber(bond)}</td>
                     <td class="text-end tabular-nums fw-bold text-primary">${u.formatNumber(total)}</td>
                 </tr>
             `;
         }).join('');
+
+        const hasDailyMissionTools = Object.values(production.dailyMissionTools || {}).some((v) => v > 0);
+        const toolsPerDay = Number(config.daily_mission_tools?.per_day) || 5;
+        const dailyMissionHint = hasDailyMissionTools
+            ? `<span class="badge bg-info-subtle text-info-emphasis ms-2">每日任務 +${toolsPerDay} 工具/日 × ${stamina.remainingDays} 天</span>`
+            : '';
 
         const staminaHint = staminaRes
             ? `<div class="alert alert-info py-2 px-3 small mb-3">
@@ -205,7 +213,7 @@
         card.innerHTML = `
             <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <h5><i class="fas fa-industry me-2"></i>未來總產出摘要</h5>
-                <div class="small opacity-90">推車掛機 ${u.formatNumber(totalHours)} 小時${bondHint}</div>
+                <div class="small opacity-90">推車掛機 ${u.formatNumber(totalHours)} 小時${dailyMissionHint}${bondHint}</div>
             </div>
             <div class="card-body">
                 ${staminaHint}
@@ -216,6 +224,7 @@
                                 <th>資源</th>
                                 <th class="text-end">推車掛機</th>
                                 <th class="text-end">秘境工具</th>
+                                <th class="text-end">每日任務</th>
                                 <th class="text-end">體力刷取</th>
                                 <th class="text-end">羈絆冒險</th>
                                 <th class="text-end">總產出</th>

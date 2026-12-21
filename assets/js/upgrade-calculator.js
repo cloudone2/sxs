@@ -75,6 +75,7 @@
             endDate,
             currentDate,
             buyDailyDeal,
+            completeDailyMissions,
             selectedStaminaResource,
             cartInputs,
             secretRealmTools,
@@ -117,13 +118,23 @@
             cart[res.key] = hourly * totalHours * mult;
         });
 
-        // 2. Secret realm tool production
+        // 2. Secret realm tool production (held tools)
         const secretRealm = {};
         resourceKeys.forEach((k) => { secretRealm[k] = 0; });
         (upgradeData?.secret_realm?.resources || []).forEach((res) => {
             const count = Math.max(0, Number(secretRealmTools?.[res.key]) || 0);
             secretRealm[res.key] = count * (Number(res.value) || 0);
         });
+
+        // 2b. Daily mission secret realm tools production
+        const dailyMissionTools = {};
+        resourceKeys.forEach((k) => { dailyMissionTools[k] = 0; });
+        const toolsPerDay = Number(config?.daily_mission_tools?.per_day) || 5;
+        if (completeDailyMissions && stamina.remainingDays > 0 && toolsPerDay > 0) {
+            (upgradeData?.secret_realm?.resources || []).forEach((res) => {
+                dailyMissionTools[res.key] = stamina.remainingDays * toolsPerDay * (Number(res.value) || 0);
+            });
+        }
 
         // 3. Bond adventure production
         const bondAdventure = {};
@@ -149,7 +160,7 @@
             }
         }
 
-        const production = { cart, secretRealm, bondAdventure, staminaUsage };
+        const production = { cart, secretRealm, dailyMissionTools, bondAdventure, staminaUsage };
 
         // 5. Current stock (converted)
         const currentStock = {};
@@ -196,7 +207,7 @@
         // 7. Resource comparison
         const comparison = {};
         resourceKeys.forEach((rk) => {
-            const produced = (cart[rk] || 0) + (secretRealm[rk] || 0) + (staminaUsage[rk] || 0) + (bondAdventure[rk] || 0);
+            const produced = (cart[rk] || 0) + (secretRealm[rk] || 0) + (dailyMissionTools[rk] || 0) + (staminaUsage[rk] || 0) + (bondAdventure[rk] || 0);
             const stock = currentStock[rk] || 0;
             const needed = upgradeNeeds[rk] || 0;
             const balance = produced + stock - needed;
@@ -360,6 +371,15 @@
         }
 
         // 2. Secret realm tools
+        const dailyMissionLabel = document.getElementById('completeDailyMissionsLabel');
+        if (dailyMissionLabel) {
+            const toolNames = (currentUpgradeData.secret_realm?.resources || []).map((r) => r.tool_name_zh).filter(Boolean);
+            const perDay = Number(cfg.daily_mission_tools?.per_day) || 5;
+            if (toolNames.length) {
+                dailyMissionLabel.textContent = `每日完成所有任務（獲得${toolNames.join('、')} 各 ${perDay} 個）`;
+            }
+        }
+
         const toolsWrap = document.getElementById('secretRealmTools');
         if (toolsWrap) {
             toolsWrap.innerHTML = (currentUpgradeData.secret_realm?.resources || []).map((res) => `
@@ -558,6 +578,7 @@
             endDateStr: document.getElementById('endDate')?.value || '',
             currentDateStr: document.getElementById('currentDate')?.value || '',
             buyDailyDeal: Boolean(document.getElementById('buyDailyDeal')?.checked),
+            completeDailyMissions: Boolean(document.getElementById('completeDailyMissions')?.checked),
             selectedStaminaResource,
             cartInputs,
             secretRealmTools,
@@ -599,6 +620,12 @@
             }
             if (saved.buyDailyDeal !== undefined) {
                 document.getElementById('buyDailyDeal').checked = Boolean(saved.buyDailyDeal);
+            }
+            const dailyMissionsInput = document.getElementById('completeDailyMissions');
+            if (dailyMissionsInput) {
+                dailyMissionsInput.checked = saved.completeDailyMissions !== undefined
+                    ? Boolean(saved.completeDailyMissions)
+                    : Boolean(cfg.daily_mission_tools?.default_enabled);
             }
             if (saved.selectedStaminaResource) {
                 selectStaminaResource(saved.selectedStaminaResource);
@@ -709,6 +736,7 @@
             endDate,
             currentDate,
             buyDailyDeal: inputs.buyDailyDeal,
+            completeDailyMissions: inputs.completeDailyMissions,
             selectedStaminaResource: inputs.selectedStaminaResource,
             cartInputs: inputs.cartInputs,
             secretRealmTools: inputs.secretRealmTools,
@@ -837,6 +865,10 @@
             }
             selectedStaminaResource = null;
             document.getElementById('buyDailyDeal').checked = false;
+            const dailyMissionsInput = document.getElementById('completeDailyMissions');
+            if (dailyMissionsInput) {
+                dailyMissionsInput.checked = Boolean(cfg.daily_mission_tools?.default_enabled);
+            }
             handleSeasonChange();
             window.AppShared?.UI.toast('已重置所有設定', 'success');
         });

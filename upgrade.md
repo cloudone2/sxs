@@ -7,6 +7,7 @@ description: "計算賽季內的資源產出與升級需求"
 <link rel="stylesheet" href="{{ '/assets/css/upgrade-calculator.css' | relative_url }}">
 
 {% assign constants = site.data.seasons.constants %}
+{% assign upgrade_cfg = site.data.calculators_config.upgrade %}
 
 <section class="calculator-shell upgrade-calculator" id="container-upgrade">
   <!-- Compact Hero & Toolbar -->
@@ -63,12 +64,26 @@ description: "計算賽季內的資源產出與升級需求"
                 <label for="endDate" class="form-label">賽季結束日期時間</label>
                 <input type="datetime-local" class="form-control" id="endDate">
               </div>
-              <div class="col-12">
-                <div class="daily-deal-toggle">
+              <div class="col-md-6">
+                <div class="daily-deal-toggle h-100 d-flex align-items-center">
                   <div class="form-check form-switch mb-0">
                     <input class="form-check-input" type="checkbox" role="switch" id="buyDailyDeal">
                     <label class="form-check-label fw-semibold" for="buyDailyDeal">
                       購買每日特惠（+{{ constants.daily_deal_stamina }} 體力 / {{ constants.daily_deal_voucher }} 代金券）
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="daily-deal-toggle h-100 d-flex align-items-center">
+                  <div class="form-check form-switch mb-0">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           role="switch"
+                           id="completeDailyMissions"
+                           {% if upgrade_cfg.daily_mission_tools.default_enabled %}checked{% endif %}>
+                    <label class="form-check-label fw-semibold" for="completeDailyMissions" id="completeDailyMissionsLabel">
+                      每日完成所有任務（獲得金礦鎬、鐵礦錘、砂礦鏟、拳套 各 {{ upgrade_cfg.daily_mission_tools.per_day }} 個）
                     </label>
                   </div>
                 </div>
