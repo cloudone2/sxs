@@ -128,3 +128,24 @@ seasons:
       rewards:
         - type: "premium"
           amount: 160
+  - id: 's7'
+    title: 'S7: 末日曙光'
+    season_number: 7
+    release_date: 2027-01-25
+    fixed_level: 280
+    fixed_relics_level: 28
+    score_level: 100
+    score_div: 1.7
+    score_gear: 20
+    score_skill: 6
+    score_relics: 32
+    score_pet: 12
+    star_start: 300
+    theme_color: '#526ED2'
+    theme_gradient: 'linear-gradient(135deg, #211447 0%, #526ED2 50%, #9BE9F7 100%)'
+    total_day: 115
+    bond_adventure:
+      bond_adventure_enabled: true
+      rewards:
+        - type: "premium"
+          amount: 160
