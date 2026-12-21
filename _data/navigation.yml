@@ -1,0 +1,54 @@
+brand:
+  title: 杖劍傳説
+  subtitle: 遊戲工具箱
+  icon: fas fa-wand-sparkles
+  url: /
+
+primary:
+  - id: star
+    title: 原初之星計算器
+    short_title: 原初之星
+    url: /
+    match_urls:
+      - /
+      - /index.html
+    icon: fas fa-star
+  - id: upgrade
+    title: 資源升級計算器
+    short_title: 資源升級
+    url: /upgrade
+    match_urls:
+      - /upgrade
+      - /upgrade.html
+      - /upgrade/
+    icon: fa-brands fa-sourcetree
+  - id: skills
+    title: 技能升級計算器
+    short_title: 技能升級
+    url: /skills
+    match_urls:
+      - /skills
+      - /skills.html
+      - /skills/
+    icon: fas fa-graduation-cap
+  - id: exp
+    title: 經驗時間計算器
+    short_title: 經驗時間
+    url: /exp
+    match_urls:
+      - /exp
+      - /exp.html
+      - /exp/
+    icon: fas fa-clock
+
+external_label: 資料庫
+external_icon: fas fa-book-open
+external:
+  - id: cn_wiki
+    title: 陸服資料庫
+    url: https://docs.qq.com/sheet/DQ3hFa2VpU2JIcVps?tab=i5dn4f
+    icon: fab fa-wikipedia-w
+  - id: tw_wiki
+    title: 台服資料庫
+    url: https://ggl.link/fqy-sxs-timeline
+    icon: fa-solid fa-paw

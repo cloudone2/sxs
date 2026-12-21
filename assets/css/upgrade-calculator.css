@@ -1,556 +1,168 @@
-/* 資源升級計算器樣式 */
+/* ========================================
+   RESOURCE UPGRADE CALCULATOR STYLES
+   ======================================== */
 
-:root {
-  --primary-color: #667eea;
-  --secondary-color: #764ba2;
-  --success-color: #28a745;
-  --danger-color: #dc3545;
-  --warning-color: #ffc107;
-  --info-color: #17a2b8;
-  --light-color: #f8f9fa;
-  --dark-color: #343a40;
+.daily-deal-toggle {
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  padding: 0.7rem 1rem;
 }
 
-/* 季節主題色彩變數 */
-.season-s1 {
-  --season-primary: #ae4642;
-  --season-gradient: linear-gradient(135deg, #ae4642 0%, #d4726a 100%);
+.daily-deal-toggle .form-check-input:checked {
+  background-color: var(--season-color);
+  border-color: var(--season-color);
 }
 
-.season-s2 {
-  --season-primary: #498881;
-  --season-gradient: linear-gradient(135deg, #498881 0%, #6fb3aa 100%);
-}
-
-.season-s3 {
-  --season-primary: #505096;
-  --season-gradient: linear-gradient(135deg, #505096 0%, #7a7bc1 100%);
-}
-
-.season-s4 {
-  --season-primary: #95314b;
-  --season-gradient: linear-gradient(135deg, #95314b 0%, #c25a74 100%);
-}
-
-.season-s5 {
-  --season-primary: #25358d;
-  --season-gradient: linear-gradient(135deg, #25358d 0%, #75222c 100%);
-}
-
-.season-s6 {
-  --season-primary: #6EB6F5;
-  --season-gradient: linear-gradient(180deg, #74BAFB 0%, #5B9CF6 50%, #4B86E8 100%);
-}
-
-/* 全域樣式 */
-.upgrade-calculator {
-  line-height: 1.6;
-  color: var(--dark-color);
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.header-section {
-  text-align: center;
-}
-
-.header-section p {
-  max-width: 680px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* 頁面標題 */
-.header-section h1 {
-  background: var(--season-gradient, var(--primary-color));
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 700;
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-/* 卡片樣式 */
-.upgrade-calculator .card {
-  border: none;
-  border-radius: 15px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  overflow: hidden;
-}
-
-.upgrade-calculator .card:hover {
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-}
-
-.upgrade-calculator .card-header {
-  background: var(--season-gradient, linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%));
-  color: white;
-  border: none;
-  padding: 1.25rem 1.5rem;
-  font-weight: 600;
-}
-
-.upgrade-calculator .card-header h5 {
-  margin: 0;
-  font-size: 1.1rem;
-}
-
-.upgrade-calculator .card-body {
-  padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.95);
-}
-
-/* 表單控件 */
-.upgrade-calculator .form-control,
-.upgrade-calculator .form-select {
-  border: 2px solid #e9ecef;
-  border-radius: 10px;
-  padding: 0.75rem 1rem;
-  transition: all 0.3s ease;
-  font-size: 0.95rem;
-}
-
-.upgrade-calculator .form-control:focus,
-.upgrade-calculator .form-select:focus {
-  border-color: var(--season-primary, var(--primary-color));
-  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--season-primary, var(--primary-color)) 25%, transparent);
-}
-
-.upgrade-calculator .form-label {
-  font-weight: 600;
-  color: var(--dark-color);
-  margin-bottom: 0.5rem;
+.sub-section-title {
   font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--app-text);
+  margin-bottom: 0.65rem;
 }
 
-/* 按鈕樣式 */
-.upgrade-calculator .btn {
-  border-radius: 10px;
-  font-weight: 600;
-  padding: 0.75rem 1.5rem;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.sub-section-title i {
+  color: var(--season-color-dark);
 }
 
-.upgrade-calculator .btn-primary {
-  background: var(--season-gradient, linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%));
-  border: none;
-}
-
-.upgrade-calculator .btn-primary:hover {
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--season-primary, var(--primary-color)) 40%, transparent);
-}
-
-.upgrade-calculator .btn-lg {
-  padding: 1rem 2rem;
-  font-size: 1.1rem;
-  border-radius: 15px;
-}
-
-.upgrade-calculator .card-header .btn-outline-secondary {
-  --bs-btn-color: rgba(255, 255, 255, 0.95);
-  --bs-btn-border-color: rgba(255, 255, 255, 0.65);
-  --bs-btn-hover-color: #ffffff;
-  --bs-btn-hover-bg: rgba(255, 255, 255, 0.18);
-  --bs-btn-hover-border-color: rgba(255, 255, 255, 0.9);
-  --bs-btn-focus-shadow-rgb: 255, 255, 255;
-  --bs-btn-active-color: #ffffff;
-  --bs-btn-active-bg: rgba(255, 255, 255, 0.26);
-  --bs-btn-active-border-color: #ffffff;
-}
-
-.upgrade-calculator .card-header .btn {
-  min-height: 38px;
-}
-
-/* 資源按鈕 */
+/* Stamina Resource Buttons */
 .resource-btn {
-  background: white;
-  border: 2px solid #e9ecef;
-  border-radius: 15px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.85rem 0.65rem;
+  border-radius: var(--app-radius-md);
+  border: 1.5px solid var(--app-border);
+  background: var(--app-surface-subtle);
+  color: var(--app-text);
   cursor: pointer;
-  text-decoration: none;
-  color: var(--dark-color);
-  display: block;
-  text-align: center;
+  transition: all var(--app-transition);
 }
 
 .resource-btn:hover {
-  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
-  border-color: var(--season-primary, var(--primary-color));
-  color: var(--dark-color);
-  text-decoration: none;
+  border-color: var(--season-color);
+  background: rgba(var(--season-color-rgb), 0.06);
 }
 
 .resource-btn.active {
-  background: var(--season-gradient, linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%));
-  color: white;
-  border-color: transparent;
-  box-shadow: 0 6px 25px color-mix(in srgb, var(--season-primary, var(--primary-color)) 40%, transparent);
+  border-color: var(--season-color-dark);
+  background: var(--season-gradient);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(var(--season-color-rgb), 0.32);
 }
 
 .resource-btn .icon {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.1;
 }
 
 .resource-btn .name {
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-  font-size: 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 .resource-btn .value {
-  font-size: 0.9rem;
-  opacity: 0.8;
+  font-size: 0.82rem;
+  opacity: 0.9;
 }
 
-/* 升級類別 */
+/* Upgrade Categories */
 .upgrade-category {
-  border: 2px solid #e9ecef;
-  border-radius: 15px;
-  margin-bottom: 1.5rem;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
   overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.upgrade-category:hover {
-  border-color: var(--season-primary, var(--primary-color));
+  background: var(--app-surface);
 }
 
 .category-header {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  padding: 1rem 1.5rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.category-header:hover {
-  background: var(--season-gradient, linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%));
-  color: white;
-}
-
-.category-header:hover .text-muted,
-.category-header:hover small,
-.category-header:hover i {
-  color: rgba(255, 255, 255, 0.8) !important;
-}
-
-.category-header h6 {
-  margin: 0;
-  font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 0.8rem 1rem;
+  background: var(--app-surface-subtle);
+  border: none;
+  color: var(--app-text);
+  font-size: 0.92rem;
+  text-align: left;
+  transition: background var(--app-transition);
+}
+
+.category-header:hover {
+  background: rgba(var(--season-color-rgb), 0.08);
 }
 
 .category-content {
-  padding: 1.5rem;
-  background: white;
+  padding: 1rem;
+  border-top: 1px solid var(--app-border);
+  background: var(--app-surface);
 }
 
 .resonance-controls {
-  background: color-mix(in srgb, var(--season-primary, var(--primary-color)) 8%, transparent);
-  border-radius: 10px;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  border: 1px solid color-mix(in srgb, var(--season-primary, var(--primary-color)) 15%, transparent);
+  background: rgba(var(--season-color-rgb), 0.06);
+  border: 1px solid rgba(var(--season-color-rgb), 0.22);
+  border-radius: var(--app-radius-sm);
+  padding: 0.75rem 0.9rem;
 }
 
-/* 個別升級項目卡片 */
 .item-input-group {
-  background: #f8f9fa;
-  border: 1px solid #e9ecef;
-  border-radius: 10px;
-  padding: 0.75rem;
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  padding: 0.65rem 0.75rem;
+}
+
+.item-input-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  color: var(--app-text);
+}
+
+/* Live Sticky Summary Sidebar */
+.sidebar-res-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sidebar-res-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.7rem;
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-xs);
+  font-size: 0.86rem;
+}
+
+.sidebar-res-name {
+  font-weight: 600;
+  color: var(--app-text-secondary);
+}
+
+.sidebar-advice-box {
+  background: var(--app-warning-bg);
+  border: 1px solid #fde68a;
+  border-radius: var(--app-radius-sm);
+  padding: 0.75rem 0.85rem;
+}
+
+.sidebar-advice-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+}
+
+/* Advice Cards in Full Report */
+.advice-card {
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border);
+  border-left-width: 4px;
+  border-radius: var(--app-radius-sm);
+  padding: 0.85rem 1rem;
   height: 100%;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
-.item-input-group:hover {
-  border-color: var(--season-primary, var(--primary-color));
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--season-primary, var(--primary-color)) 15%, transparent);
-}
-
-.item-input-group h6 {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--dark-color);
-  margin-bottom: 0.5rem;
-}
-
-/* 結果區域 */
-.results-section {
-  margin-top: 2rem;
-}
-
-.result-card {
-  border-radius: 15px;
-  margin-bottom: 1.5rem;
-  overflow: hidden;
-}
-
-.result-card.success {
-  border-left: 5px solid var(--success-color);
-  background: rgba(40, 167, 69, 0.05);
-}
-
-.result-card.danger {
-  border-left: 5px solid var(--danger-color);
-  background: rgba(220, 53, 69, 0.05);
-}
-
-.result-card.warning {
-  border-left: 5px solid var(--warning-color);
-  background: rgba(255, 193, 7, 0.05);
-}
-
-.result-card.info {
-  border-left: 5px solid var(--info-color);
-  background: rgba(23, 162, 184, 0.05);
-}
-
-/* 摺疊動畫 */
-.upgrade-calculator .collapsing {
-  transition: height 0.35s ease;
-}
-
-/* 工具提示 */
-.tooltip-icon {
-  cursor: help;
-  color: var(--info-color);
-  margin-left: 0.25rem;
-}
-
-/* 數字格式化 */
-.number {
-  font-family: 'Courier New', monospace;
-  font-weight: 600;
-}
-
-/* 進度條 */
-.upgrade-calculator .progress {
-  border-radius: 10px;
-  height: 8px;
-  background: rgba(0, 0, 0, 0.1);
-}
-
-.upgrade-calculator .progress-bar {
-  border-radius: 10px;
-  background: var(--season-gradient, linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%));
-}
-
-/* 徽章 */
-.upgrade-calculator .badge {
-  border-radius: 8px;
-  padding: 0.5rem 0.75rem;
-  font-weight: 600;
-}
-
-/* 表格 */
-.upgrade-calculator .table-responsive {
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
-}
-
-.upgrade-calculator .table th {
-  background: var(--season-gradient, linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%));
-  color: white;
-  border: none;
-  font-weight: 600;
-  padding: 1rem;
-}
-
-.upgrade-calculator .table td {
-  padding: 0.75rem 1rem;
-  vertical-align: middle;
-}
-
-/* 響應式設計 */
-@media (max-width: 768px) {
-  .header-section h1 {
-    font-size: 2rem;
-  }
-  
-  .upgrade-calculator .card-body {
-    padding: 1rem;
-  }
-  
-  .resource-btn {
-    margin-bottom: 0.75rem;
-  }
-  
-  .resource-btn .icon {
-    font-size: 1.5rem;
-  }
-  
-  .upgrade-calculator .btn-lg {
-    padding: 0.875rem 1.5rem;
-    font-size: 1rem;
-  }
-
-  .upgrade-calculator .card-header {
-    padding: 0.95rem 1rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .upgrade-calculator {
-    padding: 0 0.5rem;
-  }
-  
-  .upgrade-calculator .card-body {
-    padding: 0.75rem;
-  }
-  
-  .resource-btn .name {
-    font-size: 0.9rem;
-  }
-  
-  .resource-btn .value {
-    font-size: 0.8rem;
-  }
-
-  .upgrade-calculator .card-header .btn {
-    min-width: 42px;
-    padding: 0.4rem 0.65rem;
-  }
-}
-
-/* 載入動畫 */
-.loading-spinner {
-  display: inline-block;
-  width: 20px;
-  height: 20px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  border-top-color: white;
-  animation: spin 1s ease-in-out infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-/* 淡入動畫 */
-.fade-in {
-  animation: fadeIn 0.5s ease-in-out;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* 滑入動畫 */
-.slide-in {
-  animation: slideIn 0.3s ease-out;
-}
-
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* 彈跳動畫 */
-.bounce-in {
-  animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-@keyframes bounceIn {
-  0% {
-    transform: scale(0.3);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.05);
-  }
-  70% {
-    transform: scale(0.9);
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-/* 高亮效果 */
-.highlight {
-  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
-  animation: highlight 2s ease-in-out;
-}
-
-@keyframes highlight {
-  0%, 100% {
-    background-position: -100% 0;
-  }
-  50% {
-    background-position: 100% 0;
-  }
-}
-
-/* 錯誤狀態 */
-.error-state .form-control {
-  border-color: var(--danger-color);
-  background: rgba(220, 53, 69, 0.05);
-}
-
-.error-message {
-  color: var(--danger-color);
-  font-size: 0.875rem;
-  margin-top: 0.25rem;
-  font-weight: 500;
-}
-
-/* 成功狀態 */
-.success-state .form-control {
-  border-color: var(--success-color);
-  background: rgba(40, 167, 69, 0.05);
-}
-
-/* 暗色模式支援（如需要可取消註釋）
-@media (prefers-color-scheme: dark) {
-  .upgrade-calculator {
-    background: #1a1a1a;
-    color: #e9ecef;
-  }
-  
-  .card {
-    background: #2d3748;
-    color: #e9ecef;
-  }
-  
-  .card-body {
-    background: rgba(45, 55, 72, 0.95);
-  }
-  
-  .form-control, .form-select {
-    background: #4a5568;
-    border-color: #718096;
-    color: #e9ecef;
-  }
-  
-  .resource-btn {
-    background: #4a5568;
-    border-color: #718096;
-    color: #e9ecef;
-  }
-}
-*/

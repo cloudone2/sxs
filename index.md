@@ -3,254 +3,177 @@ layout: default
 title: 原初之星
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/calculator-common.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/star-calculator.css' | relative_url }}">
 
 {% assign ui = site.data['star-calculator_ui_text'] %}
 {% assign help = site.data['star-calculator_help_content'] %}
+{% assign cfg = site.data.calculators_config.star %}
 
-<section class="container py-4 calculator-shell" id="container-home">
-  <!-- Page Header -->
-  <div class="text-center mb-5 page-header">
-    <h1 class="display-4 fw-bold mb-3">
-      <span class="gradient-text">⭐ {{ ui.page_title }}</span>
-    </h1>
-    <p class="lead text-muted mb-0">{{ ui.page_subtitle }}</p>
-    <p class="text-muted small">{{ ui.page_description }}</p>
+<section class="calculator-shell" id="container-home">
+  <!-- Compact Hero & Toolbar -->
+  <div class="page-hero">
+    <div>
+      <h1 class="page-hero-title">
+        <span class="hero-icon" aria-hidden="true"><i class="fas fa-star"></i></span>
+        <span>{{ ui.page_title }}</span>
+      </h1>
+      <p class="page-hero-subtitle">{{ ui.page_description }}</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-soft btn-sm" id="btn-help" type="button"
+              data-bs-toggle="modal" data-bs-target="#helpModal">
+        <i class="fas fa-circle-question me-1"></i>{{ ui.calculator.buttons.help }}
+      </button>
+      <button class="btn btn-soft btn-sm" id="btn-example" type="button">
+        <i class="fas fa-wand-magic-sparkles me-1"></i>{{ ui.calculator.buttons.example }}
+      </button>
+      <button class="btn btn-soft-danger btn-sm" id="btn-clear" type="button">
+        <i class="fas fa-rotate-left me-1"></i>{{ ui.calculator.buttons.clear }}
+      </button>
+    </div>
   </div>
 
-  <!-- Main Calculator Card -->
-  <div class="card calculator-card shadow-lg border-0 mb-4">
-    <div class="card-header gradient-header text-white py-3">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <h5 class="mb-0">
-          <i class="fas fa-calculator me-2"></i>{{ ui.calculator.title }}
-        </h5>
-        <div class="header-actions">
-          <button class="btn btn-light btn-sm" id="btn-help" type="button"
-                  data-bs-toggle="modal" data-bs-target="#helpModal">
-            <i class="fas fa-question-circle me-1"></i>{{ ui.calculator.buttons.help }}
-          </button>
-          <button class="btn btn-light btn-sm" id="btn-example" type="button">
-            <i class="fas fa-magic me-1"></i>{{ ui.calculator.buttons.example }}
-          </button>
-          <button class="btn btn-outline-light btn-sm" id="btn-clear" type="button">
-            <i class="fas fa-redo me-1"></i>{{ ui.calculator.buttons.clear }}
-          </button>
+  <!-- Dashboard Grid -->
+  <div class="row g-4 align-items-start mb-4">
+    <!-- Left Column: Inputs -->
+    <div class="col-lg-6">
+      <div class="card calc-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5><i class="fas fa-sliders me-2"></i>基礎數值輸入</h5>
+          <span class="badge bg-white text-dark bg-opacity-75 fw-semibold" id="season-baseline-badge">基準 Lv--</span>
         </div>
-      </div>
-    </div>
+        <div class="card-body">
+          <!-- Season Select -->
+          <div class="mb-3">
+            <label class="input-label" for="target-season">
+              <i class="{{ ui.inputs.season.icon }}"></i>
+              <span>{{ ui.inputs.season.label }}</span>
+            </label>
+            <select class="form-select" id="target-season">
+              {% assign sorted_seasons = site.data.seasons.seasons | sort: "season_number" | reverse %}
+              {% for item in sorted_seasons %}
+              <option value="{{ item.id }}"
+                      data-season-number="{{ item.season_number }}"
+                      {% if item.id == site.data.seasons.current_season %}selected{% endif %}>
+                {{ item.title }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
 
-    <div class="card-body p-4">
-      <div class="row g-4">
-        <!-- Left Column - Inputs -->
-        <div class="col-lg-6">
-          <div class="input-section">
-            <h6 class="section-title mb-3">
-              <i class="fas fa-sliders-h me-2 text-primary"></i>基礎數值
-            </h6>
-
-            <!-- Season Select -->
-            <div class="input-group-custom mb-3">
-              <label class="input-label">
-                <i class="{{ ui.inputs.season.icon }} me-2"></i>{{ ui.inputs.season.label }}
-              </label>
-              <select class="form-select form-control-custom" id="target-season">
-                {% assign sorted_seasons = site.data.seasons.seasons | sort: "season_number" | reverse %}
-                {% for item in sorted_seasons %}
-                <option value="{{ item.season_number }}" 
-                        data-color="{{ item.theme_color }}"
-                        {% if item.season_number == site.data.seasons.current_season %}selected{% endif %}>
-                  {{ item.title }}
-                </option>
-                {% endfor %}
-              </select>
-            </div>
-
-            <!-- Level Input -->
-            <div class="input-group-custom mb-3">
-              <label class="input-label">
-                <i class="{{ ui.inputs.level.icon }} me-2"></i>{{ ui.inputs.level.label }}
-              </label>
-              <input type="number" class="form-control form-control-custom" 
-                     id="i-level" placeholder="{{ ui.inputs.level.placeholder }}" 
-                     min="0" max="500" step="1" inputmode="numeric">
-              <div class="input-feedback" id="text-score-level"></div>
-            </div>
-
-            <!-- Gear Input -->
-            <div class="input-group-custom mb-3">
-              <label class="input-label">
-                <i class="{{ ui.inputs.gear.icon }} me-2"></i>{{ ui.inputs.gear.label }}
-                <span class="text-muted small">({{ ui.inputs.gear.multiplier }})</span>
-              </label>
-              <input type="number" class="form-control form-control-custom" 
-                     id="i-gear" placeholder="{{ ui.inputs.gear.placeholder }}" 
-                     min="0" max="500" step="1" inputmode="numeric">
-              <div class="input-feedback" id="text-score-gear"></div>
-            </div>
-
-            <!-- Skill Input -->
-            <div class="input-group-custom mb-3">
-              <label class="input-label">
-                <i class="{{ ui.inputs.skill.icon }} me-2"></i>{{ ui.inputs.skill.label }}
-                <span class="text-muted small">({{ ui.inputs.skill.multiplier }})</span>
-              </label>
-              <input type="number" class="form-control form-control-custom" 
-                     id="i-skill" placeholder="{{ ui.inputs.skill.placeholder }}" 
-                     min="0" max="500" step="1" inputmode="numeric">
-              <div class="input-feedback" id="text-score-skill"></div>
-            </div>
-
-            <!-- Relics Input -->
-            <div class="input-group-custom mb-3">
-              <label class="input-label">
-                <i class="{{ ui.inputs.relics.icon }} me-2"></i>{{ ui.inputs.relics.label }}
-                <span class="text-muted small">({{ ui.inputs.relics.multiplier }})</span>
-              </label>
-              <input type="number" class="form-control form-control-custom" 
-                     id="i-relics" placeholder="{{ ui.inputs.relics.placeholder }}" 
-                     min="0" max="50" step="1" inputmode="numeric">
-              <div class="input-feedback" id="text-score-relics"></div>
-            </div>
-
-            <!-- Pet Input -->
-            <div class="input-group-custom mb-3">
-              <label class="input-label">
-                <i class="{{ ui.inputs.pet.icon }} me-2"></i>{{ ui.inputs.pet.label }}
-                <span class="text-muted small">({{ ui.inputs.pet.multiplier }})</span>
-              </label>
-              <input type="number" class="form-control form-control-custom" 
-                     id="i-pet" placeholder="{{ ui.inputs.pet.placeholder }}" 
-                     min="0" max="500" step="1" inputmode="numeric">
-              <div class="input-feedback" id="text-score-pet"></div>
-            </div>
-
-            <!-- Current Stars Input -->
-            <div class="input-group-custom mb-3">
-              <label class="input-label">
-                <i class="{{ ui.inputs.current_stars.icon }} me-2"></i>{{ ui.inputs.current_stars.label }}
-              </label>
-              <input type="number" class="form-control form-control-custom" 
-                     id="i-current-star" placeholder="{{ ui.inputs.current_stars.placeholder }}" 
-                     value="0" min="0" max="10000" step="1" inputmode="numeric">
-            </div>
-
-            <!-- Calculation Summary (Mobile Only) -->
-            <div class="calculation-summary mt-3 d-md-none">
-              <div class="summary-header">
-                <i class="fas fa-calculator me-2"></i>{{ ui.mobile_summary.title }}
+          <!-- Dynamic Progression Fields from YAML Config -->
+          <div class="row g-3">
+            {% for field in cfg.fields %}
+              {% assign field_ui = ui.inputs[field.key] %}
+              <div class="col-sm-6">
+                <div class="star-input-box">
+                  <label class="input-label justify-content-between" for="{{ field.input_id }}">
+                    <span>
+                      <i class="{{ field_ui.icon }}"></i>
+                      {{ field_ui.label }}
+                    </span>
+                    {% if field.multiplier > 1 %}
+                      <span class="multiplier-pill">×{{ field.multiplier }}</span>
+                    {% endif %}
+                  </label>
+                  <input type="number"
+                         class="form-control tabular-nums"
+                         id="{{ field.input_id }}"
+                         data-field-key="{{ field.key }}"
+                         placeholder="{{ field_ui.placeholder }}"
+                         min="{{ field.min }}"
+                         max="{{ field.max }}"
+                         step="1"
+                         inputmode="numeric">
+                  <div class="input-feedback" id="text-score-{{ field.key }}">等待輸入</div>
+                </div>
               </div>
-              <div class="summary-content" id="mobile-calc-summary">
-                <div class="summary-item">
-                  <span class="summary-label">{{ ui.mobile_summary.level }}</span>
-                  <span class="summary-value" id="mobile-level-calc">-</span>
-                </div>
-                <div class="summary-item">
-                  <span class="summary-label">{{ ui.mobile_summary.gear }}</span>
-                  <span class="summary-value" id="mobile-gear-calc">-</span>
-                </div>
-                <div class="summary-item">
-                  <span class="summary-label">{{ ui.mobile_summary.skill }}</span>
-                  <span class="summary-value" id="mobile-skill-calc">-</span>
-                </div>
-                <div class="summary-item">
-                  <span class="summary-label">{{ ui.mobile_summary.relics }}</span>
-                  <span class="summary-value" id="mobile-relics-calc">-</span>
-                </div>
-                <div class="summary-item">
-                  <span class="summary-label">{{ ui.mobile_summary.pet }}</span>
-                  <span class="summary-value" id="mobile-pet-calc">-</span>
-                </div>
-                <div class="summary-total">
-                  <span class="summary-label">{{ ui.mobile_summary.total }}</span>
-                  <span class="summary-value text-primary" id="mobile-total-calc">0</span>
-                </div>
+            {% endfor %}
+
+            <!-- Current Stars -->
+            <div class="col-sm-6">
+              <div class="star-input-box star-input-box-accent">
+                <label class="input-label" for="{{ cfg.current_star.input_id }}">
+                  <i class="{{ ui.inputs.current_stars.icon }}"></i>
+                  <span>{{ ui.inputs.current_stars.label }}</span>
+                </label>
+                <input type="number"
+                       class="form-control tabular-nums"
+                       id="{{ cfg.current_star.input_id }}"
+                       placeholder="{{ ui.inputs.current_stars.placeholder }}"
+                       value="{{ cfg.current_star.default }}"
+                       min="{{ cfg.current_star.min }}"
+                       max="{{ cfg.current_star.max }}"
+                       step="1"
+                       inputmode="numeric">
+                <div class="input-feedback">已累計之基礎原初之星</div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </div>
 
-        <!-- Right Column - Results -->
-        <div class="col-lg-6">
-          <div class="results-section">
-            <h6 class="section-title mb-3">
-              <i class="fas fa-chart-line me-2 text-success"></i>{{ ui.results.title }}
-            </h6>
+    <!-- Right Column: Sticky Live Results -->
+    <div class="col-lg-6">
+      <div class="sticky-panel d-flex flex-column gap-3">
+        <div class="card calc-card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <h5><i class="fas fa-chart-line me-2"></i>{{ ui.results.title }}</h5>
+            <span class="badge bg-white text-dark bg-opacity-75 fw-semibold" id="tier-badge">階段 0</span>
+          </div>
+          <div class="card-body">
+            <!-- Total Stars Hero -->
+            <div class="star-hero-result mb-3">
+              <div class="star-hero-label">{{ ui.results.total_stars }}</div>
+              <div class="star-hero-value tabular-nums" id="display-total-stars">0</div>
+              <div class="star-hero-sub" id="display-stars-breakdown">{{ ui.results.waiting }}</div>
+            </div>
 
-            <!-- Total Stars Display -->
-            <div class="result-card total-stars-card mb-4">
-              <div class="result-label">{{ ui.results.total_stars }}</div>
-              <div class="result-value" id="display-total-stars">0</div>
-              <div class="result-detail" id="display-stars-breakdown">
-                {{ ui.results.waiting }}
+            <!-- Base vs Added Stats -->
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <div class="metric-tile">
+                  <span class="metric-tile-label"><i class="fas fa-bullseye me-1 text-primary"></i>{{ ui.results.base_stars }}</span>
+                  <span class="metric-tile-value" id="stat-base-stars">0</span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-tile">
+                  <span class="metric-tile-label"><i class="fas fa-arrow-trend-up me-1 text-success"></i>{{ ui.results.added_stars }}</span>
+                  <span class="metric-tile-value text-success" id="stat-added-stars">+0</span>
+                </div>
               </div>
             </div>
 
-            <!-- Quick Stats -->
-            <div class="quick-stats mb-4">
-              <div class="stat-item">
-                <div class="stat-icon">🎯</div>
-                <div class="stat-content">
-                  <div class="stat-label">{{ ui.results.base_stars }}</div>
-                  <div class="stat-value" id="stat-base-stars">0</div>
-                </div>
-              </div>
-              <div class="stat-item">
-                <div class="stat-icon">➕</div>
-                <div class="stat-content">
-                  <div class="stat-label">{{ ui.results.added_stars }}</div>
-                  <div class="stat-value text-success" id="stat-added-stars">+0</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Progress to Next Milestone -->
-            <div class="milestone-card mb-4" id="milestone-display" style="visibility: hidden; display: none;">
-              <div class="milestone-header mb-2">
+            <!-- Restored Visible Milestone Progress Card -->
+            <div class="milestone-card mb-3" id="milestone-display">
+              <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="milestone-title">
-                  <i class="fas fa-bullseye me-2"></i>{{ ui.results.next_milestone }}
+                  <i class="fas fa-flag-checkered me-1"></i>{{ ui.results.next_milestone }}
                 </span>
+                <span class="badge bg-primary-subtle text-primary fw-semibold" id="milestone-remaining-badge">--</span>
               </div>
               <div class="progress progress-custom mb-2">
-                <div class="progress-bar" role="progressbar" 
-                     style="width: 0%" id="progress-bar"></div>
+                <div class="progress-bar" role="progressbar" style="width: 0%" id="progress-bar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
-              <div class="milestone-info" id="milestone-info">
-                {{ ui.results.calculating }}
-              </div>
+              <div class="milestone-info" id="milestone-info">{{ ui.results.calculating }}</div>
             </div>
 
-            <!-- Desktop Calculation Preview -->
-            <div class="calculation-preview d-none d-lg-block">
-              <div class="preview-header">
-                <i class="fas fa-calculator me-2"></i>計算明細
+            <!-- Unified Calculation Breakdown -->
+            <div class="breakdown-box">
+              <div class="breakdown-header">
+                <span><i class="fas fa-calculator me-1"></i>分數明細</span>
+                <span class="tabular-nums fw-bold text-primary" id="calc-total-score">總分 0</span>
               </div>
-              <div class="preview-content" id="desktop-calc-preview">
-                <div class="preview-item">
-                  <span class="preview-label">角色等級</span>
-                  <span class="preview-value" id="desktop-level-calc">-</span>
-                </div>
-                <div class="preview-item">
-                  <span class="preview-label">裝備等級</span>
-                  <span class="preview-value" id="desktop-gear-calc">-</span>
-                </div>
-                <div class="preview-item">
-                  <span class="preview-label">技能等級</span>
-                  <span class="preview-value" id="desktop-skill-calc">-</span>
-                </div>
-                <div class="preview-item">
-                  <span class="preview-label">古遺物等級</span>
-                  <span class="preview-value" id="desktop-relics-calc">-</span>
-                </div>
-                <div class="preview-item">
-                  <span class="preview-label">幻獸等級</span>
-                  <span class="preview-value" id="desktop-pet-calc">-</span>
-                </div>
-                <div class="preview-total">
-                  <span class="preview-label">總分數</span>
-                  <span class="preview-value text-primary" id="desktop-total-calc">0</span>
-                </div>
+              <div class="breakdown-grid" id="calc-breakdown-grid">
+                {% for field in cfg.fields %}
+                  {% assign field_ui = ui.inputs[field.key] %}
+                  <div class="breakdown-item">
+                    <span class="breakdown-label">{{ field_ui.label }}</span>
+                    <span class="breakdown-value tabular-nums" id="breakdown-{{ field.key }}">0</span>
+                  </div>
+                {% endfor %}
               </div>
             </div>
           </div>
@@ -259,68 +182,61 @@ title: 原初之星
     </div>
   </div>
 
-  <!-- Rewards Table -->
-  <div class="card calculator-card shadow-lg border-0 mb-4">
-    <div class="card-header gradient-header-secondary text-white py-3">
-      <div class="d-flex justify-content-between align-items-center">
-        <h5 class="mb-0">
-          <i class="fas fa-gift me-2"></i>{{ ui.rewards.title }}
-        </h5>
-        <button class="btn btn-outline-light btn-sm d-md-none" type="button" 
-                data-bs-toggle="collapse" data-bs-target="#rewards-content"
-                aria-expanded="false" aria-controls="rewards-content">
-          <i class="fas fa-chevron-down toggle-icon"></i>
-        </button>
-      </div>
-    </div>
-    <div class="collapse d-md-block" id="rewards-content">
-      <div class="card-body p-0">
-        <div class="table-responsive">
-          <table class="table table-hover rewards-table mb-0">
-            <thead>
-              <tr>
-                <th width="25%">{{ ui.rewards.type }}</th>
-                <th width="25%">{{ ui.rewards.value }}</th>
-                <th width="25%">{{ ui.rewards.type }}</th>
-                <th width="25%">{{ ui.rewards.value }}</th>
-              </tr>
-            </thead>
-            <tbody id="table-stars-body">
-              <tr>
-                <td colspan="4" class="text-center text-muted py-4">
-                  <i class="fas fa-calculator fa-2x mb-2 d-block opacity-25"></i>
-                  {{ ui.rewards.waiting }}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+  <!-- Rewards & Milestones Tabs/Cards -->
+  <div class="row g-4">
+    <!-- Rewards Table -->
+    <div class="col-lg-7">
+      <div class="card calc-card h-100">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5><i class="fas fa-gift me-2"></i>{{ ui.rewards.title }}</h5>
+          <button class="btn btn-collapse-toggle d-lg-none" type="button"
+                  data-bs-toggle="collapse" data-bs-target="#rewards-content"
+                  aria-expanded="true" aria-controls="rewards-content">
+            <i class="fas fa-chevron-down toggle-icon"></i>
+          </button>
+        </div>
+        <div class="collapse show d-lg-block" id="rewards-content">
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover rewards-table mb-0">
+                <thead>
+                  <tr>
+                    <th>{{ ui.rewards.type }}</th>
+                    <th class="text-end">{{ ui.rewards.value }}</th>
+                    <th class="text-end">變化</th>
+                  </tr>
+                </thead>
+                <tbody id="table-stars-body">
+                  <tr>
+                    <td colspan="3" class="text-center text-muted py-4">{{ ui.rewards.waiting }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Timeline -->
-  <div class="card calculator-card shadow-lg border-0 mb-4">
-    <div class="card-header gradient-header-tertiary text-white py-3">
-      <div class="d-flex justify-content-between align-items-center">
-        <h5 class="mb-0">
-          <i class="fas fa-road me-2"></i>{{ ui.timeline.title }}
-        </h5>
-        <button class="btn btn-outline-light btn-sm d-md-none" type="button" 
-                data-bs-toggle="collapse" data-bs-target="#timeline-content"
-                aria-expanded="false" aria-controls="timeline-content">
-          <i class="fas fa-chevron-down toggle-icon"></i>
-        </button>
-      </div>
-    </div>
-    <div class="collapse d-md-block" id="timeline-content">
-      <div class="card-body timeline-wrapper">
-        <ul class="timeline" id="star-timeline">
-          <li class="timeline-placeholder">
-            <i class="fas fa-hourglass-start fa-2x mb-2 d-block"></i>
-            <p>{{ ui.timeline.waiting }}</p>
-          </li>
-        </ul>
+    <!-- Timeline -->
+    <div class="col-lg-5">
+      <div class="card calc-card h-100">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <h5><i class="fas fa-road me-2"></i>{{ ui.timeline.title }}</h5>
+          <div class="timeline-filter-group" role="group" aria-label="里程碑篩選">
+            <button type="button" class="btn btn-xs timeline-filter-btn active" data-filter="all">全部</button>
+            <button type="button" class="btn btn-xs timeline-filter-btn" data-filter="upcoming">未達成</button>
+            <button type="button" class="btn btn-xs timeline-filter-btn" data-filter="achieved">已達成</button>
+          </div>
+        </div>
+        <div class="card-body timeline-wrapper">
+          <ul class="timeline" id="star-timeline">
+            <li class="timeline-placeholder">
+              <i class="fas fa-hourglass-start fa-2x mb-2 d-block"></i>
+              <p class="mb-0">{{ ui.timeline.waiting }}</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -334,7 +250,7 @@ title: 原初之星
         <h5 class="modal-title" id="helpModalLabel">
           <i class="fas fa-lightbulb me-2"></i>{{ ui.calculator.buttons.help }}
         </h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="關閉"></button>
       </div>
       <div class="modal-body">
         <div class="help-content">
@@ -343,24 +259,22 @@ title: 原初之星
             <h6 class="help-section-title">
               <i class="{{ section.icon }} me-2"></i>{{ section.title }}
             </h6>
-            
             {% if section.type == "list" %}
               <ul class="help-list">
                 {% for item in section.items %}
                   <li>{{ item.text | default: item }}</li>
                 {% endfor %}
               </ul>
-            
             {% elsif section.type == "formula" %}
               <div class="formula-box">
                 <p class="formula-main">{{ section.main_formula }}</p>
-                <hr class="my-3">
+                <hr class="my-2">
                 <p class="formula-subtitle">{{ section.subtitle }}</p>
                 <ul class="formula-list">
                   {% for formula in section.formulas %}
                   <li>
-                    <strong>{{ formula.label }}</strong> = {{ formula.formula }} 
-                    <span class="text-primary">{{ formula.multiplier }}</span>
+                    <strong>{{ formula.label }}</strong> = {{ formula.formula }}
+                    <span class="text-primary fw-bold">{{ formula.multiplier }}</span>
                   </li>
                   {% endfor %}
                 </ul>
@@ -371,9 +285,7 @@ title: 原初之星
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-          <i class="fas fa-times me-1"></i>關閉
-        </button>
+        <button type="button" class="btn btn-soft btn-sm" data-bs-dismiss="modal">關閉</button>
       </div>
     </div>
   </div>
@@ -381,16 +293,14 @@ title: 原初之星
 
 <script src="{{ '/assets/js/star-calculator.js' | relative_url }}"></script>
 <script>
-// Initialize calculator with data
-document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('DOMContentLoaded', function () {
     if (window.StarCalculator) {
-        window.StarCalculator.init({
-            seasonData: {{ site.data.seasons.seasons | jsonify }},
-            starRewardsData: {{ site.data.star_rewards | jsonify }},
-            uiText: {{ site.data['star-calculator_ui_text'] | jsonify }}
-        });
-    } else {
-        console.error('StarCalculator not loaded!');
+      window.StarCalculator.init({
+        seasonsData: {{ site.data.seasons | jsonify }},
+        starRewardsData: {{ site.data.star_rewards | jsonify }},
+        uiText: {{ site.data['star-calculator_ui_text'] | jsonify }},
+        config: {{ site.data.calculators_config.star | jsonify }}
+      });
     }
-});
+  });
 </script>

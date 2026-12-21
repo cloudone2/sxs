@@ -1,0 +1,314 @@
+/* ========================================
+   UNIFIED LIGHT-MODE DESIGN SYSTEM & SHELL
+   ======================================== */
+
+:root {
+  /* Dynamic Season Accent Tokens (updated by theme.js) */
+  --season-color: #6EB6F5;
+  --season-color-light: #93CAFA;
+  --season-color-dark: #4B86E8;
+  --season-color-secondary: #5B8AF5;
+  --season-color-tertiary: #4AC3E0;
+  --season-color-rgb: 110, 182, 245;
+  --season-gradient: linear-gradient(135deg, #6EB6F5 0%, #4B86E8 100%);
+
+  /* Aliases for compatibility */
+  --season-primary: var(--season-color);
+
+  /* Light Mode Surface & Typography Tokens */
+  --app-bg: #f4f6fb;
+  --app-surface: #ffffff;
+  --app-surface-subtle: #f8fafc;
+  --app-surface-muted: #f1f5f9;
+  --app-text: #0f172a;
+  --app-text-secondary: #475569;
+  --app-text-muted: #64748b;
+  --app-border: #e2e8f0;
+  --app-border-strong: #cbd5e1;
+
+  /* Semantic Status Colors */
+  --app-success: #16a34a;
+  --app-success-bg: #f0fdf4;
+  --app-warning: #d97706;
+  --app-warning-bg: #fffbeb;
+  --app-danger: #dc2626;
+  --app-danger-bg: #fef2f2;
+  --app-info: #0284c7;
+  --app-info-bg: #f0f9ff;
+
+  /* Radii & Shadows */
+  --app-radius-xs: 8px;
+  --app-radius-sm: 10px;
+  --app-radius-md: 14px;
+  --app-radius-lg: 18px;
+  --app-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --app-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --app-shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+  --app-transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout Dimensions */
+  --navbar-height: 64px;
+  --mobile-tabbar-height: 64px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.app-body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--app-bg);
+  background-image:
+    radial-gradient(circle at 0% 0%, rgba(var(--season-color-rgb), 0.10), transparent 36%),
+    radial-gradient(circle at 100% 0%, rgba(var(--season-color-rgb), 0.07), transparent 32%);
+  color: var(--app-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-main {
+  padding-bottom: 2.5rem;
+}
+
+/* ========================================
+   TOP NAVIGATION BAR
+   ======================================== */
+
+.app-navbar {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow-xs);
+  z-index: 1030;
+}
+
+.app-navbar-inner {
+  min-height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1280px;
+}
+
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--app-text);
+  flex-shrink: 0;
+}
+
+.app-brand:hover {
+  color: var(--app-text);
+}
+
+.app-brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--season-gradient);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(var(--season-color-rgb), 0.35);
+}
+
+.app-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.app-brand-title {
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.app-brand-subtitle {
+  font-size: 0.72rem;
+  color: var(--app-text-muted);
+  font-weight: 500;
+}
+
+.app-nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--app-surface-muted);
+  padding: 0.3rem;
+  border-radius: 12px;
+  border: 1px solid var(--app-border);
+}
+
+.app-nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--app-text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all var(--app-transition);
+  white-space: nowrap;
+}
+
+.app-nav-tab:hover {
+  color: var(--app-text);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.app-nav-tab.is-active {
+  background: var(--season-gradient);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(var(--season-color-rgb), 0.32);
+}
+
+.app-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.app-ext-btn {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  color: var(--app-text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  transition: all var(--app-transition);
+}
+
+.app-ext-btn:hover,
+.app-ext-btn:focus {
+  border-color: var(--season-color);
+  color: var(--season-color-dark);
+  background: rgba(var(--season-color-rgb), 0.06);
+}
+
+.app-ext-menu {
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  box-shadow: var(--app-shadow-md);
+  padding: 0.4rem;
+  min-width: 190px;
+}
+
+.app-ext-item {
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--app-text);
+}
+
+.app-ext-item:hover {
+  background: rgba(var(--season-color-rgb), 0.1);
+  color: var(--season-color-dark);
+}
+
+/* ========================================
+   MOBILE BOTTOM TAB BAR
+   ======================================== */
+
+.app-mobile-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1030;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--app-border);
+  box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0.35rem 0.35rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+  gap: 0.25rem;
+}
+
+.app-mobile-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.4rem 0.25rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--app-text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: all var(--app-transition);
+}
+
+.app-mobile-tab i {
+  font-size: 1.05rem;
+}
+
+.app-mobile-tab.is-active {
+  color: var(--season-color-dark);
+  background: rgba(var(--season-color-rgb), 0.12);
+}
+
+/* ========================================
+   SHARED TOAST & CONFIRM MODAL
+   ======================================== */
+
+.app-toast-container {
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 1090;
+  max-width: 360px;
+}
+
+.app-toast {
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  box-shadow: var(--app-shadow-md);
+  background: var(--app-surface);
+  color: var(--app-text);
+  overflow: hidden;
+}
+
+.app-toast .toast-body {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.75rem 0.95rem;
+}
+
+.app-confirm-modal {
+  border: none;
+  border-radius: var(--app-radius-md);
+  box-shadow: var(--app-shadow-md);
+}
+
+@media (max-width: 767.98px) {
+  .app-main {
+    padding-bottom: calc(var(--mobile-tabbar-height) + 1.75rem);
+  }
+
+  .app-toast-container {
+    bottom: calc(var(--mobile-tabbar-height) + 0.5rem);
+    left: 0.5rem;
+    right: 0.5rem;
+    max-width: none;
+  }
+}

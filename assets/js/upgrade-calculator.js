@@ -1,907 +1,882 @@
 /**
- * 資源升級計算器 - 主要邏輯
+ * Resource Upgrade Calculator - Zero-Hardcode Core & Live Dashboard
  */
 
-// 全域變數
-let currentSeasonData = null;
-let currentUpgradeData = null;
-let calculationResults = null;
+(function (global) {
+    'use strict';
 
-/**
- * 初始化計算器
- */
-function initializeCalculator() {
-    console.log('正在初始化資源升級計算器...');
-    
-    // 載入賽季選項
-    loadSeasonOptions();
-    
-    // 設定當前時間
-    setCurrentDateTime();
-    
-    // 綁定事件監聽器
-    bindEventListeners();
-    
-    // 載入預設賽季（如果有）
-    loadDefaultSeason();
-    
-    console.log('計算器初始化完成');
-}
-
-/**
- * 載入賽季選項
- */
-function loadSeasonOptions() {
-    const seasonSelect = document.getElementById('seasonSelect');
-    const seasons = window.seasonsData?.seasons || [];
-    
-    seasonSelect.innerHTML = '<option value="">選擇賽季...</option>';
-    
-    seasons.forEach(season => {
-        if (hasSeasonData(season.id)) {
-            const option = document.createElement('option');
-            option.value = season.id;
-            option.textContent = season.title;
-            seasonSelect.appendChild(option);
-        }
-    });
-}
-
-/**
- * 檢查是否有賽季升級資料
- */
-function hasSeasonData(seasonId) {
-    return window[`${seasonId}Data`] !== undefined;
-}
-
-/**
- * 設定當前日期時間
- */
-function setCurrentDateTime() {
-    const now = new Date();
-    const currentDate = document.getElementById('currentDate');
-    
-    // 直接使用本地時間，適用於 datetime-local input
-    const year = now.getFullYear();
-    const month = (now.getMonth() + 1).toString().padStart(2, '0');
-    const day = now.getDate().toString().padStart(2, '0');
-    const hours = now.getHours().toString().padStart(2, '0');
-    const minutes = now.getMinutes().toString().padStart(2, '0');
-    
-    const timeString = `${year}-${month}-${day}T${hours}:${minutes}`;
-    currentDate.value = timeString;
-}
-
-/**
- * 綁定事件監聽器
- */
-function bindEventListeners() {
-    // 賽季選擇
-    document.getElementById('seasonSelect').addEventListener('change', handleSeasonChange);
-    
-    // 賽季開始日期變更時重新計算結束日期
-    document.getElementById('releaseDate').addEventListener('change', updateEndDate);
-    
-    // 計算按鈕
-    document.getElementById('calculateBtn').addEventListener('click', handleCalculate);
-    
-    // 共鳴等級批量設定
-    document.addEventListener('click', handleResonanceApply);
-    
-    // 類別摺疊
-    document.addEventListener('click', handleCategoryToggle);
-}
-
-/**
- * 更新賽季結束日期（開始日期 + total_day）
- */
-function updateEndDate() {
-    const releaseDateValue = document.getElementById('releaseDate').value;
-    const endDateInput = document.getElementById('endDate');
-    if (!releaseDateValue || !currentSeasonData?.total_day) return;
-    
-    const end = new Date(new Date(releaseDateValue).getTime() + currentSeasonData.total_day * 24 * 60 * 60 * 1000);
-    const year = end.getFullYear();
-    const month = (end.getMonth() + 1).toString().padStart(2, '0');
-    const day = end.getDate().toString().padStart(2, '0');
-    const hours = end.getHours().toString().padStart(2, '0');
-    const minutes = end.getMinutes().toString().padStart(2, '0');
-    endDateInput.value = `${year}-${month}-${day}T${hours}:${minutes}`;
-}
-
-/**
- * 載入預設賽季
- */
-function loadDefaultSeason() {
-    const currentSeason = window.seasonsData?.current_season;
-    if (currentSeason) {
-        document.getElementById('seasonSelect').value = currentSeason;
-        handleSeasonChange();
+    function getUtils() {
+        if (global.UpgradeUtils) return global.UpgradeUtils;
+        if (typeof require === 'function') return require('./upgrade-utils.js');
+        return null;
     }
-}
 
-/**
- * 處理賽季變更
- */
-function handleSeasonChange() {
-    const seasonId = document.getElementById('seasonSelect').value;
-    
-    if (!seasonId) {
-        hideAllCards();
-        return;
+    // ========================================
+    // PURE CALCULATION ENGINE (TESTABLE)
+    // ========================================
+
+    function calculateStamina(params) {
+        const { releaseDate, endDate, currentDate, buyDailyDeal, seasonData, upgradeData, constants } = params;
+        const resolvedEnd = endDate && !Number.isNaN(endDate.getTime())
+            ? endDate
+            : new Date(releaseDate.getTime() + (Number(seasonData?.total_day) || 0) * 24 * 60 * 60 * 1000);
+
+        const remainingMs = Math.max(0, resolvedEnd.getTime() - currentDate.getTime());
+        const remainingDays = Math.floor(remainingMs / (24 * 60 * 60 * 1000));
+        const remainingHours = Math.floor((remainingMs % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+
+        const naturalPerHour = Number(constants?.natural_stamina_per_hour) || 5;
+        const accelHoursPerDay = Number(constants?.acceleration_hours_per_day) || 2;
+        const dailyDealStamina = Number(constants?.daily_deal_stamina) || 10;
+        const dailyBonusTotal = Number(upgradeData?.daily_stamina?.total) || 0;
+
+        const naturalStamina = (remainingDays * 24 + remainingHours) * naturalPerHour;
+        const dailyStamina = dailyBonusTotal * remainingDays;
+        const accelerationStamina = remainingDays * accelHoursPerDay * naturalPerHour;
+        const dealStamina = buyDailyDeal ? dailyDealStamina * remainingDays : 0;
+
+        return {
+            remainingDays,
+            remainingHours,
+            naturalStamina,
+            dailyStamina,
+            accelerationStamina,
+            dealStamina,
+            totalStamina: naturalStamina + dailyStamina + accelerationStamina + dealStamina
+        };
     }
-    
-    // 載入賽季資料
-    currentSeasonData = window.seasonsData.seasons.find(s => s.id === seasonId);
-    currentUpgradeData = window[`${seasonId}Data`];
-    
-    if (!currentSeasonData || !currentUpgradeData) {
-        console.error('找不到賽季資料:', seasonId);
-        return;
-    }
-    
-    // 更新主題
-    updateSeasonTheme(seasonId);
-    
-    // 設定預設日期
-    const releaseDate = document.getElementById('releaseDate');
-    if (currentSeasonData.release_date) {
-        // Create date and force it to be interpreted in UTC+8
-        releaseDate.value = currentSeasonData.release_date + 'T08:00:00';
-    }
-    updateEndDate();
-    
-    // 顯示並載入各區塊
-    showStaminaCard();
-    showProductionCard();
-    showCurrentResourcesCard();
-    showUpgradeCard();
-    showCalculateButton();
-}
 
-/**
- * 隱藏所有卡片
- */
-function hideAllCards() {
-    document.getElementById('staminaCard').style.display = 'none';
-    document.getElementById('productionCard').style.display = 'none';
-    document.getElementById('currentResourcesCard').style.display = 'none';
-    document.getElementById('upgradeCard').style.display = 'none';
-    document.getElementById('calculateSection').style.display = 'none';
-    document.getElementById('results').innerHTML = '';
-}
+    function calculateItemNeeds(categoryData, startLevel, endLevel, resourceKeys) {
+        const needs = {};
+        resourceKeys.forEach((k) => { needs[k] = 0; });
 
-/**
- * 顯示體力選擇卡片
- */
-function showStaminaCard() {
-    const staminaCard = document.getElementById('staminaCard');
-    const buttonsContainer = document.getElementById('staminaResourceButtons');
-    
-    // 清空現有按鈕
-    buttonsContainer.innerHTML = '';
-    
-    // 生成資源按鈕
-    const resources = currentUpgradeData.stamina_production.resources;
-    resources.forEach(resource => {
-        const col = document.createElement('div');
-        col.className = 'col-md-3 col-sm-6';
-        
-        const button = document.createElement('div');
-        button.className = 'resource-btn';
-        button.dataset.resource = resource.key;
-        
-        button.innerHTML = `
-            <div class="icon">${resource.icon}</div>
-            <div class="name">${resource.name_zh}</div>
-            <div class="value">${formatNumber(resource.value)}</div>
-        `;
-        
-        button.addEventListener('click', () => selectStaminaResource(resource.key));
-        
-        col.appendChild(button);
-        buttonsContainer.appendChild(col);
-    });
-    
-    staminaCard.style.display = 'block';
-    staminaCard.classList.add('fade-in');
-}
-
-/**
- * 選擇體力刷取資源
- */
-function selectStaminaResource(resourceKey) {
-    // 移除其他按鈕的 active 狀態
-    document.querySelectorAll('.resource-btn').forEach(btn => {
-        btn.classList.remove('active');
-    });
-    
-    // 添加當前按鈕的 active 狀態
-    document.querySelector(`[data-resource="${resourceKey}"]`).classList.add('active');
-    
-    // 儲存選擇
-    window.selectedStaminaResource = resourceKey;
-}
-
-/**
- * 顯示產出設定卡片
- */
-function showProductionCard() {
-    const productionCard = document.getElementById('productionCard');
-    
-    // 載入秘境工具
-    loadSecretRealmTools();
-    
-    // 載入羈絆冒險（如果啟用）
-    if (currentSeasonData.bond_adventure?.bond_adventure_enabled) {
-        loadBondAdventureSection();
-    }
-    
-    productionCard.style.display = 'block';
-    productionCard.classList.add('fade-in');
-}
-
-/**
- * 顯示現有資源卡片
- */
-function showCurrentResourcesCard() {
-    const currentResourcesCard = document.getElementById('currentResourcesCard');
-    currentResourcesCard.style.display = 'block';
-    currentResourcesCard.classList.add('fade-in');
-}
-
-/**
- * 載入秘境工具輸入
- */
-function loadSecretRealmTools() {
-    const container = document.getElementById('secretRealmTools');
-    container.innerHTML = '';
-    
-    const resources = currentUpgradeData.secret_realm.resources;
-    
-    resources.forEach(resource => {
-        const col = document.createElement('div');
-        col.className = 'col-md-3 col-sm-6 mb-2';
-        
-        col.innerHTML = `
-            <label class="form-label">
-                ${resource.icon} ${resource.tool_name_zh}
-                <small class="text-muted d-block">${formatNumber(resource.value)} / 次</small>
-            </label>
-            <input type="number" class="form-control" id="tool${resource.key}" value="0" min="0">
-        `;
-        
-        container.appendChild(col);
-    });
-}
-
-/**
- * 載入羈絆冒險區塊
- */
-function loadBondAdventureSection() {
-    const section = document.getElementById('bondAdventureSection');
-    const container = document.getElementById('bondAdventureInputs');
-    
-    container.innerHTML = '';
-    
-    const rewards = currentSeasonData.bond_adventure.rewards;
-    
-    rewards.forEach(reward => {
-        const freezeDriedType = window.freezeDriedData.types.find(t => t.key === reward.type);
-        
-        const col = document.createElement('div');
-        col.className = 'col-md-6 mb-2';
-        
-        col.innerHTML = `
-            <label class="form-label">
-                ${freezeDriedType.icon} ${freezeDriedType.name_zh}
-                <small class="text-muted d-block">${formatNumber(freezeDriedType.exp)} EXP/個</small>
-            </label>
-            <input type="number" class="form-control" id="bond${reward.type}" value="${reward.amount}" min="0">
-        `;
-        
-        container.appendChild(col);
-    });
-    
-    section.style.display = 'block';
-}
-
-/**
- * 顯示升級目標卡片
- */
-function showUpgradeCard() {
-    const upgradeCard = document.getElementById('upgradeCard');
-    const container = document.getElementById('upgradeCategories');
-    
-    container.innerHTML = '';
-    
-    const categories = currentUpgradeData.categories;
-    
-    Object.keys(categories).forEach(categoryKey => {
-        const category = categories[categoryKey];
-        const categoryDiv = createUpgradeCategorySection(categoryKey, category);
-        container.appendChild(categoryDiv);
-    });
-    
-    upgradeCard.style.display = 'block';
-    upgradeCard.classList.add('fade-in');
-}
-
-/**
- * 創建升級類別區塊
- */
-function createUpgradeCategorySection(categoryKey, category) {
-    const categoryDiv = document.createElement('div');
-    categoryDiv.className = 'upgrade-category';
-    categoryDiv.dataset.category = categoryKey;
-    
-    // 計算項目數量
-    const itemCount = getItemCount(categoryKey);
-    const fixedLevel = getFixedLevel(categoryKey);
-    
-    categoryDiv.innerHTML = `
-        <div class="category-header" data-bs-toggle="collapse" data-bs-target="#${categoryKey}Content">
-            <h6>
-                <span>
-                    <span class="me-1">${category.icon}</span>
-                    ${category.name_zh} ${category.name} (${itemCount}項)
-                    <small class="text-muted">平均等級: <span id="${categoryKey}AvgLevel">--</span></small>
-                </span>
-                <i class="fas fa-chevron-down"></i>
-            </h6>
-        </div>
-        <div class="collapse" id="${categoryKey}Content">
-            <div class="category-content">
-                ${createResonanceControls(categoryKey, category, fixedLevel)}
-                ${createItemInputs(categoryKey, category, itemCount, fixedLevel)}
-            </div>
-        </div>
-    `;
-    
-    return categoryDiv;
-}
-
-/**
- * 創建共鳴等級控制
- */
-function createResonanceControls(categoryKey, category, fixedLevel) {
-    return `
-        <div class="resonance-controls">
-            <h6 class="mb-3">
-                <i class="fas fa-magic me-2"></i>
-                批量設定共鳴等級
-            </h6>
-            <div class="row">
-                <div class="col-md-4 mb-2">
-                    <label class="form-label">起始等級</label>
-                    <input type="number" class="form-control" id="${categoryKey}StartResonance" value="${fixedLevel}" min="1">
-                </div>
-                <div class="col-md-4 mb-2">
-                    <label class="form-label">目標等級</label>
-                    <input type="number" class="form-control" id="${categoryKey}EndResonance" value="${category.suggested_level}" min="1">
-                </div>
-                <div class="col-md-4 mb-2 d-flex align-items-end">
-                    <button class="btn btn-outline-primary w-100" onclick="applyResonance('${categoryKey}')">
-                        <i class="fas fa-magic me-2"></i>
-                        套用共鳴
-                    </button>
-                </div>
-            </div>
-        </div>
-    `;
-}
-
-/**
- * 創建項目輸入
- */
-function createItemInputs(categoryKey, category, itemCount, fixedLevel) {
-    let html = '<div class="row">';
-    
-    for (let i = 0; i < itemCount; i++) {
-        html += `
-            <div class="col-md-6 col-lg-4 mb-3">
-                <div class="item-input-group">
-                    <h6 class="mb-2">
-                        <span class="me-1">${category.icon}</span>
-                        ${getItemName(categoryKey, i)}
-                    </h6>
-                    <div class="row">
-                        <div class="col-6">
-                            <label class="form-label">起始</label>
-                            <input type="number" class="form-control item-start-level" 
-                                   id="${categoryKey}Item${i}Start" 
-                                   value="${fixedLevel}" 
-                                   min="1"
-                                   onchange="updateCategoryAverage('${categoryKey}')">
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label">目標</label>
-                            <input type="number" class="form-control item-end-level" 
-                                   id="${categoryKey}Item${i}End" 
-                                   value="${category.suggested_level}" 
-                                   min="1"
-                                   onchange="updateCategoryAverage('${categoryKey}')">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
-    }
-    
-    html += '</div>';
-    return html;
-}
-
-/**
- * 獲取項目數量
- */
-function getItemCount(categoryKey) {
-    switch (categoryKey) {
-        case 'gear':
-            return 5;
-        case 'skill':
-            return 8;
-        case 'relic':
-            return 20;
-        case 'pet':
-            return 4;
-        default:
-            return 1;
-    }
-}
-
-/**
- * 獲取固定等級
- */
-function getFixedLevel(categoryKey) {
-    if (categoryKey === 'relic') {
-        return currentSeasonData.fixed_relics_level || 1;
-    }
-    return currentSeasonData.fixed_level || 1;
-}
-
-/**
- * 顯示計算按鈕
- */
-function showCalculateButton() {
-    const calculateSection = document.getElementById('calculateSection');
-    calculateSection.style.display = 'block';
-    calculateSection.classList.add('fade-in');
-}
-
-/**
- * 處理共鳴等級套用
- */
-function handleResonanceApply(event) {
-    if (event.target.closest('button') && event.target.closest('button').textContent.includes('套用共鳴')) {
-        const categoryKey = event.target.closest('button').onclick.toString().match(/'(\w+)'/)[1];
-        applyResonance(categoryKey);
-    }
-}
-
-/**
- * 套用共鳴等級
- */
-function applyResonance(categoryKey) {
-    const startLevel = parseInt(document.getElementById(`${categoryKey}StartResonance`).value) || 1;
-    const endLevel = parseInt(document.getElementById(`${categoryKey}EndResonance`).value) || 1;
-    
-    const itemCount = getItemCount(categoryKey);
-    
-    for (let i = 0; i < itemCount; i++) {
-        document.getElementById(`${categoryKey}Item${i}Start`).value = startLevel;
-        document.getElementById(`${categoryKey}Item${i}End`).value = endLevel;
-    }
-    
-    updateCategoryAverage(categoryKey);
-}
-
-/**
- * 更新類別平均等級
- */
-function updateCategoryAverage(categoryKey) {
-    const itemCount = getItemCount(categoryKey);
-    let totalStartLevel = 0;
-    let totalEndLevel = 0;
-    
-    for (let i = 0; i < itemCount; i++) {
-        const startLevel = parseInt(document.getElementById(`${categoryKey}Item${i}Start`).value) || 0;
-        const endLevel = parseInt(document.getElementById(`${categoryKey}Item${i}End`).value) || 0;
-        totalStartLevel += startLevel;
-        totalEndLevel += endLevel;
-    }
-    
-    const avgStart = Math.round(totalStartLevel / itemCount);
-    const avgEnd = Math.round(totalEndLevel / itemCount);
-    
-    document.getElementById(`${categoryKey}AvgLevel`).textContent = `${avgStart} → ${avgEnd}`;
-}
-
-/**
- * 處理類別摺疊
- */
-function handleCategoryToggle(event) {
-    if (event.target.closest('.category-header')) {
-        const header = event.target.closest('.category-header');
-        const chevron = header.querySelector('.fa-chevron-down, .fa-chevron-up');
-        
-        if (chevron) {
-            if (chevron.classList.contains('fa-chevron-down')) {
-                chevron.classList.remove('fa-chevron-down');
-                chevron.classList.add('fa-chevron-up');
-            } else {
-                chevron.classList.remove('fa-chevron-up');
-                chevron.classList.add('fa-chevron-down');
-            }
-        }
-    }
-}
-
-/**
- * 處理計算
- */
-function handleCalculate() {
-    const button = document.getElementById('calculateBtn');
-    const originalText = button.innerHTML;
-    
-    // 顯示載入狀態
-    button.innerHTML = '<span class="loading-spinner me-2"></span>計算中...';
-    button.disabled = true;
-    
-    try {
-        // 執行計算
-        calculationResults = performCalculations();
-        
-        // 顯示結果
-        displayResults();
-        
-        // 滾動到結果區域
-        document.getElementById('results').scrollIntoView({ 
-            behavior: 'smooth', 
-            block: 'start' 
-        });
-        
-    } catch (error) {
-        console.error('計算過程中發生錯誤:', error);
-        alert('計算過程中發生錯誤，請檢查輸入資料');
-    } finally {
-        // 恢復按鈕狀態
-        button.innerHTML = originalText;
-        button.disabled = false;
-    }
-}
-
-/**
- * 執行所有計算
- */
-function performCalculations() {
-    const results = {
-        stamina: calculateStamina(),
-        production: calculateProduction(),
-        upgradeNeeds: calculateUpgradeNeeds(),
-        comparison: null
-    };
-    
-    // 計算資源對比
-    results.comparison = calculateResourceComparison(results.production, results.upgradeNeeds);
-    
-    return results;
-}
-
-/**
- * 計算體力
- */
-function calculateStamina() {
-    const releaseDate = new Date(document.getElementById('releaseDate').value);
-    const currentDate = new Date(document.getElementById('currentDate').value);
-    const buyDailyDeal = document.getElementById('buyDailyDeal').checked;
-    
-    // 計算剩餘時間（從賽季結束倒推）
-    const endDateValue = document.getElementById('endDate').value;
-    const endDate = endDateValue
-        ? new Date(endDateValue)
-        : new Date(releaseDate.getTime() + currentSeasonData.total_day * 24 * 60 * 60 * 1000);
-    const remainingMs = Math.max(0, endDate - currentDate);
-    const remainingDays = Math.floor(remainingMs / (24 * 60 * 60 * 1000));
-    const remainingHours = Math.floor((remainingMs % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
-    
-    // 計算各項體力
-    const naturalStamina = remainingDays * 24 * 5 + remainingHours * 5;
-    const dailyStamina = currentUpgradeData.daily_stamina.total * remainingDays;
-    const accelerationStamina = remainingDays * 2 * 5; // 每天2小時加速
-    const dealStamina = buyDailyDeal ? 10 * remainingDays : 0;
-    
-    return {
-        remainingDays,
-        remainingHours,
-        naturalStamina,
-        dailyStamina,
-        accelerationStamina,
-        dealStamina,
-        totalStamina: naturalStamina + dailyStamina + accelerationStamina + dealStamina
-    };
-}
-
-/**
- * 計算產出
- */
-function calculateProduction() {
-    const staminaResult = calculationResults?.stamina || calculateStamina();
-    
-    return {
-        cart: calculateCartProduction(staminaResult),
-        secretRealm: calculateSecretRealmProduction(),
-        bondAdventure: calculateBondAdventureProduction(staminaResult),
-        staminaUsage: calculateStaminaUsageProduction(staminaResult)
-    };
-}
-
-/**
- * 計算推車產出
- */
-function calculateCartProduction(staminaResult) {
-    const totalHours = (staminaResult?.remainingDays || 0) * 24 + (staminaResult?.remainingHours || 0);
-    
-    return {
-        gold: (parseInt(document.getElementById('cartGold').value) || 0) * totalHours,
-        refined_stone: (parseInt(document.getElementById('cartRefinedStone').value) || 0) * totalHours,
-        hourglass: (parseInt(document.getElementById('cartHourglass').value) || 0) * totalHours,
-        battle_essence: (parseInt(document.getElementById('cartBattleEssence').value) || 0) * totalHours,
-        freeze_dried: (parseInt(document.getElementById('cartFreezeDried').value) || 0) * totalHours * 50 // 普通凍乾50 EXP
-    };
-}
-
-/**
- * 計算秘境工具產出
- */
-function calculateSecretRealmProduction() {
-    const production = {
-        gold: 0,
-        refined_stone: 0,
-        hourglass: 0,
-        battle_essence: 0
-    };
-    
-    currentUpgradeData.secret_realm.resources.forEach(resource => {
-        const toolCount = parseInt(document.getElementById(`tool${resource.key}`).value) || 0;
-        production[resource.key] = toolCount * resource.value;
-    });
-    
-    return production;
-}
-
-/**
- * 計算羈絆冒險產出
- */
-function calculateBondAdventureProduction(staminaResult) {
-    const production = { freeze_dried: 0 };
-    
-    if (!currentSeasonData.bond_adventure?.bond_adventure_enabled) {
-        return production;
-    }
-    
-    const remainingDays = staminaResult?.remainingDays || 0;
-    const numberOfRewardTimes = 4;  //每日獎勵次數
-    
-    currentSeasonData.bond_adventure.rewards.forEach(reward => {
-        const amount = parseInt(document.getElementById(`bond${reward.type}`).value) || 0;
-        const freezeDriedType = window.freezeDriedData.types.find(t => t.key === reward.type);
-        
-        production.freeze_dried += amount * freezeDriedType.exp * remainingDays * numberOfRewardTimes;
-    });
-    
-    return production;
-}
-
-/**
- * 計算體力使用產出
- */
-function calculateStaminaUsageProduction(staminaResult) {
-    const selectedResource = window.selectedStaminaResource;
-    const production = {
-        gold: 0,
-        refined_stone: 0,
-        hourglass: 0,
-        battle_essence: 0,
-        selectedResource
-    };
-    
-    if (!selectedResource) {
-        return production;
-    }
-    
-    const resource = currentUpgradeData.stamina_production.resources.find(r => r.key === selectedResource);
-    const totalRuns = Math.floor(staminaResult.totalStamina / 5);
-    
-    production[selectedResource] = totalRuns * resource.value;
-    
-    return production;
-}
-
-/**
- * 計算升級需求
- */
-function calculateUpgradeNeeds() {
-    const needs = {
-        gold: 0,
-        refined_stone: 0,
-        hourglass: 0,
-        battle_essence: 0,
-        freeze_dried: 0,
-        details: {}
-    };
-    
-    const categories = currentUpgradeData.categories;
-    
-    Object.keys(categories).forEach(categoryKey => {
-        const category = categories[categoryKey];
-        const itemCount = getItemCount(categoryKey);
-        const categoryNeeds = calculateCategoryNeeds(categoryKey, category, itemCount);
-        
-        needs.details[categoryKey] = categoryNeeds;
-        
-        // 累加總需求
-        Object.keys(categoryNeeds.total).forEach(resource => {
-            needs[resource] += categoryNeeds.total[resource];
-        });
-    });
-    
-    return needs;
-}
-
-/**
- * 計算類別需求
- */
-function calculateCategoryNeeds(categoryKey, category, itemCount) {
-    const needs = {
-        items: [],
-        total: {
-            gold: 0,
-            refined_stone: 0,
-            hourglass: 0,
-            battle_essence: 0,
-            freeze_dried: 0
-        }
-    };
-    
-    for (let i = 0; i < itemCount; i++) {
-        const startLevel = parseInt(document.getElementById(`${categoryKey}Item${i}Start`).value) || 1;
-        const endLevel = parseInt(document.getElementById(`${categoryKey}Item${i}End`).value) || 1;
-        
-        const itemNeeds = calculateItemNeeds(category, startLevel, endLevel);
-        
-        needs.items.push({
-            name: getItemName(categoryKey, i),
-            startLevel,
-            endLevel,
-            needs: itemNeeds
-        });
-        
-        // 累加到類別總計
-        Object.keys(itemNeeds).forEach(resource => {
-            needs.total[resource] += itemNeeds[resource];
-        });
-    }
-    
-    return needs;
-}
-
-/**
- * 計算單項升級需求
- */
-function calculateItemNeeds(category, startLevel, endLevel) {
-    const needs = {
-        gold: 0,
-        refined_stone: 0,
-        hourglass: 0,
-        battle_essence: 0,
-        freeze_dried: 0
-    };
-    
-    for (let level = startLevel; level < endLevel; level++) {
-        const levelData = category.levels.find(l => l.level === level + 1);
-        
-        if (levelData) {
-            Object.keys(levelData).forEach(resource => {
-                if (resource !== 'level' && needs.hasOwnProperty(resource)) {
-                    needs[resource] += levelData[resource];
+        const levelMap = new Map((categoryData?.levels || []).map((l) => [l.level, l]));
+        for (let lv = startLevel; lv < endLevel; lv++) {
+            const entry = levelMap.get(lv + 1);
+            if (!entry) continue;
+            resourceKeys.forEach((rk) => {
+                if (typeof entry[rk] === 'number') {
+                    needs[rk] += entry[rk];
                 }
             });
         }
+        return needs;
     }
-    
-    return needs;
-}
 
-/**
- * 讀取現有資源輸入
- */
-function getCurrentResources() {
-    const types = window.freezeDriedData?.types || [];
-    const normalExp = types.find(t => t.key === 'normal')?.exp || 50;
-    const premiumExp = types.find(t => t.key === 'premium')?.exp || 400;
-    const deluxeExp = types.find(t => t.key === 'deluxe')?.exp || 2000;
+    function computeAll(params) {
+        const u = getUtils();
+        const {
+            seasonData,
+            upgradeData,
+            freezeDriedData,
+            constants,
+            config,
+            releaseDate,
+            endDate,
+            currentDate,
+            buyDailyDeal,
+            selectedStaminaResource,
+            cartInputs,
+            secretRealmTools,
+            bondAdventureInputs,
+            stockInputs,
+            upgradeGoals
+        } = params;
 
-    const normalCount = parseInt(document.getElementById('currentFreezeDriedNormal')?.value) || 0;
-    const premiumCount = parseInt(document.getElementById('currentFreezeDriedPremium')?.value) || 0;
-    const deluxeCount = parseInt(document.getElementById('currentFreezeDriedDeluxe')?.value) || 0;
+        const resources = config?.resources || [];
+        const resourceKeys = resources.map((r) => r.key);
 
-    const rareCount = parseInt(document.getElementById('currentHourglassRare')?.value) || 0;
-    const epicCount = parseInt(document.getElementById('currentHourglassEpic')?.value) || 0;
+        // Validate dates
+        const validationErrors = [];
+        if (!releaseDate || Number.isNaN(releaseDate.getTime())) {
+            validationErrors.push('請設定有效的賽季開始日期');
+        }
+        if (!currentDate || Number.isNaN(currentDate.getTime())) {
+            validationErrors.push('請設定有效的當前日期');
+        }
+        if (releaseDate && currentDate && !Number.isNaN(releaseDate.getTime()) && !Number.isNaN(currentDate.getTime()) && currentDate < releaseDate) {
+            validationErrors.push('當前日期不能早於賽季開始日期');
+        }
+        if (releaseDate && endDate && !Number.isNaN(releaseDate.getTime()) && !Number.isNaN(endDate.getTime()) && endDate < releaseDate) {
+            validationErrors.push('賽季結束日期不能早於開始日期');
+        }
 
-    return {
-        gold: parseInt(document.getElementById('currentGold')?.value) || 0,
-        refined_stone: parseInt(document.getElementById('currentRefinedStone')?.value) || 0,
-        hourglass: (parseInt(document.getElementById('currentHourglass')?.value) || 0) +
-                   (rareCount * 5) +
-                   (epicCount * 25),
-        battle_essence: parseInt(document.getElementById('currentBattleEssence')?.value) || 0,
-        freeze_dried: (normalCount * normalExp) + (premiumCount * premiumExp) + (deluxeCount * deluxeExp)
-    };
-}
+        const stamina = validationErrors.length
+            ? { remainingDays: 0, remainingHours: 0, naturalStamina: 0, dailyStamina: 0, accelerationStamina: 0, dealStamina: 0, totalStamina: 0 }
+            : calculateStamina({ releaseDate, endDate, currentDate, buyDailyDeal, seasonData, upgradeData, constants });
 
-/**
- * 計算資源對比
- */
-function calculateResourceComparison(production, needs) {
-    const currentResources = getCurrentResources();
+        const totalHours = stamina.remainingDays * 24 + stamina.remainingHours;
 
-    const totalProduction = {
-        gold: (production.cart.gold || 0) + (production.secretRealm.gold || 0) + (production.staminaUsage.gold || 0),
-        refined_stone: (production.cart.refined_stone || 0) + (production.secretRealm.refined_stone || 0) + (production.staminaUsage.refined_stone || 0),
-        hourglass: (production.cart.hourglass || 0) + (production.secretRealm.hourglass || 0) + (production.staminaUsage.hourglass || 0),
-        battle_essence: (production.cart.battle_essence || 0) + (production.secretRealm.battle_essence || 0) + (production.staminaUsage.battle_essence || 0),
-        freeze_dried: (production.cart.freeze_dried || 0) + (production.bondAdventure.freeze_dried || 0)
-    };
-    
-    const comparison = {};
-    
-    Object.keys(needs).forEach(resource => {
-        if (resource === 'details') return;
-        
-        const produced = totalProduction[resource] || 0;
-        const currentStock = currentResources[resource] || 0;
-        const needed = needs[resource] || 0;
-        const balance = produced + currentStock - needed;
-        
-        comparison[resource] = {
-            produced,
+        // 1. Cart production
+        const cart = {};
+        resources.forEach((res) => {
+            const hourly = Math.max(0, Number(cartInputs?.[res.key]) || 0);
+            const mult = res.cart_freeze_dried_type
+                ? u.getFreezeDriedExp(res.cart_freeze_dried_type, freezeDriedData)
+                : 1;
+            cart[res.key] = hourly * totalHours * mult;
+        });
+
+        // 2. Secret realm tool production
+        const secretRealm = {};
+        resourceKeys.forEach((k) => { secretRealm[k] = 0; });
+        (upgradeData?.secret_realm?.resources || []).forEach((res) => {
+            const count = Math.max(0, Number(secretRealmTools?.[res.key]) || 0);
+            secretRealm[res.key] = count * (Number(res.value) || 0);
+        });
+
+        // 3. Bond adventure production
+        const bondAdventure = {};
+        resourceKeys.forEach((k) => { bondAdventure[k] = 0; });
+        if (seasonData?.bond_adventure?.bond_adventure_enabled) {
+            const claims = Number(config?.bond_adventure_daily_claims) || 4;
+            (seasonData.bond_adventure.rewards || []).forEach((reward) => {
+                const amt = Math.max(0, Number(bondAdventureInputs?.[reward.type]) || 0);
+                const exp = u.getFreezeDriedExp(reward.type, freezeDriedData);
+                bondAdventure.freeze_dried = (bondAdventure.freeze_dried || 0) + amt * exp * stamina.remainingDays * claims;
+            });
+        }
+
+        // 4. Stamina farming production
+        const staminaUsage = { selectedResource: selectedStaminaResource || null };
+        resourceKeys.forEach((k) => { staminaUsage[k] = 0; });
+        if (selectedStaminaResource) {
+            const stamRes = upgradeData?.stamina_production?.resources?.find((r) => r.key === selectedStaminaResource);
+            const costPerRun = Number(upgradeData?.stamina_production?.stamina_cost) || Number(constants?.stamina_cost_per_run) || 5;
+            if (stamRes && costPerRun > 0) {
+                const runs = Math.floor(stamina.totalStamina / costPerRun);
+                staminaUsage[selectedStaminaResource] = runs * (Number(stamRes.value) || 0);
+            }
+        }
+
+        const production = { cart, secretRealm, bondAdventure, staminaUsage };
+
+        // 5. Current stock (converted)
+        const currentStock = {};
+        resources.forEach((res) => {
+            let sum = 0;
+            (res.stock_inputs || []).forEach((si) => {
+                const rawVal = Math.max(0, Number(stockInputs?.[si.id]) || 0);
+                const mult = u.getStockInputMultiplier(si, freezeDriedData);
+                sum += rawVal * mult;
+            });
+            currentStock[res.key] = sum;
+        });
+
+        // 6. Upgrade needs
+        const upgradeNeeds = { details: {} };
+        resourceKeys.forEach((k) => { upgradeNeeds[k] = 0; });
+
+        Object.keys(upgradeData?.categories || {}).forEach((catKey) => {
+            const cat = upgradeData.categories[catKey];
+            const itemCount = u.getItemCount(catKey, config);
+            const goals = upgradeGoals?.[catKey] || [];
+            const catTotal = {};
+            resourceKeys.forEach((k) => { catTotal[k] = 0; });
+
+            const items = [];
+            for (let i = 0; i < itemCount; i++) {
+                const startLevel = Number(goals[i]?.start) || 1;
+                const endLevel = Number(goals[i]?.end) || 1;
+                const itemNeeds = calculateItemNeeds(cat, startLevel, endLevel, resourceKeys);
+                items.push({
+                    name: u.getItemName(catKey, i, config),
+                    startLevel,
+                    endLevel,
+                    needs: itemNeeds
+                });
+                resourceKeys.forEach((rk) => {
+                    catTotal[rk] += itemNeeds[rk];
+                    upgradeNeeds[rk] += itemNeeds[rk];
+                });
+            }
+            upgradeNeeds.details[catKey] = { items, total: catTotal };
+        });
+
+        // 7. Resource comparison
+        const comparison = {};
+        resourceKeys.forEach((rk) => {
+            const produced = (cart[rk] || 0) + (secretRealm[rk] || 0) + (staminaUsage[rk] || 0) + (bondAdventure[rk] || 0);
+            const stock = currentStock[rk] || 0;
+            const needed = upgradeNeeds[rk] || 0;
+            const balance = produced + stock - needed;
+            comparison[rk] = {
+                produced,
+                currentStock: stock,
+                needed,
+                balance,
+                sufficient: balance >= 0
+            };
+        });
+
+        return {
+            validationErrors,
+            stamina,
+            production,
             currentStock,
-            needed,
-            balance,
-            sufficient: balance >= 0
+            upgradeNeeds,
+            comparison
         };
-    });
-    
-    return comparison;
-}
+    }
 
-/**
- * 顯示計算結果
- */
-function displayResults() {
-    const resultsContainer = document.getElementById('results');
-    resultsContainer.innerHTML = '';
-    
-    // 體力摘要
-    resultsContainer.appendChild(renderStaminaSummary(calculationResults.stamina));
-    
-    // 體力使用摘要
-    resultsContainer.appendChild(renderStaminaUsageSummary(calculationResults.production.staminaUsage));
-    
-    // 產出摘要
-    resultsContainer.appendChild(renderProductionSummary(calculationResults.production));
-    
-    // 升級需求摘要
-    resultsContainer.appendChild(renderUpgradeRequirementsSummary(calculationResults.upgradeNeeds));
-    
-    // 資源對比與建議
-    resultsContainer.appendChild(renderResourceComparison(calculationResults.comparison));
-    
-    // 添加動畫效果
-    resultsContainer.classList.add('fade-in');
-}
+    // ========================================
+    // BROWSER APPLICATION
+    // ========================================
 
-// 全域函數，供 HTML 中的 onclick 調用
-window.applyResonance = applyResonance;
-window.updateCategoryAverage = updateCategoryAverage;
+    let dataStore = null;
+    let currentSeasonData = null;
+    let currentUpgradeData = null;
+    let selectedStaminaResource = null;
+    let isRestoring = false;
+
+    function getSeasonList() {
+        return dataStore?.seasonsData?.seasons || [];
+    }
+
+    function getConstants() {
+        return dataStore?.seasonsData?.constants || {};
+    }
+
+    function getConfig() {
+        return dataStore?.config || {};
+    }
+
+    function getFreezeDried() {
+        return dataStore?.freezeDried || {};
+    }
+
+    function loadSeasonOptions() {
+        const select = document.getElementById('seasonSelect');
+        if (!select) return;
+        const upgradesMap = dataStore?.upgrades || {};
+        const seasons = [...getSeasonList()]
+            .filter((s) => Boolean(upgradesMap[s.id]))
+            .sort((a, b) => (b.season_number || 0) - (a.season_number || 0));
+
+        select.innerHTML = '<option value="">選擇賽季...</option>';
+        seasons.forEach((season) => {
+            const opt = document.createElement('option');
+            opt.value = season.id;
+            opt.textContent = season.title;
+            select.appendChild(opt);
+        });
+    }
+
+    function setCurrentDateTime() {
+        const input = document.getElementById('currentDate');
+        if (input) {
+            input.value = getUtils().formatDateTimeLocal(new Date());
+        }
+    }
+
+    function updateEndDateFromRelease() {
+        const releaseVal = document.getElementById('releaseDate')?.value;
+        const endInput = document.getElementById('endDate');
+        if (!releaseVal || !endInput || !currentSeasonData?.total_day) return;
+
+        const end = new Date(new Date(releaseVal).getTime() + currentSeasonData.total_day * 24 * 60 * 60 * 1000);
+        endInput.value = getUtils().formatDateTimeLocal(end);
+    }
+
+    function renderStaticConfigInputs() {
+        const u = getUtils();
+        const cfg = getConfig();
+        const freezeDried = getFreezeDried();
+
+        // Cart production inputs
+        const cartContainer = document.getElementById('cartProductionInputs');
+        if (cartContainer) {
+            cartContainer.innerHTML = (cfg.resources || []).map((res) => `
+                <div class="col-6 col-md-4 col-xl">
+                    <label class="form-label" for="${res.cart_input_id}">${res.icon} ${res.cart_label || res.name_zh}</label>
+                    <input type="number" class="form-control tabular-nums" id="${res.cart_input_id}" data-cart-key="${res.key}" value="0" min="0" inputmode="numeric">
+                </div>
+            `).join('');
+        }
+
+        // Current resources stock inputs
+        const stockContainer = document.getElementById('currentResourcesInputs');
+        if (stockContainer) {
+            const allStockInputs = (cfg.resources || []).flatMap((res) => res.stock_inputs || []);
+            stockContainer.innerHTML = allStockInputs.map((si) => {
+                const note = u.getStockInputNote(si, freezeDried);
+                return `
+                    <div class="col-6 col-md-4">
+                        <label class="form-label flex-wrap" for="${si.id}">
+                            <span>${si.icon} ${si.label}</span>
+                            ${note ? `<small class="text-muted fw-normal">(${note})</small>` : ''}
+                        </label>
+                        <input type="number" class="form-control tabular-nums" id="${si.id}" data-stock-id="${si.id}" value="0" min="0" inputmode="numeric">
+                    </div>
+                `;
+            }).join('');
+        }
+
+        const claimsLabel = document.getElementById('bondClaimsLabel');
+        if (claimsLabel) {
+            claimsLabel.textContent = String(cfg.bond_adventure_daily_claims || 4);
+        }
+    }
+
+    function renderSeasonDynamicSections() {
+        const u = getUtils();
+        const cfg = getConfig();
+        const freezeDried = getFreezeDried();
+
+        // 1. Stamina resource buttons
+        const stamCard = document.getElementById('staminaCard');
+        const btnWrap = document.getElementById('staminaResourceButtons');
+        const stamResources = currentUpgradeData.stamina_production?.resources || [];
+        const costHint = document.getElementById('staminaCostHint');
+        if (costHint) {
+            const costPerRun = currentUpgradeData.stamina_production?.stamina_cost || getConstants().stamina_cost_per_run || 5;
+            costHint.textContent = `每 ${costPerRun} 體力產量`;
+        }
+        if (btnWrap) {
+            btnWrap.innerHTML = stamResources.map((res) => `
+                <div class="col-6 col-md-3">
+                    <button type="button" class="resource-btn w-100" data-resource="${res.key}">
+                        <span class="icon">${res.icon}</span>
+                        <span class="name">${res.name_zh}</span>
+                        <span class="value tabular-nums">${u.formatNumber(res.value)}</span>
+                    </button>
+                </div>
+            `).join('');
+
+            btnWrap.querySelectorAll('.resource-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    selectStaminaResource(btn.dataset.resource);
+                    triggerLiveUpdate();
+                });
+            });
+        }
+        if (stamCard) stamCard.style.display = 'block';
+
+        // Default select first stamina resource if current selection isn't valid
+        if (!stamResources.some((r) => r.key === selectedStaminaResource)) {
+            selectStaminaResource(stamResources[0]?.key || null);
+        } else {
+            selectStaminaResource(selectedStaminaResource);
+        }
+
+        // 2. Secret realm tools
+        const toolsWrap = document.getElementById('secretRealmTools');
+        if (toolsWrap) {
+            toolsWrap.innerHTML = (currentUpgradeData.secret_realm?.resources || []).map((res) => `
+                <div class="col-6 col-md-3">
+                    <label class="form-label flex-column align-items-start gap-0" for="tool${res.key}">
+                        <span>${res.icon} ${res.tool_name_zh}</span>
+                        <small class="text-muted fw-normal tabular-nums">${u.formatNumber(res.value)} / 次</small>
+                    </label>
+                    <input type="number" class="form-control tabular-nums" id="tool${res.key}" value="0" min="0" inputmode="numeric">
+                </div>
+            `).join('');
+        }
+
+        // 3. Bond adventure
+        const bondSection = document.getElementById('bondAdventureSection');
+        const bondWrap = document.getElementById('bondAdventureInputs');
+        if (currentSeasonData.bond_adventure?.bond_adventure_enabled && bondSection && bondWrap) {
+            bondWrap.innerHTML = (currentSeasonData.bond_adventure.rewards || []).map((reward) => {
+                const fd = (freezeDried.types || []).find((t) => t.key === reward.type);
+                return `
+                    <div class="col-6 col-md-4">
+                        <label class="form-label flex-column align-items-start gap-0" for="bond${reward.type}">
+                            <span>${fd?.icon || '🥩'} ${fd?.name_zh || reward.type}</span>
+                            <small class="text-muted fw-normal tabular-nums">${u.formatNumber(fd?.exp || 0)} EXP / 個</small>
+                        </label>
+                        <input type="number" class="form-control tabular-nums" id="bond${reward.type}" value="${reward.amount}" min="0" inputmode="numeric">
+                    </div>
+                `;
+            }).join('');
+            bondSection.style.display = 'block';
+        } else if (bondSection) {
+            bondSection.style.display = 'none';
+        }
+
+        document.getElementById('productionCard').style.display = 'block';
+        document.getElementById('currentResourcesCard').style.display = 'block';
+
+        // 4. Upgrade categories
+        const catContainer = document.getElementById('upgradeCategories');
+        const categories = currentUpgradeData.categories || {};
+        if (catContainer) {
+            catContainer.innerHTML = Object.keys(categories).map((catKey) => {
+                const cat = categories[catKey];
+                const count = u.getItemCount(catKey, cfg);
+                const baseline = u.getBaselineLevel(catKey, currentSeasonData, cfg);
+                const suggested = cat.suggested_level || baseline;
+
+                let itemsHtml = '';
+                for (let i = 0; i < count; i++) {
+                    itemsHtml += `
+                        <div class="col-sm-6 col-xl-4">
+                            <div class="item-input-group">
+                                <div class="item-input-title">${cat.icon} ${u.getItemName(catKey, i, cfg)}</div>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <label class="form-label small mb-1" for="${catKey}Item${i}Start">起始</label>
+                                        <input type="number" class="form-control form-control-sm tabular-nums"
+                                               id="${catKey}Item${i}Start" data-cat-avg="${catKey}" value="${baseline}" min="1" inputmode="numeric">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label small mb-1" for="${catKey}Item${i}End">目標</label>
+                                        <input type="number" class="form-control form-control-sm tabular-nums"
+                                               id="${catKey}Item${i}End" data-cat-avg="${catKey}" value="${suggested}" min="1" inputmode="numeric">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="upgrade-category" data-category="${catKey}">
+                        <button type="button" class="category-header w-100" data-bs-toggle="collapse" data-bs-target="#${catKey}Content" aria-expanded="false">
+                            <span class="d-flex align-items-center gap-2 flex-wrap">
+                                <span>${cat.icon} <strong>${cat.name_zh}</strong> <small class="text-muted">(${count}項)</small></span>
+                                <span class="badge bg-light text-dark border tabular-nums" id="${catKey}AvgLevel">平均 ${baseline} → ${suggested}</span>
+                            </span>
+                            <i class="fas fa-chevron-down toggle-icon text-muted"></i>
+                        </button>
+                        <div class="collapse" id="${catKey}Content">
+                            <div class="category-content">
+                                <div class="resonance-controls mb-3">
+                                    <div class="small fw-bold mb-2"><i class="fas fa-wand-magic-sparkles me-1 text-primary"></i>批量套用共鳴等級</div>
+                                    <div class="row g-2 align-items-end">
+                                        <div class="col-4">
+                                            <label class="form-label small mb-1" for="${catKey}StartResonance">起始</label>
+                                            <input type="number" class="form-control form-control-sm tabular-nums" id="${catKey}StartResonance" value="${baseline}" min="1" inputmode="numeric">
+                                        </div>
+                                        <div class="col-4">
+                                            <label class="form-label small mb-1" for="${catKey}EndResonance">目標</label>
+                                            <input type="number" class="form-control form-control-sm tabular-nums" id="${catKey}EndResonance" value="${suggested}" min="1" inputmode="numeric">
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-season btn-sm w-100" data-apply-resonance="${catKey}">套用</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-2">${itemsHtml}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            catContainer.querySelectorAll('[data-apply-resonance]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    applyResonance(btn.dataset.applyResonance);
+                    triggerLiveUpdate();
+                });
+            });
+
+            catContainer.querySelectorAll('[data-cat-avg]').forEach((input) => {
+                input.addEventListener('change', () => updateCategoryAverage(input.dataset.catAvg));
+            });
+        }
+        document.getElementById('upgradeCard').style.display = 'block';
+    }
+
+    function selectStaminaResource(resourceKey) {
+        selectedStaminaResource = resourceKey;
+        document.querySelectorAll('#staminaResourceButtons .resource-btn').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.resource === resourceKey);
+        });
+    }
+
+    function applyResonance(categoryKey) {
+        const startVal = parseInt(document.getElementById(`${categoryKey}StartResonance`)?.value, 10) || 1;
+        const endVal = parseInt(document.getElementById(`${categoryKey}EndResonance`)?.value, 10) || 1;
+        const count = getUtils().getItemCount(categoryKey, getConfig());
+
+        for (let i = 0; i < count; i++) {
+            const s = document.getElementById(`${categoryKey}Item${i}Start`);
+            const e = document.getElementById(`${categoryKey}Item${i}End`);
+            if (s) s.value = String(startVal);
+            if (e) e.value = String(endVal);
+        }
+        updateCategoryAverage(categoryKey);
+        window.AppShared?.UI.toast('已套用批量共鳴等級', 'info', 1800);
+    }
+
+    function updateCategoryAverage(categoryKey) {
+        const count = getUtils().getItemCount(categoryKey, getConfig());
+        let sumStart = 0;
+        let sumEnd = 0;
+        for (let i = 0; i < count; i++) {
+            sumStart += parseInt(document.getElementById(`${categoryKey}Item${i}Start`)?.value, 10) || 0;
+            sumEnd += parseInt(document.getElementById(`${categoryKey}Item${i}End`)?.value, 10) || 0;
+        }
+        const badge = document.getElementById(`${categoryKey}AvgLevel`);
+        if (badge) {
+            badge.textContent = `平均 ${Math.round(sumStart / count)} → ${Math.round(sumEnd / count)}`;
+        }
+    }
+
+    function collectInputs() {
+        const u = getUtils();
+        const cfg = getConfig();
+
+        const cartInputs = {};
+        (cfg.resources || []).forEach((res) => {
+            cartInputs[res.key] = parseFloat(document.getElementById(res.cart_input_id)?.value) || 0;
+        });
+
+        const secretRealmTools = {};
+        (currentUpgradeData?.secret_realm?.resources || []).forEach((res) => {
+            secretRealmTools[res.key] = parseInt(document.getElementById(`tool${res.key}`)?.value, 10) || 0;
+        });
+
+        const bondAdventureInputs = {};
+        if (currentSeasonData?.bond_adventure?.bond_adventure_enabled) {
+            (currentSeasonData.bond_adventure.rewards || []).forEach((reward) => {
+                bondAdventureInputs[reward.type] = parseInt(document.getElementById(`bond${reward.type}`)?.value, 10) || 0;
+            });
+        }
+
+        const stockInputs = {};
+        (cfg.resources || []).flatMap((res) => res.stock_inputs || []).forEach((si) => {
+            stockInputs[si.id] = parseInt(document.getElementById(si.id)?.value, 10) || 0;
+        });
+
+        const upgradeGoals = {};
+        Object.keys(currentUpgradeData?.categories || {}).forEach((catKey) => {
+            const count = u.getItemCount(catKey, cfg);
+            upgradeGoals[catKey] = [];
+            for (let i = 0; i < count; i++) {
+                upgradeGoals[catKey].push({
+                    start: parseInt(document.getElementById(`${catKey}Item${i}Start`)?.value, 10) || 1,
+                    end: parseInt(document.getElementById(`${catKey}Item${i}End`)?.value, 10) || 1
+                });
+            }
+        });
+
+        return {
+            seasonId: document.getElementById('seasonSelect')?.value || '',
+            releaseDateStr: document.getElementById('releaseDate')?.value || '',
+            endDateStr: document.getElementById('endDate')?.value || '',
+            currentDateStr: document.getElementById('currentDate')?.value || '',
+            buyDailyDeal: Boolean(document.getElementById('buyDailyDeal')?.checked),
+            selectedStaminaResource,
+            cartInputs,
+            secretRealmTools,
+            bondAdventureInputs,
+            stockInputs,
+            upgradeGoals
+        };
+    }
+
+    function saveState() {
+        if (isRestoring || !currentSeasonData) return;
+        const cfg = getConfig();
+        const state = collectInputs();
+        window.AppShared?.Storage.save(cfg.storage_key, state);
+    }
+
+    function applySavedState(saved) {
+        if (!saved) return;
+        const cfg = getConfig();
+        isRestoring = true;
+
+        try {
+            const seasonSelect = document.getElementById('seasonSelect');
+            if (saved.seasonId && dataStore.upgrades?.[saved.seasonId] && seasonSelect) {
+                seasonSelect.value = saved.seasonId;
+                handleSeasonChange({ skipRecalc: true });
+            }
+
+            if (saved.releaseDateStr || saved.releaseDate) {
+                document.getElementById('releaseDate').value = saved.releaseDateStr || saved.releaseDate;
+            }
+            if (saved.endDateStr) {
+                document.getElementById('endDate').value = saved.endDateStr;
+            } else {
+                updateEndDateFromRelease();
+            }
+            if (saved.currentDateStr || saved.currentDate) {
+                document.getElementById('currentDate').value = saved.currentDateStr || saved.currentDate;
+            }
+            if (saved.buyDailyDeal !== undefined) {
+                document.getElementById('buyDailyDeal').checked = Boolean(saved.buyDailyDeal);
+            }
+            if (saved.selectedStaminaResource) {
+                selectStaminaResource(saved.selectedStaminaResource);
+            }
+
+            // Cart inputs (supports v2 cartInputs & legacy cartProduction)
+            const cartMap = saved.cartInputs || {
+                gold: saved.cartProduction?.gold,
+                refined_stone: saved.cartProduction?.refinedStone,
+                hourglass: saved.cartProduction?.hourglass,
+                battle_essence: saved.cartProduction?.battleEssence,
+                freeze_dried: saved.cartProduction?.freezeDried
+            };
+            (cfg.resources || []).forEach((res) => {
+                const el = document.getElementById(res.cart_input_id);
+                if (el && cartMap[res.key] !== undefined) el.value = cartMap[res.key];
+            });
+
+            // Secret realm tools
+            if (saved.secretRealmTools) {
+                Object.keys(saved.secretRealmTools).forEach((k) => {
+                    const el = document.getElementById(`tool${k}`);
+                    if (el) el.value = saved.secretRealmTools[k];
+                });
+            }
+
+            // Bond adventure
+            const bondMap = saved.bondAdventureInputs || saved.bondAdventure;
+            if (bondMap) {
+                Object.keys(bondMap).forEach((type) => {
+                    const el = document.getElementById(`bond${type}`);
+                    if (el) el.value = bondMap[type];
+                });
+            }
+
+            // Stock inputs (supports v2 stockInputs & legacy currentResources)
+            if (saved.stockInputs) {
+                Object.keys(saved.stockInputs).forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = saved.stockInputs[id];
+                });
+            } else if (saved.currentResources) {
+                const legacyMap = {
+                    gold: 'currentGold',
+                    refinedStone: 'currentRefinedStone',
+                    hourglass: 'currentHourglass',
+                    hourglassRare: 'currentHourglassRare',
+                    hourglassEpic: 'currentHourglassEpic',
+                    battleEssence: 'currentBattleEssence',
+                    freezeDriedNormal: 'currentFreezeDriedNormal',
+                    freezeDriedPremium: 'currentFreezeDriedPremium',
+                    freezeDriedDeluxe: 'currentFreezeDriedDeluxe'
+                };
+                Object.keys(legacyMap).forEach((k) => {
+                    const el = document.getElementById(legacyMap[k]);
+                    if (el && saved.currentResources[k] !== undefined) el.value = saved.currentResources[k];
+                });
+            }
+
+            // Upgrade goals
+            if (saved.upgradeGoals) {
+                Object.keys(saved.upgradeGoals).forEach((catKey) => {
+                    (saved.upgradeGoals[catKey] || []).forEach((goal, i) => {
+                        const s = document.getElementById(`${catKey}Item${i}Start`);
+                        const e = document.getElementById(`${catKey}Item${i}End`);
+                        if (s && goal.start !== undefined) s.value = goal.start;
+                        if (e && goal.end !== undefined) e.value = goal.end;
+                    });
+                    updateCategoryAverage(catKey);
+                });
+            }
+        } finally {
+            isRestoring = false;
+        }
+    }
+
+    function recalculateAndRender() {
+        const resultsEl = document.getElementById('results');
+        const sidebarBody = document.getElementById('liveSummaryBody');
+        const overallBadge = document.getElementById('liveOverallBadge');
+
+        if (!currentSeasonData || !currentUpgradeData) {
+            if (resultsEl) resultsEl.innerHTML = '';
+            if (overallBadge) overallBadge.textContent = '請選賽季';
+            if (sidebarBody) {
+                sidebarBody.innerHTML = `
+                    <div class="empty-state-card">
+                        <div class="empty-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <p class="mb-0 small">請先選擇賽季以啟用即時計算</p>
+                    </div>
+                `;
+            }
+            return;
+        }
+
+        const inputs = collectInputs();
+        const releaseDate = inputs.releaseDateStr ? new Date(inputs.releaseDateStr) : null;
+        const endDate = inputs.endDateStr ? new Date(inputs.endDateStr) : null;
+        const currentDate = inputs.currentDateStr ? new Date(inputs.currentDateStr) : null;
+
+        const results = computeAll({
+            seasonData: currentSeasonData,
+            upgradeData: currentUpgradeData,
+            freezeDriedData: getFreezeDried(),
+            constants: getConstants(),
+            config: getConfig(),
+            releaseDate,
+            endDate,
+            currentDate,
+            buyDailyDeal: inputs.buyDailyDeal,
+            selectedStaminaResource: inputs.selectedStaminaResource,
+            cartInputs: inputs.cartInputs,
+            secretRealmTools: inputs.secretRealmTools,
+            bondAdventureInputs: inputs.bondAdventureInputs,
+            stockInputs: inputs.stockInputs,
+            upgradeGoals: inputs.upgradeGoals
+        });
+
+        const context = {
+            seasonData: currentSeasonData,
+            upgradeData: currentUpgradeData,
+            constants: getConstants(),
+            config: getConfig(),
+            releaseDate: releaseDate || new Date(),
+            endDate: endDate || new Date((releaseDate || new Date()).getTime() + (currentSeasonData.total_day || 0) * 86400000)
+        };
+
+        const tpl = global.UpgradeTemplates;
+        if (sidebarBody && tpl) {
+            sidebarBody.innerHTML = tpl.renderLiveSidebar(results, context);
+        }
+
+        if (overallBadge) {
+            if (results.validationErrors.length) {
+                overallBadge.textContent = '輸入錯誤';
+                overallBadge.className = 'badge bg-danger';
+            } else {
+                const allOk = Object.values(results.comparison).every((c) => c.sufficient);
+                overallBadge.textContent = allOk ? '✅ 資源充足' : '❌ 資源不足';
+                overallBadge.className = `badge ${allOk ? 'bg-success' : 'bg-danger'}`;
+            }
+        }
+
+        if (resultsEl && tpl) {
+            resultsEl.innerHTML = '';
+            if (!results.validationErrors.length) {
+                resultsEl.appendChild(tpl.renderResourceComparison(results, context));
+                resultsEl.appendChild(tpl.renderStaminaSummary(results.stamina, context));
+                resultsEl.appendChild(tpl.renderProductionSummary(results, context));
+                resultsEl.appendChild(tpl.renderUpgradeRequirementsSummary(results.upgradeNeeds, context));
+            }
+        }
+    }
+
+    let debouncedLiveUpdate = null;
+
+    function triggerLiveUpdate() {
+        if (isRestoring) return;
+        if (!debouncedLiveUpdate) {
+            const debounceFn = window.AppShared?.Utils.debounce || ((fn) => fn);
+            debouncedLiveUpdate = debounceFn(() => {
+                saveState();
+                recalculateAndRender();
+            }, getConfig().debounce_ms || 150);
+        }
+        debouncedLiveUpdate();
+    }
+
+    function handleSeasonChange(opts = {}) {
+        const seasonId = document.getElementById('seasonSelect')?.value;
+        if (!seasonId || !dataStore.upgrades?.[seasonId]) {
+            currentSeasonData = null;
+            currentUpgradeData = null;
+            ['staminaCard', 'productionCard', 'currentResourcesCard', 'upgradeCard'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
+            recalculateAndRender();
+            return;
+        }
+
+        currentSeasonData = getSeasonList().find((s) => s.id === seasonId);
+        currentUpgradeData = dataStore.upgrades[seasonId];
+
+        window.AppTheme?.applySeason(currentSeasonData, getSeasonList());
+
+        const releaseInput = document.getElementById('releaseDate');
+        const defaultTime = getConfig().default_release_time || '08:00:00';
+        if (releaseInput && currentSeasonData?.release_date) {
+            releaseInput.value = `${currentSeasonData.release_date}T${defaultTime}`;
+        }
+        updateEndDateFromRelease();
+        renderSeasonDynamicSections();
+
+        if (!opts.skipRecalc) {
+            saveState();
+            recalculateAndRender();
+        }
+    }
+
+    function bindEvents() {
+        document.getElementById('seasonSelect')?.addEventListener('change', () => handleSeasonChange());
+        document.getElementById('releaseDate')?.addEventListener('change', () => {
+            updateEndDateFromRelease();
+            triggerLiveUpdate();
+        });
+
+        const container = document.getElementById('container-upgrade');
+        container?.addEventListener('input', (e) => {
+            if (e.target.matches('input')) triggerLiveUpdate();
+        });
+        container?.addEventListener('change', (e) => {
+            if (e.target.matches('input') && e.target.id !== 'releaseDate') {
+                triggerLiveUpdate();
+            }
+        });
+
+        document.getElementById('btnResetUpgrade')?.addEventListener('click', async () => {
+            const ok = await (window.AppShared?.UI.confirm({
+                title: '重置升級計算器',
+                message: '確定要清空已輸入的資源與升級目標並恢復預設值嗎？',
+                confirmText: '確定重置',
+                variant: 'danger'
+            }) ?? Promise.resolve(true));
+
+            if (!ok) return;
+
+            const cfg = getConfig();
+            window.AppShared?.Storage.remove(cfg.storage_key, cfg.legacy_storage_key);
+            renderStaticConfigInputs();
+            setCurrentDateTime();
+            const defaultSeason = dataStore.seasonsData?.current_season;
+            const select = document.getElementById('seasonSelect');
+            if (select && defaultSeason && dataStore.upgrades?.[defaultSeason]) {
+                select.value = defaultSeason;
+            }
+            selectedStaminaResource = null;
+            document.getElementById('buyDailyDeal').checked = false;
+            handleSeasonChange();
+            window.AppShared?.UI.toast('已重置所有設定', 'success');
+        });
+    }
+
+    function init(data) {
+        dataStore = data;
+        renderStaticConfigInputs();
+        loadSeasonOptions();
+        setCurrentDateTime();
+        bindEvents();
+
+        const cfg = getConfig();
+        const saved = window.AppShared?.Storage.load(cfg.storage_key, cfg.legacy_storage_key);
+
+        if (saved && saved.seasonId && dataStore.upgrades?.[saved.seasonId]) {
+            applySavedState(saved);
+            recalculateAndRender();
+        } else {
+            const defaultSeason = dataStore.seasonsData?.current_season;
+            const select = document.getElementById('seasonSelect');
+            if (select && defaultSeason && dataStore.upgrades?.[defaultSeason]) {
+                select.value = defaultSeason;
+                handleSeasonChange();
+            } else {
+                recalculateAndRender();
+            }
+        }
+    }
+
+    const api = {
+        init,
+        computeAll,
+        calculateStamina,
+        calculateItemNeeds
+    };
+
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = api;
+    } else {
+        global.UpgradeCalculator = api;
+    }
+})(typeof window !== 'undefined' ? window : globalThis);

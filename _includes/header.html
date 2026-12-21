@@ -1,0 +1,71 @@
+{% assign nav = site.data.navigation %}
+<header class="app-navbar sticky-top">
+  <div class="container app-navbar-inner">
+    <a class="app-brand" href="{{ nav.brand.url | relative_url }}">
+      <span class="app-brand-icon" aria-hidden="true">
+        <i class="{{ nav.brand.icon }}"></i>
+      </span>
+      <span class="app-brand-text">
+        <span class="app-brand-title">{{ nav.brand.title }}</span>
+        <span class="app-brand-subtitle d-none d-sm-inline">{{ nav.brand.subtitle }}</span>
+      </span>
+    </a>
+
+    <nav class="app-nav-tabs d-none d-md-flex" aria-label="計算器導覽">
+      {% for item in nav.primary %}
+        {% assign is_active = false %}
+        {% if item.match_urls contains page.url %}
+          {% assign is_active = true %}
+        {% endif %}
+        <a href="{{ item.url | relative_url }}"
+           class="app-nav-tab {% if is_active %}is-active{% endif %}"
+           {% if is_active %}aria-current="page"{% endif %}>
+          <i class="{{ item.icon }}" aria-hidden="true"></i>
+          <span>{{ item.short_title }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="app-nav-actions">
+      <div class="dropdown">
+        <button class="btn app-ext-btn dropdown-toggle"
+                type="button"
+                id="externalDbDropdown"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+          <i class="{{ nav.external_icon }} me-1" aria-hidden="true"></i>
+          <span>{{ nav.external_label }}</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end app-ext-menu" aria-labelledby="externalDbDropdown">
+          {% for ext in nav.external %}
+          <li>
+            <a class="dropdown-item app-ext-item"
+               href="{{ ext.url }}"
+               target="_blank"
+               rel="noopener noreferrer">
+              <i class="{{ ext.icon }} me-2" aria-hidden="true"></i>
+              <span>{{ ext.title }}</span>
+              <i class="fas fa-arrow-up-right-from-square ms-auto small opacity-50" aria-hidden="true"></i>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="app-mobile-tabbar d-md-none" aria-label="行動版導覽">
+  {% for item in nav.primary %}
+    {% assign is_active = false %}
+    {% if item.match_urls contains page.url %}
+      {% assign is_active = true %}
+    {% endif %}
+    <a href="{{ item.url | relative_url }}"
+       class="app-mobile-tab {% if is_active %}is-active{% endif %}"
+       {% if is_active %}aria-current="page"{% endif %}>
+      <i class="{{ item.icon }}" aria-hidden="true"></i>
+      <span>{{ item.short_title }}</span>
+    </a>
+  {% endfor %}
+</nav>

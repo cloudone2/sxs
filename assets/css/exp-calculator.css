@@ -1,205 +1,77 @@
-:root {
-  --season-color: #667eea;
-  --season-color-light: #764ba2;
-  --season-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --color-background: #f8f9fa;
-  --color-surface: #ffffff;
-  --color-text-primary: #2d3748;
-  --color-text-secondary: #4a5568;
-  --color-border: #e2e8f0;
-  --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.1);
-  --shadow-lg: 0 12px 24px rgba(15, 23, 42, 0.14);
-  --border-radius-sm: 10px;
-  --border-radius-lg: 16px;
-}
-
-body {
-  min-height: 100vh;
-}
-
-#container-exp {
-  color: var(--color-text-primary);
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.gradient-text {
-  background: var(--season-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-}
-
-.calculator-card {
-  border-radius: var(--border-radius-lg);
-  overflow: hidden;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-md);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.calculator-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-}
-
-.gradient-header {
-  background: var(--season-gradient);
-  position: relative;
-  overflow: hidden;
-}
-
-.gradient-header::before {
-  content: "";
-  position: absolute;
-  inset: -120% -20%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 60%);
-  animation: headerFloat 8s linear infinite;
-}
-
-@keyframes headerFloat {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.gradient-header > * {
-  position: relative;
-  z-index: 1;
-}
-
-.header-actions {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.header-actions .btn {
-  border-radius: 999px;
-  font-weight: 600;
-  min-height: 38px;
-}
-
-.section-title {
-  display: flex;
-  align-items: center;
-  font-weight: 700;
-  border-bottom: 2px solid var(--color-border);
-  padding-bottom: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.section-title i {
-  color: var(--season-color);
-}
-
-.input-label {
-  display: flex;
-  align-items: center;
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.input-label i {
-  color: var(--season-color);
-}
-
-.form-control-custom {
-  border: 2px solid var(--color-border);
-  border-radius: var(--border-radius-sm);
-  min-height: 44px;
-  box-shadow: none;
-}
-
-.form-control-custom:focus {
-  border-color: var(--season-color);
-  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--season-color) 25%, transparent);
-}
+/* ========================================
+   EXP TIME CALCULATOR SPECIFIC STYLES
+   ======================================== */
 
 .unit-select {
-  max-width: 110px;
+  max-width: 92px;
+  flex: 0 0 92px;
 }
 
-.result-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
+.accel-hint {
+  background: var(--app-info-bg);
+  border: 1px solid #bae6fd;
+  border-radius: var(--app-radius-sm);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.84rem;
+  color: var(--app-text-secondary);
 }
 
-.result-item {
-  border: 1px solid var(--color-border);
-  border-radius: var(--border-radius-sm);
-  padding: 0.75rem 0.9rem;
-  background: #fff;
+.exp-hero-banner {
+  background: linear-gradient(135deg, rgba(var(--season-color-rgb), 0.12) 0%, rgba(var(--season-color-rgb), 0.04) 100%);
+  border: 1px solid rgba(var(--season-color-rgb), 0.24);
+  border-radius: var(--app-radius-md);
+  padding: 1rem 1.1rem;
+}
+
+.exp-hero-value {
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--season-color-dark);
+}
+
+.exp-hero-banner .progress-bar {
+  background: var(--season-gradient);
+}
+
+.countdown-tile {
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  padding: 0.9rem 1rem;
+  height: 100%;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
-.result-label {
-  color: var(--color-text-secondary);
-  font-weight: 600;
-  font-size: 0.95rem;
+.countdown-tile-accent {
+  background: rgba(var(--season-color-rgb), 0.07);
+  border-color: rgba(var(--season-color-rgb), 0.28);
 }
 
-.result-value {
+.countdown-label {
+  font-size: 0.8rem;
   font-weight: 700;
-  font-size: 1rem;
-  text-align: right;
-  word-break: break-word;
+  color: var(--app-text-muted);
 }
 
-#season-exp-table thead th {
-  background: color-mix(in srgb, var(--season-color) 10%, white);
-  border-bottom-width: 1px;
+.countdown-value {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--app-text);
+  line-height: 1.25;
 }
 
-#season-exp-table td,
-#season-exp-table th {
-  white-space: nowrap;
+.countdown-sub {
+  font-size: 0.78rem;
+  color: var(--app-text-secondary);
+  margin-top: auto;
 }
 
-.toggle-icon {
-  transition: transform 0.2s ease;
-}
-
-[aria-expanded="true"] .toggle-icon {
-  transform: rotate(180deg);
-}
-
-@media (max-width: 991.98px) {
-  #container-exp .card-body {
-    padding: 1rem;
-  }
-
-  .result-item {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .result-value {
-    text-align: left;
-    width: 100%;
-  }
-}
-
-@media (max-width: 575.98px) {
-  .header-actions {
-    width: 100%;
-  }
-
-  .header-actions .btn {
-    flex: 1 1 auto;
-    border-radius: 10px;
-  }
-
-  .unit-select {
-    max-width: 95px;
-  }
+.exp-table-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
 }

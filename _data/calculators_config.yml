@@ -1,0 +1,204 @@
+# Centralized calculator configuration (zero-hardcode rules)
+
+star:
+  storage_key: sxs_star_calc_v2
+  legacy_storage_key: starCalcData
+  debounce_ms: 200
+  fields:
+    - key: level
+      input_id: i-level
+      score_key: score_level
+      baseline_key: fixed_level
+      multiplier: 1
+      min: 0
+      max: 500
+      example_offset: 10
+    - key: gear
+      input_id: i-gear
+      score_key: score_gear
+      baseline_key: fixed_level
+      multiplier: 5
+      min: 0
+      max: 500
+      example_offset: 8
+    - key: skill
+      input_id: i-skill
+      score_key: score_skill
+      baseline_key: fixed_level
+      multiplier: 8
+      min: 0
+      max: 500
+      example_offset: 5
+    - key: relics
+      input_id: i-relics
+      score_key: score_relics
+      baseline_key: fixed_relics_level
+      multiplier: 20
+      min: 0
+      max: 50
+      example_offset: 2
+    - key: pet
+      input_id: i-pet
+      score_key: score_pet
+      baseline_key: fixed_level
+      multiplier: 4
+      min: 0
+      max: 500
+      example_offset: 3
+  current_star:
+    input_id: i-current-star
+    min: 0
+    max: 10000
+    default: 0
+  timeline:
+    min_display_limit: 100
+    limit_multiplier: 1.1
+    limit_padding: 10
+    upcoming_threshold: 20
+
+upgrade:
+  storage_key: sxs_upgrade_calc_v2
+  legacy_storage_key: upgradeCalculator_autoSave
+  debounce_ms: 150
+  default_release_time: "08:00:00"
+  bond_adventure_daily_claims: 4
+  max_numeric_input: 999999999
+  resources:
+    - key: gold
+      name_zh: 金幣
+      icon: "💰"
+      purchasable_tool: true
+      cart_input_id: cartGold
+      cart_label: 金幣
+      stock_inputs:
+        - id: currentGold
+          label: 金幣
+          icon: "💰"
+          multiplier: 1
+    - key: refined_stone
+      name_zh: 粗煉石
+      icon: "🪨"
+      purchasable_tool: true
+      cart_input_id: cartRefinedStone
+      cart_label: 粗煉石
+      stock_inputs:
+        - id: currentRefinedStone
+          label: 粗煉石
+          icon: "🪨"
+          multiplier: 1
+    - key: hourglass
+      name_zh: 時之砂
+      icon: "⏳"
+      purchasable_tool: true
+      cart_input_id: cartHourglass
+      cart_label: 時之砂
+      stock_inputs:
+        - id: currentHourglass
+          label: 時之砂
+          icon: "⏳"
+          multiplier: 1
+        - id: currentHourglassRare
+          label: 稀有時之砂
+          icon: "⭐"
+          note: "= 5 時之砂"
+          multiplier: 5
+        - id: currentHourglassEpic
+          label: 史詩時之砂
+          icon: "💎"
+          note: "= 25 時之砂"
+          multiplier: 25
+    - key: battle_essence
+      name_zh: 歷戰精華
+      icon: "📖"
+      purchasable_tool: true
+      cart_input_id: cartBattleEssence
+      cart_label: 歷戰精華
+      stock_inputs:
+        - id: currentBattleEssence
+          label: 歷戰精華
+          icon: "📖"
+          multiplier: 1
+    - key: freeze_dried
+      name_zh: 凍乾 EXP
+      icon: "🥩"
+      purchasable_tool: false
+      unpurchasable_hint: "凍乾無法通過工具購買，建議調整羈絆冒險獲取量或降低升級目標"
+      cart_input_id: cartFreezeDried
+      cart_label: 普通凍乾
+      cart_freeze_dried_type: normal
+      stock_inputs:
+        - id: currentFreezeDriedNormal
+          label: 普通凍乾
+          icon: "🥩"
+          freeze_dried_type: normal
+        - id: currentFreezeDriedPremium
+          label: 優質凍乾
+          icon: "⭐"
+          freeze_dried_type: premium
+        - id: currentFreezeDriedDeluxe
+          label: 精品凍乾
+          icon: "💎"
+          freeze_dried_type: deluxe
+  categories:
+    gear:
+      count: 5
+      baseline_key: fixed_level
+      item_names:
+        - 武器
+        - 副武器
+        - 頭盔
+        - 鎧甲
+        - 戰靴
+    skill:
+      count: 8
+      baseline_key: fixed_level
+      item_prefix: 技能
+    relic:
+      count: 20
+      baseline_key: fixed_relics_level
+      item_prefix: 古遺物
+    pet:
+      count: 4
+      baseline_key: fixed_level
+      item_prefix: 幻獸
+
+skills:
+  storage_key: sxs_skills_calc_v1
+  default_fragment_per_draw: 10
+  default_card_count: 1
+
+exp:
+  storage_key: sxs_exp_calc_v1
+  acceleration_hours_per_use: 2
+  ticker_interval_ms: 1000
+  units:
+    - label: "個"
+      short_label: ""
+      value: 1
+    - label: "千"
+      short_label: "千"
+      value: 1000
+    - label: "萬"
+      short_label: "萬"
+      value: 10000
+    - label: "億"
+      short_label: "億"
+      value: 100000000
+  defaults:
+    current_level: 1
+    target_level: 2
+    current_exp: 0
+    current_exp_unit: 1
+    exp_per_hour: ""
+    exp_per_hour_unit: 10000
+    daily_accel: 0
+    stone_accel: 0
+  example:
+    current_level: 1
+    target_level: 10
+    current_exp: 0
+    current_exp_unit: 1
+    exp_per_hour: 5
+    exp_per_hour_unit: 10000
+    daily_accel: 3
+    stone_accel: 0
