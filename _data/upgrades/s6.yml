@@ -1,0 +1,1340 @@
+season: 6
+
+# Secret Realm Production Rates
+secret_realm:
+  name: "Secret Realm Production"
+  name_zh: "秘境產量"
+  icon: "🏰"
+  description: "Estimated production per run"
+  description_zh: "粗估值/單次產量"
+  resources:
+    - name: "Gold"
+      name_zh: "金幣"
+      key: "gold"
+      value: 100800
+      icon: "💰"
+      tool_name: "Gold Pickaxe"
+      tool_name_zh: "金礦鎬"
+    - name: "Refined Stone"
+      name_zh: "粗煉石"
+      key: "refined_stone"
+      value: 10080
+      icon: "🪨"
+      tool_name: "Iron Hammer"
+      tool_name_zh: "鐵礦錘"
+    - name: "Hourglass"
+      name_zh: "時之砂"
+      key: "hourglass"
+      value: 9240
+      icon: "⏳"
+      tool_name: "Sand Shovel"
+      tool_name_zh: "砂礦鏟"
+    - name: "Battle Essence"
+      name_zh: "歷戰精華"
+      key: "battle_essence"
+      value: 18000
+      icon: "📖"
+      tool_name: "Glove"
+      tool_name_zh: "拳套"
+
+# Stamina Production Rates
+stamina_production:
+  name: "Stamina Production"
+  name_zh: "體力產量"
+  icon: "⚡"
+  description: "Estimated production per 5 stamina"
+  description_zh: "粗估值/單次產量(5體力)"
+  stamina_cost: 5
+  resources:
+    - name: "Gold"
+      name_zh: "金幣"
+      key: "gold"
+      value: 144000
+      icon: "💰"
+    - name: "Refined Stone"
+      name_zh: "粗煉石"
+      key: "refined_stone"
+      value: 14400
+      icon: "🪨"
+    - name: "Hourglass"
+      name_zh: "時之砂"
+      key: "hourglass"
+      value: 12000
+      icon: "⏳"
+    - name: "Battle Essence"
+      name_zh: "歷戰精華"
+      key: "battle_essence"
+      value: 18000
+      icon: "📖"
+
+# Daily Bonus Stamina
+daily_stamina:
+  name: "Daily Bonus Stamina"
+  name_zh: "每日額外體力"
+  icon: "📅"
+  description: "Additional stamina sources per day"
+  description_zh: "每日額外體力來源"
+  sources:
+    - name: "Daily Missions"
+      name_zh: "每日任務"
+      key: "daily_missions"
+      amount: 20
+    - name: "Shop Treasury"
+      name_zh: "商店寶庫"
+      key: "shop_treasury"
+      amount: 30
+  total: 50
+
+categories:
+  gear:
+    name: "Gear Upgrades"
+    name_zh: "裝備升級"
+    icon: "⚔️"
+    suggested_level: 340
+    resources:
+      - name: "Refined Stone"
+        name_zh: "粗煉石"
+        key: "refined_stone"
+      - name: "Gold"
+        name_zh: "金幣"
+        key: "gold"
+    levels:
+      - level: 251
+        refined_stone: 173720
+        gold: 347440
+      - level: 252
+        refined_stone: 175440
+        gold: 350880
+      - level: 253
+        refined_stone: 177160
+        gold: 354320
+      - level: 254
+        refined_stone: 178880
+        gold: 357760
+      - level: 255
+        refined_stone: 180600
+        gold: 361200
+      - level: 256
+        refined_stone: 182320
+        gold: 364640
+      - level: 257
+        refined_stone: 184040
+        gold: 368080
+      - level: 258
+        refined_stone: 185760
+        gold: 371520
+      - level: 259
+        refined_stone: 187480
+        gold: 374960
+      - level: 260
+        refined_stone: 189200
+        gold: 378400
+      - level: 261
+        refined_stone: 190920
+        gold: 381840
+      - level: 262
+        refined_stone: 192640
+        gold: 385280
+      - level: 263
+        refined_stone: 194360
+        gold: 388720
+      - level: 264
+        refined_stone: 196080
+        gold: 392160
+      - level: 265
+        refined_stone: 197800
+        gold: 395600
+      - level: 266
+        refined_stone: 199520
+        gold: 399040
+      - level: 267
+        refined_stone: 201240
+        gold: 402480
+      - level: 268
+        refined_stone: 202960
+        gold: 405920
+      - level: 269
+        refined_stone: 204680
+        gold: 409360
+      - level: 270
+        refined_stone: 206400
+        gold: 412800
+      - level: 271
+        refined_stone: 208120
+        gold: 416240
+      - level: 272
+        refined_stone: 209840
+        gold: 419680
+      - level: 273
+        refined_stone: 211560
+        gold: 423120
+      - level: 274
+        refined_stone: 213280
+        gold: 426560
+      - level: 275
+        refined_stone: 215000
+        gold: 430000
+      - level: 276
+        refined_stone: 216720
+        gold: 433440
+      - level: 277
+        refined_stone: 218440
+        gold: 436880
+      - level: 278
+        refined_stone: 220160
+        gold: 440320
+      - level: 279
+        refined_stone: 221880
+        gold: 443760
+      - level: 280
+        refined_stone: 223600
+        gold: 447200
+      - level: 281
+        refined_stone: 225320
+        gold: 450640
+      - level: 282
+        refined_stone: 227040
+        gold: 454080
+      - level: 283
+        refined_stone: 228760
+        gold: 457520
+      - level: 284
+        refined_stone: 230480
+        gold: 460960
+      - level: 285
+        refined_stone: 232200
+        gold: 464400
+      - level: 286
+        refined_stone: 233920
+        gold: 467840
+      - level: 287
+        refined_stone: 235640
+        gold: 471280
+      - level: 288
+        refined_stone: 237360
+        gold: 474720
+      - level: 289
+        refined_stone: 239080
+        gold: 478160
+      - level: 290
+        refined_stone: 240800
+        gold: 481600
+      - level: 291
+        refined_stone: 242520
+        gold: 485040
+      - level: 292
+        refined_stone: 244240
+        gold: 488480
+      - level: 293
+        refined_stone: 245960
+        gold: 491920
+      - level: 294
+        refined_stone: 247680
+        gold: 495360
+      - level: 295
+        refined_stone: 249400
+        gold: 498800
+      - level: 296
+        refined_stone: 251120
+        gold: 502240
+      - level: 297
+        refined_stone: 252840
+        gold: 505680
+      - level: 298
+        refined_stone: 254560
+        gold: 509120
+      - level: 299
+        refined_stone: 256280
+        gold: 512560
+      - level: 300
+        refined_stone: 258000
+        gold: 516000
+      - level: 301
+        refined_stone: 259720
+        gold: 519440
+      - level: 302
+        refined_stone: 261440
+        gold: 522880
+      - level: 303
+        refined_stone: 263160
+        gold: 526320
+      - level: 304
+        refined_stone: 264880
+        gold: 529760
+      - level: 305
+        refined_stone: 266600
+        gold: 533200
+      - level: 306
+        refined_stone: 268320
+        gold: 536640
+      - level: 307
+        refined_stone: 270040
+        gold: 540080
+      - level: 308
+        refined_stone: 271760
+        gold: 543520
+      - level: 309
+        refined_stone: 273480
+        gold: 546960
+      - level: 310
+        refined_stone: 275200
+        gold: 550400
+      - level: 311
+        refined_stone: 276920
+        gold: 553840
+      - level: 312
+        refined_stone: 278640
+        gold: 557280
+      - level: 313
+        refined_stone: 280360
+        gold: 560720
+      - level: 314
+        refined_stone: 282080
+        gold: 564160
+      - level: 315
+        refined_stone: 283800
+        gold: 567600
+      - level: 316
+        refined_stone: 285520
+        gold: 571040
+      - level: 317
+        refined_stone: 287240
+        gold: 574480
+      - level: 318
+        refined_stone: 288960
+        gold: 577920
+      - level: 319
+        refined_stone: 290680
+        gold: 581360
+      - level: 320
+        refined_stone: 292400
+        gold: 584800
+      - level: 321
+        refined_stone: 294120
+        gold: 588240
+      - level: 322
+        refined_stone: 295840
+        gold: 591680
+      - level: 323
+        refined_stone: 297560
+        gold: 595120
+      - level: 324
+        refined_stone: 299280
+        gold: 598560
+      - level: 325
+        refined_stone: 301000
+        gold: 602000
+      - level: 326
+        refined_stone: 302720
+        gold: 605440
+      - level: 327
+        refined_stone: 304440
+        gold: 608880
+      - level: 328
+        refined_stone: 306160
+        gold: 612320
+      - level: 329
+        refined_stone: 307880
+        gold: 615760
+      - level: 330
+        refined_stone: 309600
+        gold: 619200
+      - level: 331
+        refined_stone: 311320
+        gold: 622640
+      - level: 332
+        refined_stone: 313040
+        gold: 626080
+      - level: 333
+        refined_stone: 314760
+        gold: 629520
+      - level: 334
+        refined_stone: 316480
+        gold: 632960
+      - level: 335
+        refined_stone: 318200
+        gold: 636400
+      - level: 336
+        refined_stone: 319920
+        gold: 639840
+      - level: 337
+        refined_stone: 321640
+        gold: 643280
+      - level: 338
+        refined_stone: 323360
+        gold: 646720
+      - level: 339
+        refined_stone: 325080
+        gold: 650160
+      - level: 340
+        refined_stone: 326800
+        gold: 653600
+      - level: 341
+        refined_stone: 328520
+        gold: 657040
+      - level: 342
+        refined_stone: 330240
+        gold: 660480
+      - level: 343
+        refined_stone: 331960
+        gold: 663920
+      - level: 344
+        refined_stone: 333680
+        gold: 667360
+      - level: 345
+        refined_stone: 335400
+        gold: 670800
+      - level: 346
+        refined_stone: 337120
+        gold: 674240
+      - level: 347
+        refined_stone: 338840
+        gold: 677680
+      - level: 348
+        refined_stone: 340560
+        gold: 681120
+      - level: 349
+        refined_stone: 342280
+        gold: 684560
+      - level: 350
+        refined_stone: 344000
+        gold: 688000
+      - level: 351
+        refined_stone: 345720
+        gold: 691440
+      - level: 352
+        refined_stone: 347440
+        gold: 694880
+      - level: 353
+        refined_stone: 349160
+        gold: 698320
+      - level: 354
+        refined_stone: 350880
+        gold: 701760
+      - level: 355
+        refined_stone: 352600
+        gold: 705200
+      - level: 356
+        refined_stone: 354320
+        gold: 708640
+      - level: 357
+        refined_stone: 356040
+        gold: 712080
+      - level: 358
+        refined_stone: 357760
+        gold: 715520
+      - level: 359
+        refined_stone: 359480
+        gold: 718960
+      - level: 360
+        refined_stone: 361200
+        gold: 722400
+      - level: 361
+        refined_stone: 362920
+        gold: 725840
+      - level: 362
+        refined_stone: 364640
+        gold: 729280
+      - level: 363
+        refined_stone: 366360
+        gold: 732720
+      - level: 364
+        refined_stone: 368080
+        gold: 736160
+      - level: 365
+        refined_stone: 369800
+        gold: 739600
+      - level: 366
+        refined_stone: 371520
+        gold: 743040
+      - level: 367
+        refined_stone: 373240
+        gold: 746480
+      - level: 368
+        refined_stone: 374960
+        gold: 749920
+      - level: 369
+        refined_stone: 376680
+        gold: 753360
+      - level: 370
+        refined_stone: 378400
+        gold: 756800
+      - level: 371
+        refined_stone: 380120
+        gold: 760240
+      - level: 372
+        refined_stone: 381840
+        gold: 763680
+      - level: 373
+        refined_stone: 383560
+        gold: 767120
+      - level: 374
+        refined_stone: 385280
+        gold: 770560
+      - level: 375
+        refined_stone: 387000
+        gold: 774000
+      - level: 376
+        refined_stone: 388720
+        gold: 777440
+      - level: 377
+        refined_stone: 390440
+        gold: 780880
+      - level: 378
+        refined_stone: 392160
+        gold: 784320
+      - level: 379
+        refined_stone: 393880
+        gold: 787760
+      - level: 380
+        refined_stone: 395600
+        gold: 791200
+      - level: 381
+        refined_stone: 397320
+        gold: 794640
+      - level: 382
+        refined_stone: 399040
+        gold: 798080
+      - level: 383
+        refined_stone: 400760
+        gold: 801520
+      - level: 384
+        refined_stone: 402480
+        gold: 804960
+      - level: 385
+        refined_stone: 404200
+        gold: 808400
+      - level: 386
+        refined_stone: 405920
+        gold: 811840
+      - level: 387
+        refined_stone: 407640
+        gold: 815280
+      - level: 388
+        refined_stone: 409360
+        gold: 818720
+      - level: 389
+        refined_stone: 411080
+        gold: 822160
+      - level: 390
+        refined_stone: 412800
+        gold: 825600
+      - level: 391
+        refined_stone: 414520
+        gold: 829040
+      - level: 392
+        refined_stone: 416240
+        gold: 832480
+      - level: 393
+        refined_stone: 417960
+        gold: 835920
+      - level: 394
+        refined_stone: 419680
+        gold: 839360
+      - level: 395
+        refined_stone: 421400
+        gold: 842800
+      - level: 396
+        refined_stone: 423120
+        gold: 846240
+      - level: 397
+        refined_stone: 424840
+        gold: 849680
+      - level: 398
+        refined_stone: 426560
+        gold: 853120
+      - level: 399
+        refined_stone: 428280
+        gold: 856560
+      - level: 400
+        refined_stone: 428280
+        gold: 856560
+      - level: 401
+        refined_stone: 428280
+        gold: 856560
+      - level: 402
+        refined_stone: 428280
+        gold: 856560
+      - level: 403
+        refined_stone: 428280
+        gold: 856560
+      - level: 404
+        refined_stone: 428280
+        gold: 856560
+      - level: 405
+        refined_stone: 428280
+        gold: 856560
+      - level: 406
+        refined_stone: 428280
+        gold: 856560
+      - level: 407
+        refined_stone: 428280
+        gold: 856560
+      - level: 408
+        refined_stone: 428280
+        gold: 856560
+      - level: 409
+        refined_stone: 428280
+        gold: 856560
+      - level: 410
+        refined_stone: 428280
+        gold: 856560
+      - level: 411
+        refined_stone: 428280
+        gold: 856560
+      - level: 412
+        refined_stone: 428280
+        gold: 856560
+      - level: 413
+        refined_stone: 428280
+        gold: 856560
+      - level: 414
+        refined_stone: 428280
+        gold: 856560
+      - level: 415
+        refined_stone: 428280
+        gold: 856560
+      - level: 416
+        refined_stone: 428280
+        gold: 856560
+      - level: 417
+        refined_stone: 428280
+        gold: 856560
+      - level: 418
+        refined_stone: 428280
+        gold: 856560
+      - level: 419
+        refined_stone: 428280
+        gold: 856560
+      - level: 420
+        refined_stone: 428280
+        gold: 856560
+      - level: 421
+        refined_stone: 428280
+        gold: 856560
+      - level: 422
+        refined_stone: 428280
+        gold: 856560
+      - level: 423
+        refined_stone: 428280
+        gold: 856560
+      - level: 424
+        refined_stone: 428280
+        gold: 856560
+      - level: 425
+        refined_stone: 428280
+        gold: 856560
+
+
+  relic:
+    name: "Relic Upgrades"
+    name_zh: "古遺物升級"
+    icon: "✨"
+    suggested_level: 34
+    resources:
+      - name: "Hourglass"
+        name_zh: "時之砂"
+        key: "hourglass"
+      - name: "Gold"
+        name_zh: "金幣"
+        key: "gold"
+    levels:
+      - level: 25
+        hourglass: 350000
+        gold: 630000
+      - level: 26
+        hourglass: 385000
+        gold: 693000
+      - level: 27
+        hourglass: 420000
+        gold: 756000
+      - level: 28
+        hourglass: 455000
+        gold: 819000
+      - level: 29
+        hourglass: 490000
+        gold: 882000
+      - level: 30
+        hourglass: 525000
+        gold: 945000
+      - level: 31
+        hourglass: 560000
+        gold: 1008000
+      - level: 32
+        hourglass: 595000
+        gold: 1071000
+      - level: 33
+        hourglass: 630000
+        gold: 1134000
+      - level: 34
+        hourglass: 665000
+        gold: 1197000
+      - level: 35
+        hourglass: 700000
+        gold: 1260000
+      - level: 36
+        hourglass: 735000
+        gold: 1323000
+      - level: 37
+        hourglass: 770000
+        gold: 1386000
+      - level: 38
+        hourglass: 805000
+        gold: 1449000
+      - level: 39
+        hourglass: 840000
+        gold: 1512000
+      - level: 40
+        hourglass: 875000
+        gold: 1575000
+      - level: 41
+        hourglass: 910000
+        gold: 1638000
+      - level: 42
+        hourglass: 945000
+        gold: 1701000
+
+
+  skill:
+    name: "Skill Upgrades"
+    name_zh: "技能升級"
+    icon: "📚"
+    suggested_level: 340
+    resources:
+      - name: "Battle Essence"
+        name_zh: "歷戰精華"
+        key: "battle_essence"
+    levels:
+      - level: 251
+        battle_essence: 108625
+      - level: 252
+        battle_essence: 109710
+      - level: 253
+        battle_essence: 110800
+      - level: 254
+        battle_essence: 111885
+      - level: 255
+        battle_essence: 112970
+      - level: 256
+        battle_essence: 114055
+      - level: 257
+        battle_essence: 115145
+      - level: 258
+        battle_essence: 116230
+      - level: 259
+        battle_essence: 117315
+      - level: 260
+        battle_essence: 118400
+      - level: 261
+        battle_essence: 119490
+      - level: 262
+        battle_essence: 120575
+      - level: 263
+        battle_essence: 121660
+      - level: 264
+        battle_essence: 122745
+      - level: 265
+        battle_essence: 123835
+      - level: 266
+        battle_essence: 124920
+      - level: 267
+        battle_essence: 126005
+      - level: 268
+        battle_essence: 127090
+      - level: 269
+        battle_essence: 128180
+      - level: 270
+        battle_essence: 129265
+      - level: 271
+        battle_essence: 130350
+      - level: 272
+        battle_essence: 131435
+      - level: 273
+        battle_essence: 132525
+      - level: 274
+        battle_essence: 133610
+      - level: 275
+        battle_essence: 134695
+      - level: 276
+        battle_essence: 135780
+      - level: 277
+        battle_essence: 136870
+      - level: 278
+        battle_essence: 137955
+      - level: 279
+        battle_essence: 139040
+      - level: 280
+        battle_essence: 140125
+      - level: 281
+        battle_essence: 141215
+      - level: 282
+        battle_essence: 142300
+      - level: 283
+        battle_essence: 143385
+      - level: 284
+        battle_essence: 144470
+      - level: 285
+        battle_essence: 145560
+      - level: 286
+        battle_essence: 146645
+      - level: 287
+        battle_essence: 147730
+      - level: 288
+        battle_essence: 148815
+      - level: 289
+        battle_essence: 149905
+      - level: 290
+        battle_essence: 150990
+      - level: 291
+        battle_essence: 152075
+      - level: 292
+        battle_essence: 153160
+      - level: 293
+        battle_essence: 154250
+      - level: 294
+        battle_essence: 155335
+      - level: 295
+        battle_essence: 156420
+      - level: 296
+        battle_essence: 157505
+      - level: 297
+        battle_essence: 158595
+      - level: 298
+        battle_essence: 159680
+      - level: 299
+        battle_essence: 160765
+      - level: 300
+        battle_essence: 161850
+      - level: 301
+        battle_essence: 162940
+      - level: 302
+        battle_essence: 164025
+      - level: 303
+        battle_essence: 165110
+      - level: 304
+        battle_essence: 166195
+      - level: 305
+        battle_essence: 167285
+      - level: 306
+        battle_essence: 168370
+      - level: 307
+        battle_essence: 169455
+      - level: 308
+        battle_essence: 170540
+      - level: 309
+        battle_essence: 171630
+      - level: 310
+        battle_essence: 172715
+      - level: 311
+        battle_essence: 173800
+      - level: 312
+        battle_essence: 174885
+      - level: 313
+        battle_essence: 175975
+      - level: 314
+        battle_essence: 177060
+      - level: 315
+        battle_essence: 178145
+      - level: 316
+        battle_essence: 179230
+      - level: 317
+        battle_essence: 180320
+      - level: 318
+        battle_essence: 181405
+      - level: 319
+        battle_essence: 182490
+      - level: 320
+        battle_essence: 183575
+      - level: 321
+        battle_essence: 184665
+      - level: 322
+        battle_essence: 185750
+      - level: 323
+        battle_essence: 186835
+      - level: 324
+        battle_essence: 187920
+      - level: 325
+        battle_essence: 189010
+      - level: 326
+        battle_essence: 190095
+      - level: 327
+        battle_essence: 191180
+      - level: 328
+        battle_essence: 192265
+      - level: 329
+        battle_essence: 193355
+      - level: 330
+        battle_essence: 194440
+      - level: 331
+        battle_essence: 195525
+      - level: 332
+        battle_essence: 196610
+      - level: 333
+        battle_essence: 197700
+      - level: 334
+        battle_essence: 198785
+      - level: 335
+        battle_essence: 199870
+      - level: 336
+        battle_essence: 200955
+      - level: 337
+        battle_essence: 202045
+      - level: 338
+        battle_essence: 203130
+      - level: 339
+        battle_essence: 204215
+      - level: 340
+        battle_essence: 205300
+      - level: 341
+        battle_essence: 206390
+      - level: 342
+        battle_essence: 207475
+      - level: 343
+        battle_essence: 208560
+      - level: 344
+        battle_essence: 209645
+      - level: 345
+        battle_essence: 210735
+      - level: 346
+        battle_essence: 211820
+      - level: 347
+        battle_essence: 212905
+      - level: 348
+        battle_essence: 213990
+      - level: 349
+        battle_essence: 215080
+      - level: 350
+        battle_essence: 216165
+      - level: 351
+        battle_essence: 217250
+      - level: 352
+        battle_essence: 218335
+      - level: 353
+        battle_essence: 219425
+      - level: 354
+        battle_essence: 220510
+      - level: 355
+        battle_essence: 221595
+      - level: 356
+        battle_essence: 222680
+      - level: 357
+        battle_essence: 223770
+      - level: 358
+        battle_essence: 224855
+      - level: 359
+        battle_essence: 225940
+      - level: 360
+        battle_essence: 227025
+      - level: 361
+        battle_essence: 228115
+      - level: 362
+        battle_essence: 229200
+      - level: 363
+        battle_essence: 230285
+      - level: 364
+        battle_essence: 231370
+      - level: 365
+        battle_essence: 232460
+      - level: 366
+        battle_essence: 233545
+      - level: 367
+        battle_essence: 234630
+      - level: 368
+        battle_essence: 235715
+      - level: 369
+        battle_essence: 236805
+      - level: 370
+        battle_essence: 237890
+      - level: 371
+        battle_essence: 238975
+      - level: 372
+        battle_essence: 240060
+      - level: 373
+        battle_essence: 241150
+      - level: 374
+        battle_essence: 242235
+      - level: 375
+        battle_essence: 243320
+      - level: 376
+        battle_essence: 244405
+      - level: 377
+        battle_essence: 245495
+      - level: 378
+        battle_essence: 246580
+      - level: 379
+        battle_essence: 247665
+      - level: 380
+        battle_essence: 248750
+      - level: 381
+        battle_essence: 249840
+      - level: 382
+        battle_essence: 250925
+      - level: 383
+        battle_essence: 252010
+      - level: 384
+        battle_essence: 253095
+      - level: 385
+        battle_essence: 254185
+      - level: 386
+        battle_essence: 255270
+      - level: 387
+        battle_essence: 256355
+      - level: 388
+        battle_essence: 257440
+      - level: 389
+        battle_essence: 258530
+      - level: 390
+        battle_essence: 259615
+      - level: 391
+        battle_essence: 260700
+      - level: 392
+        battle_essence: 261785
+      - level: 393
+        battle_essence: 262875
+      - level: 394
+        battle_essence: 263960
+      - level: 395
+        battle_essence: 265045
+      - level: 396
+        battle_essence: 266130
+      - level: 397
+        battle_essence: 267220
+      - level: 398
+        battle_essence: 268305
+      - level: 399
+        battle_essence: 269390
+      - level: 400
+        battle_essence: 270475
+      - level: 401
+        battle_essence: 271565
+      - level: 402
+        battle_essence: 272650
+      - level: 403
+        battle_essence: 273735
+      - level: 404
+        battle_essence: 274820
+      - level: 405
+        battle_essence: 275910
+      - level: 406
+        battle_essence: 276995
+      - level: 407
+        battle_essence: 278080
+      - level: 408
+        battle_essence: 279165
+      - level: 409
+        battle_essence: 280255
+      - level: 410
+        battle_essence: 281340
+      - level: 411
+        battle_essence: 282425
+      - level: 412
+        battle_essence: 283510
+      - level: 413
+        battle_essence: 284600
+      - level: 414
+        battle_essence: 285685
+      - level: 415
+        battle_essence: 286770
+      - level: 416
+        battle_essence: 287855
+      - level: 417
+        battle_essence: 288945
+      - level: 418
+        battle_essence: 290030
+      - level: 419
+        battle_essence: 291115
+      - level: 420
+        battle_essence: 292200
+      - level: 421
+        battle_essence: 293290
+      - level: 422
+        battle_essence: 294375
+      - level: 423
+        battle_essence: 295460
+      - level: 424
+        battle_essence: 296545
+      - level: 425
+        battle_essence: 297635
+      - level: 426
+        battle_essence: 298720
+      - level: 427
+        battle_essence: 299805
+      - level: 428
+        battle_essence: 300890
+      - level: 429
+        battle_essence: 301980
+      - level: 430
+        battle_essence: 303065
+
+
+  pet:
+    name: "Pet Upgrades"
+    name_zh: "幻獸升級"
+    icon: "🐾"
+    suggested_level: 340
+    resources:
+      - name: "Freeze-Dried Food"
+        name_zh: "凍乾"
+        key: "freeze_dried"
+    levels:
+      - level: 251
+        freeze_dried: 813000
+      - level: 252
+        freeze_dried: 829000
+      - level: 253
+        freeze_dried: 846000
+      - level: 254
+        freeze_dried: 862000
+      - level: 255
+        freeze_dried: 878000
+      - level: 256
+        freeze_dried: 894000
+      - level: 257
+        freeze_dried: 911000
+      - level: 258
+        freeze_dried: 927000
+      - level: 259
+        freeze_dried: 943000
+      - level: 260
+        freeze_dried: 960000
+      - level: 261
+        freeze_dried: 976000
+      - level: 262
+        freeze_dried: 992000
+      - level: 263
+        freeze_dried: 1000000
+      - level: 264
+        freeze_dried: 1017000
+      - level: 265
+        freeze_dried: 1034000
+      - level: 266
+        freeze_dried: 1051000
+      - level: 267
+        freeze_dried: 1069000
+      - level: 268
+        freeze_dried: 1086000
+      - level: 269
+        freeze_dried: 1103000
+      - level: 270
+        freeze_dried: 1120000
+      - level: 271
+        freeze_dried: 1136000
+      - level: 272
+        freeze_dried: 1152000
+      - level: 273
+        freeze_dried: 1168000
+      - level: 274
+        freeze_dried: 1184000
+      - level: 275
+        freeze_dried: 1200000
+      - level: 276
+        freeze_dried: 1216000
+      - level: 277
+        freeze_dried: 1232000
+      - level: 278
+        freeze_dried: 1248000
+      - level: 279
+        freeze_dried: 1264000
+      - level: 280
+        freeze_dried: 1280000
+      - level: 281
+        freeze_dried: 1296000
+      - level: 282
+        freeze_dried: 1312000
+      - level: 283
+        freeze_dried: 1328000
+      - level: 284
+        freeze_dried: 1344000
+      - level: 285
+        freeze_dried: 1360000
+      - level: 286
+        freeze_dried: 1376000
+      - level: 287
+        freeze_dried: 1392000
+      - level: 288
+        freeze_dried: 1408000
+      - level: 289
+        freeze_dried: 1424000
+      - level: 290
+        freeze_dried: 1440000
+      - level: 291
+        freeze_dried: 1457000
+      - level: 292
+        freeze_dried: 1474000
+      - level: 293
+        freeze_dried: 1491000
+      - level: 294
+        freeze_dried: 1508000
+      - level: 295
+        freeze_dried: 1525000
+      - level: 296
+        freeze_dried: 1542000
+      - level: 297
+        freeze_dried: 1559000
+      - level: 298
+        freeze_dried: 1576000
+      - level: 299
+        freeze_dried: 1593000
+      - level: 300
+        freeze_dried: 1610000
+      - level: 301
+        freeze_dried: 1619000
+      - level: 302
+        freeze_dried: 1627000
+      - level: 303
+        freeze_dried: 1636000
+      - level: 304
+        freeze_dried: 1644000
+      - level: 305
+        freeze_dried: 1653000
+      - level: 306
+        freeze_dried: 1661000
+      - level: 307
+        freeze_dried: 1670000
+      - level: 308
+        freeze_dried: 1678000
+      - level: 309
+        freeze_dried: 1687000
+      - level: 310
+        freeze_dried: 1695000
+      - level: 311
+        freeze_dried: 1704000
+      - level: 312
+        freeze_dried: 1712000
+      - level: 313
+        freeze_dried: 1721000
+      - level: 314
+        freeze_dried: 1729000
+      - level: 315
+        freeze_dried: 1738000
+      - level: 316
+        freeze_dried: 1746000
+      - level: 317
+        freeze_dried: 1755000
+      - level: 318
+        freeze_dried: 1763000
+      - level: 319
+        freeze_dried: 1772000
+      - level: 320
+        freeze_dried: 1780000
+      - level: 321
+        freeze_dried: 1788000
+      - level: 322
+        freeze_dried: 1796000
+      - level: 323
+        freeze_dried: 1804000
+      - level: 324
+        freeze_dried: 1812000
+      - level: 325
+        freeze_dried: 1820000
+      - level: 326
+        freeze_dried: 1828000
+      - level: 327
+        freeze_dried: 1836000
+      - level: 328
+        freeze_dried: 1844000
+      - level: 329
+        freeze_dried: 1852000
+      - level: 330
+        freeze_dried: 1860000
+      - level: 331
+        freeze_dried: 1868000
+      - level: 332
+        freeze_dried: 1876000
+      - level: 333
+        freeze_dried: 1884000
+      - level: 334
+        freeze_dried: 1892000
+      - level: 335
+        freeze_dried: 1900000
+      - level: 336
+        freeze_dried: 1908000
+      - level: 337
+        freeze_dried: 1916000
+      - level: 338
+        freeze_dried: 1924000
+      - level: 339
+        freeze_dried: 1932000
+      - level: 340
+        freeze_dried: 1940000
+      - level: 341
+        freeze_dried: 1948000
+      - level: 342
+        freeze_dried: 1956000
+      - level: 343
+        freeze_dried: 1964000
+      - level: 344
+        freeze_dried: 1972000
+      - level: 345
+        freeze_dried: 1980000
+      - level: 346
+        freeze_dried: 1988000
+      - level: 347
+        freeze_dried: 1996000
+      - level: 348
+        freeze_dried: 2004000
+      - level: 349
+        freeze_dried: 2012000
+      - level: 350
+        freeze_dried: 2020000
+      - level: 351
+        freeze_dried: 2028000
+      - level: 352
+        freeze_dried: 2036000
+      - level: 353
+        freeze_dried: 2044000
+      - level: 354
+        freeze_dried: 2052000
+      - level: 355
+        freeze_dried: 2060000
+      - level: 356
+        freeze_dried: 2068000
+      - level: 357
+        freeze_dried: 2076000
+      - level: 358
+        freeze_dried: 2084000
+      - level: 359
+        freeze_dried: 2092000
+      - level: 360
+        freeze_dried: 2100000
+      - level: 361
+        freeze_dried: 2108000
+      - level: 362
+        freeze_dried: 2116000
+      - level: 363
+        freeze_dried: 2124000
+      - level: 364
+        freeze_dried: 2132000
+      - level: 365
+        freeze_dried: 2140000
+      - level: 366
+        freeze_dried: 2148000
+      - level: 367
+        freeze_dried: 2156000
+      - level: 368
+        freeze_dried: 2164000
+      - level: 369
+        freeze_dried: 2172000
+      - level: 370
+        freeze_dried: 2180000
+      - level: 371
+        freeze_dried: 2188000
+      - level: 372
+        freeze_dried: 2196000
+      - level: 373
+        freeze_dried: 2204000
+      - level: 374
+        freeze_dried: 2212000
+      - level: 375
+        freeze_dried: 2220000
+      - level: 376
+        freeze_dried: 2228000
+      - level: 377
+        freeze_dried: 2236000
+      - level: 378
+        freeze_dried: 2244000
+      - level: 379
+        freeze_dried: 2252000
+      - level: 380
+        freeze_dried: 2260000
+
