@@ -160,6 +160,17 @@ title: 原初之星
               <div class="milestone-info" id="milestone-info">{{ ui.results.calculating }}</div>
             </div>
 
+            <!-- Live Current Season Star Recommendations -->
+            <div class="recommend-live-box mb-3" id="season-recommend-card" style="display: none;">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="milestone-title">
+                  <i class="fas fa-award me-1"></i>{{ ui.recommendations.live_title }}
+                </span>
+                <span class="badge bg-light text-dark border tabular-nums" id="season-recommend-progress">0 / 0</span>
+              </div>
+              <div class="recommend-live-list" id="season-recommend-list"></div>
+            </div>
+
             <!-- Unified Calculation Breakdown -->
             <div class="breakdown-box">
               <div class="breakdown-header">
@@ -236,6 +247,55 @@ title: 原初之星
               <p class="mb-0">{{ ui.timeline.waiting }}</p>
             </li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Per-Season Star Recommendations Boxes -->
+  <div class="card calc-card mt-4" id="all-seasons-recommend">
+    <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex align-items-center gap-2 flex-wrap">
+        <h5><i class="fas fa-trophy me-2"></i>{{ ui.recommendations.all_seasons_title }}</h5>
+        <span class="small opacity-75">{{ ui.recommendations.all_seasons_hint }}</span>
+      </div>
+      <button class="btn btn-collapse-toggle" type="button"
+              data-bs-toggle="collapse" data-bs-target="#all-seasons-recommend-content"
+              aria-expanded="true" aria-controls="all-seasons-recommend-content">
+        展開/收合 <i class="fas fa-chevron-down toggle-icon ms-1"></i>
+      </button>
+    </div>
+    <div class="collapse show" id="all-seasons-recommend-content">
+      <div class="card-body">
+        <div class="row g-3" id="season-recommend-boxes">
+          {% assign sorted_rec_seasons = site.data.seasons.seasons | sort: "season_number" | reverse %}
+          {% for item in sorted_rec_seasons %}
+            {% if item.recommended_stars and item.recommended_stars.size > 0 %}
+            <div class="col-md-6 col-xl-4">
+              <div class="season-recommend-box"
+                   role="button"
+                   tabindex="0"
+                   data-season-id="{{ item.id }}"
+                   style="--box-season-color: {{ item.theme_color }};">
+                <div class="season-recommend-box-header">
+                  <span class="fw-bold">{{ item.title }}</span>
+                  <span class="season-active-pill badge" style="display: none;">當前賽季</span>
+                </div>
+                <ul class="season-recommend-rows">
+                  {% for rec in item.recommended_stars %}
+                  <li class="season-recommend-row" data-rec-stars="{{ rec.stars }}">
+                    <span class="season-recommend-label">{{ rec.label }}</span>
+                    <span class="d-flex align-items-center gap-1">
+                      <strong class="tabular-nums">{{ rec.stars }} ★</strong>
+                      <span class="season-rec-status" aria-hidden="true"></span>
+                    </span>
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+            {% endif %}
+          {% endfor %}
         </div>
       </div>
     </div>

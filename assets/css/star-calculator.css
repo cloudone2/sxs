@@ -241,6 +241,129 @@
   color: var(--app-text-muted);
 }
 
+.timeline-rec-badge {
+  background: rgba(var(--season-color-rgb), 0.14);
+  color: var(--season-color-dark);
+  border: 1px solid rgba(var(--season-color-rgb), 0.3);
+  font-weight: 700;
+}
+
+/* Live Current Season Recommendations */
+.recommend-live-box {
+  background: var(--app-surface-subtle);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
+  padding: 0.85rem 1rem;
+}
+
+.recommend-live-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.recommend-live-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--app-radius-xs);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  font-size: 0.84rem;
+}
+
+.recommend-live-item.is-achieved {
+  background: var(--app-success-bg);
+  border-color: #bbf7d0;
+}
+
+.recommend-live-item.is-next-target {
+  background: rgba(var(--season-color-rgb), 0.08);
+  border-color: var(--season-color);
+}
+
+.recommend-live-label {
+  font-weight: 600;
+  color: var(--app-text-secondary);
+}
+
+/* Per-Season Recommend Boxes */
+.season-recommend-box {
+  height: 100%;
+  background: var(--app-surface);
+  border: 1.5px solid var(--app-border);
+  border-top: 4px solid var(--box-season-color, var(--season-color));
+  border-radius: var(--app-radius-md);
+  padding: 0.9rem 1rem;
+  cursor: pointer;
+  transition: transform var(--app-transition), box-shadow var(--app-transition), border-color var(--app-transition);
+}
+
+.season-recommend-box:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--app-shadow-sm);
+  border-color: var(--box-season-color, var(--season-color));
+}
+
+.season-recommend-box.is-active-season {
+  border-color: var(--box-season-color, var(--season-color));
+  box-shadow: 0 0 0 3px rgba(var(--season-color-rgb), 0.16);
+}
+
+.season-recommend-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--app-border);
+  color: var(--app-text);
+  font-size: 0.94rem;
+}
+
+.season-active-pill {
+  background: var(--box-season-color, var(--season-color));
+  color: #ffffff;
+  font-size: 0.72rem;
+}
+
+.season-recommend-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.season-recommend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.38rem 0.55rem;
+  border-radius: var(--app-radius-xs);
+  background: var(--app-surface-subtle);
+  font-size: 0.84rem;
+}
+
+.season-recommend-row.is-achieved {
+  background: var(--app-success-bg);
+  color: #166534;
+}
+
+.season-recommend-label {
+  color: var(--app-text-secondary);
+  font-weight: 600;
+}
+
+.season-recommend-row.is-achieved .season-recommend-label {
+  color: #166534;
+}
+
 /* Help Modal */
 .help-section {
   margin-bottom: 1.15rem;

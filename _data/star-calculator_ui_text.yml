@@ -61,6 +61,13 @@ timeline:
   title: 星數里程碑
   waiting: 輸入數值查看里程碑
 
+recommendations:
+  live_title: 本賽季總星數建議
+  all_seasons_title: 各賽季總星數建議參考
+  all_seasons_hint: 點擊賽季卡片可快速切換
+  achieved: 已達成
+  next_target: 下個目標
+
 mobile_summary:
   title: 計算摘要
   level: 角色

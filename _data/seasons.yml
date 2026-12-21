@@ -25,6 +25,13 @@ seasons:
     theme_color: '#ae4642'
     total_day: 35
     bond_adventure_enabled: false
+    recommended_stars:
+      - label: '無課'
+        stars: 104
+      - label: '小課 / 中課'
+        stars: 128
+      - label: '大課'
+        stars: 200
 
   - id: 's2'
     title: 'S2: 渊虹邂羽'
@@ -42,6 +49,15 @@ seasons:
     theme_color: '#498881'
     total_day: 67
     bond_adventure_enabled: false
+    recommended_stars:
+      - label: '無課'
+        stars: 480
+      - label: '小課 / 中課'
+        stars: 680
+      - label: '中課'
+        stars: 920
+      - label: '大課'
+        stars: 1200
 
   - id: 's3'
     title: 'S3: 混沌終焉'
@@ -63,6 +79,15 @@ seasons:
       rewards:
         - type: "premium"
           amount: 160
+    recommended_stars:
+      - label: '無課'
+        stars: 2360
+      - label: '小課 / 中課'
+        stars: 2880
+      - label: '中課'
+        stars: 3440
+      - label: '大課'
+        stars: 4040
 
   - id: 's4'
     title: 'S4: 怪誕劇場'
@@ -84,6 +109,17 @@ seasons:
       rewards:
         - type: "premium"
           amount: 160
+    recommended_stars:
+      - label: '無課'
+        stars: 6200
+      - label: '無課 / 小課'
+        stars: 7080
+      - label: '小課 / 中課'
+        stars: 8040
+      - label: '中課'
+        stars: 9080
+      - label: '大課'
+        stars: 10200
 
   - id: 's5'
     title: 'S5: 霜焰之歌'
@@ -106,6 +142,17 @@ seasons:
       rewards:
         - type: "premium"
           amount: 160
+    recommended_stars:
+      - label: '無課'
+        stars: 11400
+      - label: '無課 / 小課'
+        stars: 12680
+      - label: '小課 / 中課'
+        stars: 17080
+      - label: '中課'
+        stars: 18840
+      - label: '大課'
+        stars: 20760
 
   - id: 's6'
     title: 'S6: 閃耀羈絆'
@@ -128,6 +175,17 @@ seasons:
       rewards:
         - type: "premium"
           amount: 160
+    recommended_stars:
+      - label: '無課'
+        stars: 22840
+      - label: '無課 / 小課'
+        stars: 27480
+      - label: '小課 / 中課'
+        stars: 30040
+      - label: '中課'
+        stars: 32760
+      - label: '大課'
+        stars: 35640
   - id: 's7'
     title: 'S7: 末日曙光'
     season_number: 7

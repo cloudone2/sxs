@@ -62,6 +62,34 @@
         return null;
     }
 
+    function evaluateRecommendations(totalStars, seasonData) {
+        const list = Array.isArray(seasonData?.recommended_stars) ? seasonData.recommended_stars : [];
+        const stars = Math.max(0, Number(totalStars) || 0);
+        let nextMarked = false;
+        let achievedCount = 0;
+
+        const items = list.map((rec) => {
+            const target = Number(rec.stars) || 0;
+            const achieved = stars >= target;
+            if (achieved) achievedCount += 1;
+            const isNextTarget = !achieved && !nextMarked;
+            if (isNextTarget) nextMarked = true;
+            return {
+                label: rec.label,
+                stars: target,
+                achieved,
+                remaining: Math.max(0, target - stars),
+                isNextTarget
+            };
+        });
+
+        return {
+            items,
+            achievedCount,
+            totalCount: items.length
+        };
+    }
+
     function compute(params) {
         const { seasonData, starRewardsData, config, values, currentStar } = params;
         const fields = config?.fields || [];
@@ -135,6 +163,7 @@
 
         const milestones = buildMilestoneList(starRewardsData);
         const nextMilestone = getNextMilestone(totalStars, starRewardsData, milestones);
+        const recommendations = evaluateRecommendations(totalStars, seasonData);
 
         return {
             fieldResults,
@@ -145,7 +174,8 @@
             currentTier,
             rewardsList,
             milestones,
-            nextMilestone
+            nextMilestone,
+            recommendations
         };
     }
 
@@ -160,6 +190,7 @@
     let config = {};
     let timelineFilter = 'all';
     let lastResult = null;
+    let lastSeason = null;
 
     const dom = {
         season: null,
@@ -178,6 +209,9 @@
         milestoneRemainingBadge: null,
         progressBar: null,
         milestoneInfo: null,
+        seasonRecommendCard: null,
+        seasonRecommendProgress: null,
+        seasonRecommendList: null,
         tableBody: null,
         timeline: null
     };
@@ -196,6 +230,9 @@
         dom.milestoneRemainingBadge = document.getElementById('milestone-remaining-badge');
         dom.progressBar = document.getElementById('progress-bar');
         dom.milestoneInfo = document.getElementById('milestone-info');
+        dom.seasonRecommendCard = document.getElementById('season-recommend-card');
+        dom.seasonRecommendProgress = document.getElementById('season-recommend-progress');
+        dom.seasonRecommendList = document.getElementById('season-recommend-list');
         dom.tableBody = document.getElementById('table-stars-body');
         dom.timeline = document.getElementById('star-timeline');
 
@@ -304,13 +341,75 @@
         }).join('');
     }
 
-    function renderTimeline(result) {
+    function renderSeasonRecommendations(result, season) {
+        const fmt = (n) => window.AppShared ? window.AppShared.Format.number(n) : String(n);
+        const rec = result.recommendations || { items: [], achievedCount: 0, totalCount: 0 };
+
+        // 1. Live result panel card
+        if (dom.seasonRecommendCard && dom.seasonRecommendList) {
+            if (!rec.items.length) {
+                dom.seasonRecommendCard.style.display = 'none';
+            } else {
+                dom.seasonRecommendCard.style.display = 'block';
+                if (dom.seasonRecommendProgress) {
+                    dom.seasonRecommendProgress.textContent = `${rec.achievedCount} / ${rec.totalCount}`;
+                }
+                dom.seasonRecommendList.innerHTML = rec.items.map((item) => {
+                    const cls = item.achieved
+                        ? 'is-achieved'
+                        : (item.isNextTarget ? 'is-next-target' : '');
+                    const statusBadge = item.achieved
+                        ? `<span class="badge bg-success-subtle text-success">✅ ${uiText.recommendations?.achieved || '已達成'}</span>`
+                        : item.isNextTarget
+                            ? `<span class="badge bg-primary-subtle text-primary tabular-nums">🎯 差 ${fmt(item.remaining)} 星</span>`
+                            : `<span class="text-muted small tabular-nums">差 ${fmt(item.remaining)} 星</span>`;
+                    return `
+                        <div class="recommend-live-item ${cls}">
+                            <span class="recommend-live-label">${item.label}</span>
+                            <span class="d-flex align-items-center gap-2">
+                                <strong class="tabular-nums">${fmt(item.stars)} ★</strong>
+                                ${statusBadge}
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // 2. Sync per-season recommend boxes below
+        document.querySelectorAll('.season-recommend-box').forEach((box) => {
+            const isActive = box.dataset.seasonId === season?.id;
+            box.classList.toggle('is-active-season', isActive);
+            const activePill = box.querySelector('.season-active-pill');
+            if (activePill) activePill.style.display = isActive ? 'inline-block' : 'none';
+
+            box.querySelectorAll('.season-recommend-row').forEach((row) => {
+                const targetStars = Number(row.dataset.recStars) || 0;
+                const statusEl = row.querySelector('.season-rec-status');
+                const achieved = isActive && result.totalStars >= targetStars;
+                row.classList.toggle('is-achieved', achieved);
+                if (statusEl) {
+                    statusEl.textContent = achieved ? '✅' : '';
+                }
+            });
+        });
+    }
+
+    function renderTimeline(result, season) {
         if (!dom.timeline) return;
         const tlCfg = config.timeline || {};
         const minLimit = Number(tlCfg.min_display_limit) || 100;
         const mult = Number(tlCfg.limit_multiplier) || 1.1;
         const pad = Number(tlCfg.limit_padding) || 10;
         const upcomingThreshold = Number(tlCfg.upcoming_threshold) || 20;
+
+        // Build lookup map of recommended star checkpoints for active season
+        const recByStars = new Map();
+        (season?.recommended_stars || []).forEach((rec) => {
+            const key = Number(rec.stars);
+            if (!recByStars.has(key)) recByStars.set(key, []);
+            recByStars.get(key).push(rec.label);
+        });
 
         const currentStars = result.totalStars;
         const displayLimit = currentStars > 0
@@ -344,15 +443,18 @@
             const starsNeeded = m.star_index - currentStars;
             const isNext = !achieved && m.star_index === nextStarIndex;
             const isClose = !achieved && starsNeeded > 0 && starsNeeded <= upcomingThreshold;
+            const recLabels = recByStars.get(m.star_index) || [];
+            const recBadges = recLabels.map((lbl) => `<span class="badge timeline-rec-badge">推薦：${lbl}</span>`).join('');
 
             return `
-                <li class="event ${achieved ? 'achieved' : 'upcoming'} ${isNext ? 'is-next' : ''}">
+                <li class="event ${achieved ? 'achieved' : 'upcoming'} ${isNext ? 'is-next' : ''} ${recLabels.length ? 'is-recommended' : ''}">
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <span class="timeline-title-wrap">
                             <span class="timeline-star-tag tabular-nums">${m.star_index}★</span>
                             <span class="fw-semibold">${m.title}</span>
                         </span>
                         <span class="d-flex align-items-center gap-1 flex-wrap">
+                            ${recBadges}
                             <span class="badge ${achieved ? 'bg-success' : (isNext ? 'bg-warning text-dark' : 'bg-secondary')}">+${m.value}%</span>
                             ${isNext ? '<span class="badge bg-primary">下一個</span>' : ''}
                             ${isClose ? `<span class="badge bg-light text-dark border tabular-nums">差 ${starsNeeded}</span>` : ''}
@@ -387,6 +489,7 @@
             currentStar
         });
         lastResult = result;
+        lastSeason = season;
 
         const fmt = (n) => window.AppShared ? window.AppShared.Format.number(n) : String(n);
 
@@ -417,8 +520,9 @@
         }
 
         renderMilestone(result);
+        renderSeasonRecommendations(result, season);
         renderRewardsTable(result.rewardsList);
-        renderTimeline(result);
+        renderTimeline(result, season);
     }
 
     function setupEvents() {
@@ -446,7 +550,27 @@
                 document.querySelectorAll('.timeline-filter-btn').forEach((b) => {
                     b.classList.toggle('active', b === btn);
                 });
-                if (lastResult) renderTimeline(lastResult);
+                if (lastResult) renderTimeline(lastResult, lastSeason);
+            });
+        });
+
+        // Clickable per-season recommend boxes -> switch active season
+        document.querySelectorAll('.season-recommend-box').forEach((box) => {
+            const selectThisSeason = () => {
+                const targetId = box.dataset.seasonId;
+                if (!targetId || !dom.season || dom.season.value === targetId) return;
+                dom.season.value = targetId;
+                saveInputs();
+                calcScore();
+                const matched = findSeason(targetId);
+                window.AppShared?.UI.toast(`已切換至 ${matched?.title || targetId}`, 'info', 1800);
+            };
+            box.addEventListener('click', selectThisSeason);
+            box.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    selectThisSeason();
+                }
             });
         });
 
@@ -519,7 +643,7 @@
         calcScore();
     }
 
-    const api = { init, compute, buildMilestoneList, getCurrentTier, getNextMilestone };
+    const api = { init, compute, buildMilestoneList, getCurrentTier, getNextMilestone, evaluateRecommendations };
 
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = api;
