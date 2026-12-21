@@ -37,6 +37,11 @@
   --season-gradient: linear-gradient(135deg, #25358d 0%, #75222c 100%);
 }
 
+.season-s6 {
+  --season-primary: #6EB6F5;
+  --season-gradient: linear-gradient(180deg, #74BAFB 0%, #5B9CF6 50%, #4B86E8 100%);
+}
+
 /* 全域樣式 */
 .upgrade-calculator {
   line-height: 1.6;
