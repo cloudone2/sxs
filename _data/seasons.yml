@@ -121,7 +121,7 @@ seasons:
     score_pet: 12
     star_start: 200
     theme_color: '#6EB6F5'
-    theme_gradient: 'linear-gradient(180deg, #74BAFB 0%, #5B9CF6 50%, #4B86E8 100%);'
+    theme_gradient: 'linear-gradient(180deg, #74BAFB 0%, #5B9CF6 50%, #4B86E8 100%)'
     total_day: 115
     bond_adventure:
       bond_adventure_enabled: true
