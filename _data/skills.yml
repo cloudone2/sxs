@@ -171,10 +171,20 @@ resources:
 # SEASON REFERENCE DATA
 # ========================================
 season_fragments:
+  - season: S7
+    class_level: 九轉
+    total: 990
+    breakdown: "(秘寶180×4 + 賽季任務90×3)"
+    badge_color: "primary"
+  - season: S6
+    class_level: 八轉
+    total: 990
+    breakdown: "(秘寶180×4 + 賽季任務90×3)"
+    badge_color: "primary"
   - season: S5
     class_level: 七轉
-    total: 1170
-    breakdown: "(秘寶180×5 + 賽季任務90×3)"
+    total: 990
+    breakdown: "(秘寶180×4 + 賽季任務90×3)"
     badge_color: "primary"
   - season: S4
     class_level: 六轉
