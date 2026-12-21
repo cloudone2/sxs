@@ -1,0 +1,47 @@
+class: 騎士
+class_level: 二轉
+skills:
+  - name: bouncing_shield
+    name_c: 彈射飛盾
+    rarity: legendary
+    type: 戰技
+  - name: battle_inspiration
+    name_c: 戰陣鼓舞
+    rarity: legendary
+    type: 戰技
+  - name: stun_strike
+    name_c: 眩暈打擊
+    rarity: epic
+    type: 戰技
+  - name: challenging_heart
+    name_c: 挑戰之心
+    rarity: epic
+    type: 戰技
+  - name: frost_destruction
+    name_c: 霜華之滅
+    rarity: rare
+    type: 戰技
+  - name: guardian_ring
+    name_c: 守護之環
+    rarity: rare
+    type: 戰技
+  - name: press_advantage
+    name_c: 乘勝追擊
+    rarity: legendary
+    type: 秘法
+  - name: vector_rebound
+    name_c: 矢量回彈
+    rarity: legendary
+    type: 秘法
+  - name: move_return
+    name_c: 招式奉還
+    rarity: epic
+    type: 秘法
+  - name: wave_impact
+    name_c: 波紋衝擊
+    rarity: epic
+    type: 秘法
+  - name: offense_through_defense
+    name_c: 以守為攻
+    rarity: rare
+    type: 秘法

@@ -1,0 +1,51 @@
+class: 騎士
+class_level: 五轉
+skills:
+  - name: spirit_transform
+    name_c: 靈愈轉化
+    rarity: legendary
+    type: 戰技
+  - name: dawn_burst
+    name_c: 曙光綻裂
+    rarity: legendary
+    type: 戰技
+  - name: decisive_battle
+    name_c: 一決勝負
+    rarity: epic
+    type: 戰技
+  - name: dawn_radiance
+    name_c: 破曉之輝
+    rarity: epic
+    type: 戰技
+  - name: iron_guard_slash
+    name_c: 鐵衛連斬
+    rarity: rare
+    type: 戰技
+  - name: holy_brilliance
+    name_c: 聖靈極輝
+    rarity: rare
+    type: 戰技
+  - name: divine_protection
+    name_c: 神魂庇佑
+    rarity: legendary
+    type: 秘法
+  - name: holy_healing
+    name_c: 聖靈療愈
+    rarity: legendary
+    type: 秘法
+  - name: holy_rhythm
+    name_c: 神聖節奏
+    rarity: epic
+    type: 秘法
+  - name: divine_grace
+    name_c: 神恩蓄銳
+    rarity: epic
+    type: 秘法
+  - name: holy_shield_armor
+    name_c: 聖盾武裝
+    rarity: rare
+    type: 秘法
+  - name: divine_punishment
+    name_c: 神罰烙印
+    rarity: rare
+    type: 秘法

@@ -1,0 +1,51 @@
+class: 騎士
+class_level: 九轉
+skills:
+  - name: sacred_seal_slash
+    name_c: 聖印斬
+    rarity: legendary
+    type: 戰技
+  - name: shieldguard_phalanx
+    name_c: 盾衛列陣
+    rarity: legendary
+    type: 戰技
+  - name: frost_water_synergy
+    name_c: 寒水相濟
+    rarity: legendary
+    type: 秘法
+  - name: time_stasis_blade
+    name_c: 凝時之刃
+    rarity: legendary
+    type: 秘法
+  - name: bitter_winter_raging_tide
+    name_c: 凜冬怒濤
+    rarity: epic
+    type: 戰技
+  - name: aqua_healing_bulwark
+    name_c: 水癒壁壘
+    rarity: epic
+    type: 戰技
+  - name: holy_light_cycle
+    name_c: 聖光循環
+    rarity: epic
+    type: 秘法
+  - name: guardian_sacred_crest
+    name_c: 守護聖徽
+    rarity: epic
+    type: 秘法
+  - name: frostbite_spike
+    name_c: 霜凍之刺
+    rarity: rare
+    type: 戰技
+  - name: stacked_momentum_slash
+    name_c: 疊勢斬
+    rarity: rare
+    type: 戰技
+  - name: bitter_winter_echo
+    name_c: 凜冬迴響
+    rarity: rare
+    type: 秘法
+  - name: ironwall_aegis
+    name_c: 鐵壁守護
+    rarity: rare
+    type: 秘法

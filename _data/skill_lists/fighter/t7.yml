@@ -1,0 +1,51 @@
+class: 鬥士
+class_level: 七轉
+skills:
+  - name: void_cleave
+    name_c: 破空斬
+    rarity: legendary
+    type: 戰技
+  - name: stellar_flame_annihilation
+    name_c: 星炎燼滅
+    rarity: legendary
+    type: 戰技
+  - name: qi_gathering_wind_focus
+    name_c: 聚氣凝風
+    rarity: epic
+    type: 戰技
+  - name: dark_soul_shadow_devour
+    name_c: 暗魂噬影
+    rarity: epic
+    type: 戰技
+  - name: spinning_blade_edge
+    name_c: 迴旋鋒刃
+    rarity: rare
+    type: 戰技
+  - name: scorching_flame_assault
+    name_c: 灼炎閃襲
+    rarity: rare
+    type: 戰技
+  - name: instant_surge_force
+    name_c: 迅時之力
+    rarity: legendary
+    type: 秘法
+  - name: shadow_stealth
+    name_c: 暗影潛行
+    rarity: legendary
+    type: 秘法
+  - name: starfire_sword_will
+    name_c: 星火劍意
+    rarity: epic
+    type: 秘法
+  - name: berserk_blood_battle_will
+    name_c: 狂血戰意
+    rarity: epic
+    type: 秘法
+  - name: iron_resilience_body
+    name_c: 剛韌之驅
+    rarity: rare
+    type: 秘法
+  - name: phantom_wound_break
+    name_c: 掠影傷破
+    rarity: rare
+    type: 秘法

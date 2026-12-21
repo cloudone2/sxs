@@ -1,0 +1,51 @@
+class: 賢者
+class_level: 五轉
+skills:
+  - name: radiant_rhythm
+    name_c: 輻光律動
+    rarity: legendary
+    type: 戰技
+  - name: void_spirit
+    name_c: 虛空言靈
+    rarity: legendary
+    type: 戰技
+  - name: summon_sea_king
+    name_c: 喚靈：海皇
+    rarity: epic
+    type: 戰技
+  - name: desperate_shadow
+    name_c: 絕境幽影
+    rarity: epic
+    type: 戰技
+  - name: soul_harvest
+    name_c: 靈魂收割
+    rarity: rare
+    type: 戰技
+  - name: curse_blast
+    name_c: 咒術爆破
+    rarity: rare
+    type: 戰技
+  - name: spirit_gathering
+    name_c: 聚靈奇術
+    rarity: legendary
+    type: 秘法
+  - name: rebirth_elixir
+    name_c: 重生靈液
+    rarity: legendary
+    type: 秘法
+  - name: spirit_contract
+    name_c: 喚靈契約
+    rarity: epic
+    type: 秘法
+  - name: shadow_devour
+    name_c: 影噬暗流
+    rarity: epic
+    type: 秘法
+  - name: omen_ring
+    name_c: 惡兆之環
+    rarity: rare
+    type: 秘法
+  - name: curse_armor
+    name_c: 咒蝕冥鎧
+    rarity: rare
+    type: 秘法

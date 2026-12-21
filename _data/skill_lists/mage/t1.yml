@@ -1,0 +1,107 @@
+class: 法师
+class_level: 一轉
+skills:
+  - name: water_dragon_art
+    name_c: 水龍術
+    rarity: legendary
+    type: 戰技
+  - name: wind_god_feather
+    name_c: 風神之羽
+    rarity: legendary
+    type: 戰技
+  - name: flame_ring
+    name_c: 烈焰火環
+    rarity: legendary
+    type: 戰技
+  - name: void_prayer
+    name_c: 虛空祝禱
+    rarity: legendary
+    type: 戰技
+  - name: fireball
+    name_c: 火球術
+    rarity: epic
+    type: 戰技
+  - name: wind_breath_missile
+    name_c: 風息飛彈
+    rarity: epic
+    type: 戰技
+  - name: summon_stone_chief
+    name_c: 喚靈：石酋
+    rarity: epic
+    type: 戰技
+  - name: tornado
+    name_c: 龍捲
+    rarity: epic
+    type: 戰技
+  - name: healing_art
+    name_c: 治療術
+    rarity: epic
+    type: 戰技
+  - name: fire_spray
+    name_c: 火焰噴射
+    rarity: rare
+    type: 戰技
+  - name: water_bullet
+    name_c: 水彈
+    rarity: rare
+    type: 戰技
+  - name: iron_thorn_curse
+    name_c: 鐵棘咒文
+    rarity: rare
+    type: 戰技
+  - name: ice_cone
+    name_c: 冰錐術
+    rarity: rare
+    type: 戰技
+  - name: magic_surge
+    name_c: 魔力湧動
+    rarity: legendary
+    type: 秘法
+  - name: flame_path
+    name_c: 火焰之徑
+    rarity: legendary
+    type: 秘法
+  - name: wind_pressure_shield
+    name_c: 風壓護盾
+    rarity: legendary
+    type: 秘法
+  - name: condensed_ice
+    name_c: 凝水成冰
+    rarity: legendary
+    type: 秘法
+  - name: curse_resonance
+    name_c: 咒術共鳴
+    rarity: epic
+    type: 秘法
+  - name: insight
+    name_c: 洞悉
+    rarity: epic
+    type: 秘法
+  - name: element_body
+    name_c: 元素之軀
+    rarity: epic
+    type: 秘法
+  - name: soul_toughness
+    name_c: 靈魂強韌
+    rarity: epic
+    type: 秘法
+  - name: unstable_aura
+    name_c: 不穩定氣場
+    rarity: rare
+    type: 秘法
+  - name: element_mystery
+    name_c: 元素奧秘
+    rarity: rare
+    type: 秘法
+  - name: wind_demon_whisper
+    name_c: 風魔密語
+    rarity: rare
+    type: 秘法
+  - name: burning_heart
+    name_c: 熾熱之心
+    rarity: rare
+    type: 秘法
+  - name: dew_blessing
+    name_c: 露滴祝福
+    rarity: rare
+    type: 秘法

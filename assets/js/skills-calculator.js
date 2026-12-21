@@ -9,7 +9,34 @@
     // DATA NORMALIZER & PURE CALCULATION ENGINE
     // ========================================
 
-    function normalizeSkillsData(raw, config) {
+    function flattenSkillLists(skillLists) {
+        const result = [];
+        if (!skillLists || typeof skillLists !== 'object') return result;
+
+        function walk(node) {
+            if (!node || typeof node !== 'object') return;
+            if (Array.isArray(node.skills)) {
+                node.skills.forEach((item) => {
+                    if (!item || !item.name) return;
+                    result.push({
+                        id: item.name,
+                        name: item.name_c,
+                        class: item.class || node.class || '',
+                        level: item.class_level || node.class_level || '',
+                        rarity: item.rarity,
+                        type: item.type
+                    });
+                });
+                return;
+            }
+            Object.values(node).forEach((child) => walk(child));
+        }
+
+        walk(skillLists);
+        return result;
+    }
+
+    function normalizeSkillsData(raw, config, skillLists) {
         const sortedSpecs = [...(raw?.skill_spec || [])].sort((a, b) => (a.order || 0) - (b.order || 0));
         const specs = {};
         sortedSpecs.forEach((spec) => {
@@ -39,14 +66,17 @@
             types[t.name] = { emoji: t.emoji || '⚔️', order: t.order };
         });
 
-        const list = (raw?.skill_list || []).map((s) => ({
-            id: s.name,
-            name: s.name_c,
-            class: s.class,
-            level: s.class_level,
-            rarity: s.rarity,
-            type: s.type
-        }));
+        const splitList = flattenSkillLists(skillLists);
+        const list = splitList.length > 0
+            ? splitList
+            : (raw?.skill_list || []).map((s) => ({
+                id: s.name,
+                name: s.name_c,
+                class: s.class,
+                level: s.class_level,
+                rarity: s.rarity,
+                type: s.type
+            }));
 
         return {
             specs,
@@ -187,7 +217,7 @@
         if (!payload?.raw) return;
 
         const config = payload.config || {};
-        const SKILLS = normalizeSkillsData(payload.raw, config);
+        const SKILLS = normalizeSkillsData(payload.raw, config, payload.skillLists);
         const $ = (s, el = document) => el.querySelector(s);
         const $$ = (s, el = document) => el.querySelectorAll(s);
 
@@ -645,6 +675,7 @@
     }
 
     const api = {
+        flattenSkillLists,
         normalizeSkillsData,
         computeSkillUpgradeCost,
         allocateResources

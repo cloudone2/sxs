@@ -1,0 +1,51 @@
+class: 術士
+class_level: 四轉
+skills:
+  - name: doomsday_torrent
+    name_c: 末日洪流
+    rarity: legendary
+    type: 戰技
+  - name: judgment_thunder
+    name_c: 審判轟雷
+    rarity: legendary
+    type: 戰技
+  - name: protective_magic_rune
+    name_c: 護身魔紋
+    rarity: epic
+    type: 戰技
+  - name: starlight_burst
+    name_c: 星輝爆發
+    rarity: epic
+    type: 戰技
+  - name: spiral_wind_blade
+    name_c: 螺旋風刃
+    rarity: rare
+    type: 戰技
+  - name: formation_breaking_intent
+    name_c: 破陣之意
+    rarity: rare
+    type: 戰技
+  - name: fire_core_burst
+    name_c: 火核爆裂
+    rarity: legendary
+    type: 秘法
+  - name: hurricane_sorrow
+    name_c: 颶風之殤
+    rarity: legendary
+    type: 秘法
+  - name: explosive_flame_soul
+    name_c: 爆炎烈魂
+    rarity: epic
+    type: 秘法
+  - name: flame_vitality
+    name_c: 火炎生息
+    rarity: epic
+    type: 秘法
+  - name: ice_crystal_shatter
+    name_c: 冰晶碎裂
+    rarity: rare
+    type: 秘法
+  - name: overload_protection
+    name_c: 過載保護
+    rarity: rare
+    type: 秘法

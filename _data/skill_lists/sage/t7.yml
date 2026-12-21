@@ -1,0 +1,51 @@
+class: 賢者
+class_level: 七轉
+skills:
+  - name: summon_flower_fairy
+    name_c: 喚靈:花仙
+    rarity: legendary
+    type: 戰技
+  - name: frenzied_devour_curse
+    name_c: 狂噬咒文
+    rarity: legendary
+    type: 戰技
+  - name: summon_spirit_armor
+    name_c: 喚靈:靈鎧
+    rarity: epic
+    type: 戰技
+  - name: dark_erosion_burst
+    name_c: 暗蝕瞬爆
+    rarity: epic
+    type: 戰技
+  - name: night_shadow_wandering_soul
+    name_c: 夜影遊魂
+    rarity: rare
+    type: 戰技
+  - name: benevolent_wish
+    name_c: 仁心之願
+    rarity: rare
+    type: 戰技
+  - name: soul_invade_bone_erosion
+    name_c: 侵魂蝕骨
+    rarity: legendary
+    type: 秘法
+  - name: guardian_totem
+    name_c: 守護圖騰
+    rarity: legendary
+    type: 秘法
+  - name: summon_soul_condensation
+    name_c: 喚靈凝魂
+    rarity: epic
+    type: 秘法
+  - name: spirit_fluid_mastery
+    name_c: 靈液專精
+    rarity: epic
+    type: 秘法
+  - name: summon_death_rattle
+    name_c: 喚靈亡語
+    rarity: rare
+    type: 秘法
+  - name: curse_shadow_synergy
+    name_c: 咒影連攜
+    rarity: rare
+    type: 秘法

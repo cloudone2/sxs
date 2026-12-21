@@ -1,0 +1,51 @@
+class: 賢者
+class_level: 六轉
+skills:
+  - name: summon_dark_shadow
+    name_c: 喚靈:暗影
+    rarity: legendary
+    type: 戰技
+  - name: sacrifice_night_array
+    name_c: 祭夜法陣
+    rarity: legendary
+    type: 戰技
+  - name: summon_flame_dragon
+    name_c: 喚靈:炎龍
+    rarity: epic
+    type: 戰技
+  - name: healing_radiance
+    name_c: 療癒之輝
+    rarity: epic
+    type: 戰技
+  - name: void_invasion
+    name_c: 虛無侵襲
+    rarity: rare
+    type: 戰技
+  - name: true_word_judgment
+    name_c: 真言審判
+    rarity: rare
+    type: 戰技
+  - name: phantom_shadow_soul_armor
+    name_c: 幽影魂甲
+    rarity: legendary
+    type: 秘法
+  - name: truth_dark_pact
+    name_c: 真理冥契
+    rarity: legendary
+    type: 秘法
+  - name: summon_secret_word
+    name_c: 喚靈秘語
+    rarity: epic
+    type: 秘法
+  - name: curse_shadow_decree
+    name_c: 咒影律令
+    rarity: epic
+    type: 秘法
+  - name: spirit_contract_secret_curse
+    name_c: 靈契秘咒
+    rarity: rare
+    type: 秘法
+  - name: true_sage_blessing
+    name_c: 真賢庇佑
+    rarity: rare
+    type: 秘法

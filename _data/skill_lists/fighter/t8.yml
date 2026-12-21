@@ -1,0 +1,51 @@
+class: 鬥士
+class_level: 八轉
+skills:
+  - name: swift_shadow_pursuit
+    name_c: 迅影追襲
+    rarity: legendary
+    type: 戰技
+  - name: blazing_execution
+    name_c: 熾殺
+    rarity: legendary
+    type: 戰技
+  - name: nether_coronation
+    name_c: 幽冥加冕
+    rarity: legendary
+    type: 秘法
+  - name: soul_shatter_detonation
+    name_c: 碎魂疊爆
+    rarity: legendary
+    type: 秘法
+  - name: underworld_scythe_blood_drink
+    name_c: 冥鐮飲血
+    rarity: epic
+    type: 戰技
+  - name: flame_soul_pact
+    name_c: 炎魂印契
+    rarity: epic
+    type: 戰技
+  - name: wind_ripple
+    name_c: 風之漣漪
+    rarity: epic
+    type: 秘法
+  - name: shadow_cloak_guard
+    name_c: 影匿之護
+    rarity: epic
+    type: 秘法
+  - name: sky_rend_gale_drop
+    name_c: 裂空風墜
+    rarity: rare
+    type: 戰技
+  - name: necro_blink_slash
+    name_c: 死靈瞬斬
+    rarity: rare
+    type: 戰技
+  - name: sword_aura_wind_focus
+    name_c: 劍氣凝風
+    rarity: rare
+    type: 秘法
+  - name: dark_prison_phantom_trace
+    name_c: 暗獄幽痕
+    rarity: rare
+    type: 秘法

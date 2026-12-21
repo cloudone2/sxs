@@ -1,0 +1,43 @@
+class: 鬥士
+class_level: 三轉
+skills:
+  - name: annihilation_blade
+    name_c: 滅卻鋒刃
+    rarity: legendary
+    type: 戰技
+  - name: eclipse_combo
+    name_c: 日蝕連斬
+    rarity: legendary
+    type: 戰技
+  - name: asura_hand
+    name_c: 修羅之手
+    rarity: epic
+    type: 戰技
+  - name: hunt_judgment
+    name_c: 追獵審判
+    rarity: epic
+    type: 戰技
+  - name: swift_wind_dance
+    name_c: 速行風舞
+    rarity: rare
+    type: 戰技
+  - name: soul_splash
+    name_c: 靈魂濺射
+    rarity: legendary
+    type: 秘法
+  - name: judgment_blade
+    name_c: 裁決之刃
+    rarity: legendary
+    type: 秘法
+  - name: burning_soul_guard
+    name_c: 燃魂守護
+    rarity: epic
+    type: 秘法
+  - name: mad_blade_absorption
+    name_c: 狂刃汲取
+    rarity: epic
+    type: 秘法
+  - name: desperate_valor
+    name_c: 絕境勇武
+    rarity: rare
+    type: 秘法

@@ -1,0 +1,47 @@
+class: 賢者
+class_level: 二轉
+skills:
+  - name: summon_tree_spirit
+    name_c: 喚靈樹精
+    rarity: legendary
+    type: 戰技
+  - name: shadow_impact
+    name_c: 暗影衝擊
+    rarity: legendary
+    type: 戰技
+  - name: summon_flame_wolf
+    name_c: 喚靈炎狼
+    rarity: epic
+    type: 戰技
+  - name: dark_spirit_bullet
+    name_c: 暗靈彈
+    rarity: epic
+    type: 戰技
+  - name: radiant_heal
+    name_c: 光輝治癒
+    rarity: rare
+    type: 戰技
+  - name: weakness_curse
+    name_c: 虛弱咒文
+    rarity: rare
+    type: 戰技
+  - name: soul_impact
+    name_c: 靈魂衝擊
+    rarity: legendary
+    type: 秘法
+  - name: undead_revival
+    name_c: 亡者蘇生
+    rarity: legendary
+    type: 秘法
+  - name: shadow_erosion
+    name_c: 暗影侵蝕
+    rarity: epic
+    type: 秘法
+  - name: summon_burning
+    name_c: 喚靈燃燒
+    rarity: epic
+    type: 秘法
+  - name: healing_mastery
+    name_c: 治癒精通
+    rarity: rare
+    type: 秘法

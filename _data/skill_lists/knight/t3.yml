@@ -1,0 +1,43 @@
+class: 騎士
+class_level: 三轉
+skills:
+  - name: holy_light_purify
+    name_c: 聖光淨化
+    rarity: legendary
+    type: 戰技
+  - name: star_crushing_slash
+    name_c: 碎星斬
+    rarity: legendary
+    type: 戰技
+  - name: crisis_guard
+    name_c: 危情守護
+    rarity: epic
+    type: 戰技
+  - name: assault_charge
+    name_c: 強襲衝撞
+    rarity: epic
+    type: 戰技
+  - name: water_moon_thread
+    name_c: 水月之絲
+    rarity: rare
+    type: 戰技
+  - name: potential_revival
+    name_c: 潛能回生
+    rarity: legendary
+    type: 秘法
+  - name: vitality_source
+    name_c: 活力源泉
+    rarity: legendary
+    type: 秘法
+  - name: reflect_armor
+    name_c: 反射裝甲
+    rarity: epic
+    type: 秘法
+  - name: stone_skin_secret
+    name_c: 石膚秘術
+    rarity: rare
+    type: 秘法
+  - name: block_mastery
+    name_c: 格擋精通
+    rarity: rare
+    type: 秘法

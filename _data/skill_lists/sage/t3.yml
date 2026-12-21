@@ -1,0 +1,43 @@
+class: 賢者
+class_level: 三轉
+skills:
+  - name: end_shadow
+    name_c: 終結之影
+    rarity: legendary
+    type: 戰技
+  - name: fanatic_totem
+    name_c: 狂熱圖騰
+    rarity: legendary
+    type: 戰技
+  - name: magic_burst
+    name_c: 魔能爆破
+    rarity: epic
+    type: 戰技
+  - name: summon_water_nymph
+    name_c: 喚靈水妖
+    rarity: epic
+    type: 戰技
+  - name: abyss_hand
+    name_c: 深淵之手
+    rarity: rare
+    type: 戰技
+  - name: doom_link
+    name_c: 厄運連結
+    rarity: legendary
+    type: 秘法
+  - name: shadow_revenge
+    name_c: 暗影復仇
+    rarity: legendary
+    type: 秘法
+  - name: over_healing
+    name_c: 超量治療
+    rarity: epic
+    type: 秘法
+  - name: summon_berserk
+    name_c: 喚靈狂暴
+    rarity: rare
+    type: 秘法
+  - name: dark_night_blessing
+    name_c: 暗夜賜福
+    rarity: rare
+    type: 秘法

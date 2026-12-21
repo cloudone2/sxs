@@ -1,0 +1,47 @@
+class: 術士
+class_level: 二轉
+skills:
+  - name: flame_star_orbit
+    name_c: 火焰星軌
+    rarity: legendary
+    type: 戰技
+  - name: dawn_beam
+    name_c: 破曉光束
+    rarity: legendary
+    type: 戰技
+  - name: lightning_chain
+    name_c: 閃電鏈
+    rarity: epic
+    type: 戰技
+  - name: energy_burst
+    name_c: 蓄能爆發
+    rarity: epic
+    type: 戰技
+  - name: star_flicker
+    name_c: 星辰閃爍
+    rarity: rare
+    type: 戰技
+  - name: frost_nova
+    name_c: 覆霜新星
+    rarity: rare
+    type: 戰技
+  - name: void_bubble
+    name_c: 虛空泡影
+    rarity: legendary
+    type: 秘法
+  - name: wildfire_blaze
+    name_c: 烈火燎原
+    rarity: legendary
+    type: 秘法
+  - name: thunder_mystery
+    name_c: 雷電奧秘
+    rarity: epic
+    type: 秘法
+  - name: element_harmony
+    name_c: 元素調和
+    rarity: epic
+    type: 秘法
+  - name: wind_demon_shadow
+    name_c: 風魔之影
+    rarity: rare
+    type: 秘法

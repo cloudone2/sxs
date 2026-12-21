@@ -1,0 +1,51 @@
+class: 騎士
+class_level: 八轉
+skills:
+  - name: focused_light_burst
+    name_c: 聚能光爆
+    rarity: legendary
+    type: 戰技
+  - name: verdict_annihilation_slash
+    name_c: 裁決滅斬
+    rarity: legendary
+    type: 戰技
+  - name: sky_knight_frost_domain
+    name_c: 天騎霜域
+    rarity: legendary
+    type: 秘法
+  - name: monolith_war_prayer
+    name_c: 磐石戰禱
+    rarity: legendary
+    type: 秘法
+  - name: mist_vapor_surge
+    name_c: 水霧蒸騰
+    rarity: epic
+    type: 戰技
+  - name: falling_star_slash
+    name_c: 墜星斬
+    rarity: epic
+    type: 戰技
+  - name: radiant_energy_heal
+    name_c: 光能療癒
+    rarity: epic
+    type: 秘法
+  - name: unyielding_recoil
+    name_c: 剛韌反衝
+    rarity: epic
+    type: 秘法
+  - name: condensed_radiance_blade
+    name_c: 凝輝光刃
+    rarity: rare
+    type: 戰技
+  - name: frost_precast
+    name_c: 霜寒預鑄
+    rarity: rare
+    type: 戰技
+  - name: last_stand_aegis
+    name_c: 絕境守護
+    rarity: rare
+    type: 秘法
+  - name: sky_knight_dominance
+    name_c: 天騎威壓
+    rarity: rare
+    type: 秘法

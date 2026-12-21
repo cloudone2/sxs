@@ -1,0 +1,51 @@
+class: 賢者
+class_level: 八轉
+skills:
+  - name: summon_tide_sentinel
+    name_c: "喚靈:汐衛"
+    rarity: legendary
+    type: 戰技
+  - name: night_sky_radiant_fall
+    name_c: 夜穹落輝
+    rarity: legendary
+    type: 戰技
+  - name: curse_shadow_echo
+    name_c: 咒影迴響
+    rarity: legendary
+    type: 秘法
+  - name: benevolent_fortitude
+    name_c: 慈懷固佑
+    rarity: legendary
+    type: 秘法
+  - name: triphase_arcane_bolt
+    name_c: 三相魔彈
+    rarity: epic
+    type: 戰技
+  - name: fate_stacked_punishment
+    name_c: 命運疊罰
+    rarity: epic
+    type: 戰技
+  - name: night_radiance_flow
+    name_c: 夜輝流轉
+    rarity: epic
+    type: 秘法
+  - name: spirit_summon_concerto
+    name_c: 喚靈協奏
+    rarity: epic
+    type: 秘法
+  - name: dark_surge_traverse
+    name_c: 暗湧穿行
+    rarity: rare
+    type: 戰技
+  - name: twin_essence_restore
+    name_c: 雙生回元
+    rarity: rare
+    type: 戰技
+  - name: critical_benediction
+    name_c: 臨界祈佑
+    rarity: rare
+    type: 秘法
+  - name: phantom_thaumaturgy
+    name_c: 幻影奇術
+    rarity: rare
+    type: 秘法

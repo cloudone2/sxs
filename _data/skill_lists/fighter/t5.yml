@@ -1,0 +1,51 @@
+class: 鬥士
+class_level: 五轉
+skills:
+  - name: dark_night_curse
+    name_c: 暗夜咒蝕
+    rarity: legendary
+    type: 戰技
+  - name: sun_flame_storm
+    name_c: 陽炎風暴
+    rarity: legendary
+    type: 戰技
+  - name: shattered_dance
+    name_c: 破碎連舞
+    rarity: epic
+    type: 戰技
+  - name: shadow_end
+    name_c: 絕影終結
+    rarity: epic
+    type: 戰技
+  - name: breath_slash
+    name_c: 絕氣斬
+    rarity: rare
+    type: 戰技
+  - name: cold_wind_song
+    name_c: 寒風之歌
+    rarity: rare
+    type: 戰技
+  - name: swift_shadow_step
+    name_c: 疾影瞬步
+    rarity: legendary
+    type: 秘法
+  - name: crimson_battle_will
+    name_c: 紅蓮戰意
+    rarity: legendary
+    type: 秘法
+  - name: wind_breath_lord
+    name_c: 風息領主
+    rarity: epic
+    type: 秘法
+  - name: wind_sword_intent
+    name_c: 絕風劍意
+    rarity: epic
+    type: 秘法
+  - name: defy_enemy
+    name_c: 傲視強敵
+    rarity: rare
+    type: 秘法
+  - name: flame_heel
+    name_c: 烈火之踵
+    rarity: rare
+    type: 秘法

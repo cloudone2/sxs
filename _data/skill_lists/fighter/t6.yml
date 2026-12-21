@@ -1,0 +1,51 @@
+class: 鬥士
+class_level: 六轉
+skills:
+  - name: flash_shadow_sword_dance
+    name_c: 瞬影劍舞
+    rarity: legendary
+    type: 戰技
+  - name: conviction_demon_seal
+    name_c: 断罪魔印
+    rarity: legendary
+    type: 戰技
+  - name: sword_rain_frenzy
+    name_c: 劍雨狂襲
+    rarity: epic
+    type: 戰技
+  - name: shadow_prison_bind
+    name_c: 影獄牽縛
+    rarity: epic
+    type: 戰技
+  - name: hellfire_fist
+    name_c: 獄火之拳
+    rarity: rare
+    type: 戰技
+  - name: absolute_flame_slash
+    name_c: 絕炎斬
+    rarity: rare
+    type: 戰技
+  - name: erosion_breaking_force
+    name_c: 破蝕之力
+    rarity: legendary
+    type: 秘法
+  - name: prison_blood_inferno
+    name_c: 獄血狂燃
+    rarity: legendary
+    type: 秘法
+  - name: pursuit_slaughter_blade
+    name_c: 追戮之刃
+    rarity: epic
+    type: 秘法
+  - name: sharp_edge_momentum
+    name_c: 鋒銳之勢
+    rarity: epic
+    type: 秘法
+  - name: gather_wind_battle_will
+    name_c: 聚風戰意
+    rarity: rare
+    type: 秘法
+  - name: doom_erosion_armor
+    name_c: 厄蝕之鎧
+    rarity: rare
+    type: 秘法

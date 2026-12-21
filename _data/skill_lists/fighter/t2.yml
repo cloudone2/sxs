@@ -1,0 +1,47 @@
+class: 鬥士
+class_level: 二轉
+skills:
+  - name: darkness_descent
+    name_c: 黑暗降临
+    rarity: legendary
+    type: 戰技
+  - name: sunset_sword_dance
+    name_c: 夕照劍舞
+    rarity: legendary
+    type: 戰技
+  - name: crushing_mark
+    name_c: 崩破烙印
+    rarity: epic
+    type: 戰技
+  - name: lightning_flash
+    name_c: 疾光一閃
+    rarity: epic
+    type: 戰技
+  - name: flame_slash
+    name_c: 火焰斬
+    rarity: rare
+    type: 戰技
+  - name: fire_spirit_possession
+    name_c: 火靈附體
+    rarity: rare
+    type: 戰技
+  - name: unyielding_will
+    name_c: 不屈意志
+    rarity: legendary
+    type: 秘法
+  - name: battle_hardened_body
+    name_c: 百戰之軀
+    rarity: legendary
+    type: 秘法
+  - name: speed_duel
+    name_c: 極速對決
+    rarity: epic
+    type: 秘法
+  - name: critical_mastery
+    name_c: 會心精通
+    rarity: epic
+    type: 秘法
+  - name: life_potential
+    name_c: 生命潛能
+    rarity: rare
+    type: 秘法

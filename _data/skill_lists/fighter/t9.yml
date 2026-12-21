@@ -1,0 +1,51 @@
+class: 鬥士
+class_level: 九轉
+skills:
+  - name: crimson_lotus_sever
+    name_c: 紅蓮斷
+    rarity: legendary
+    type: 戰技
+  - name: thousand_blade_rain
+    name_c: 千鋒劍雨
+    rarity: legendary
+    type: 戰技
+  - name: death_soul_resonance
+    name_c: 死魂共鳴
+    rarity: legendary
+    type: 秘法
+  - name: battle_hardened_endurance
+    name_c: 歷戰續行
+    rarity: legendary
+    type: 秘法
+  - name: dark_night_soul_cleave
+    name_c: 冥夜斷魄
+    rarity: epic
+    type: 戰技
+  - name: sky_skimming_flurry
+    name_c: 掠空連斬
+    rarity: epic
+    type: 戰技
+  - name: gale_guard_stance
+    name_c: 馭風守勢
+    rarity: epic
+    type: 秘法
+  - name: bastion_ward_armor
+    name_c: 守御之甲
+    rarity: epic
+    type: 秘法
+  - name: twin_gale_falling_edge
+    name_c: 雙風落刃
+    rarity: rare
+    type: 戰技
+  - name: styx_river_pull
+    name_c: 冥河牽引
+    rarity: rare
+    type: 戰技
+  - name: tempered_blade_quench
+    name_c: 礪刃淬火
+    rarity: rare
+    type: 秘法
+  - name: sword_momentum_amass
+    name_c: 劍勢積蘊
+    rarity: rare
+    type: 秘法

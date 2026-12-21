@@ -1,0 +1,51 @@
+class: 術士
+class_level: 七轉
+skills:
+  - name: raging_storm_feather
+    name_c: 狂嵐烈羽
+    rarity: legendary
+    type: 戰技
+  - name: thunder_lightning_net
+    name_c: 驚雷電網
+    rarity: legendary
+    type: 戰技
+  - name: wildfire_flames
+    name_c: 燎原之焰
+    rarity: epic
+    type: 戰技
+  - name: void_light_surge
+    name_c: 虛空光瀾
+    rarity: epic
+    type: 戰技
+  - name: frost_ice_shatter
+    name_c: 冰寒霜破
+    rarity: rare
+    type: 戰技
+  - name: reverse_cyclone_strike
+    name_c: 逆旋風襲
+    rarity: rare
+    type: 戰技
+  - name: frost_cold_dark_surge
+    name_c: 霜寒暗湧
+    rarity: legendary
+    type: 秘法
+  - name: reborn_in_flames
+    name_c: 浴火重生
+    rarity: legendary
+    type: 秘法
+  - name: void_wind_surge
+    name_c: 虛空風湧
+    rarity: epic
+    type: 秘法
+  - name: arcane_rune_merge
+    name_c: 魔紋通合
+    rarity: epic
+    type: 秘法
+  - name: scorching_fire_resonance
+    name_c: 灼火共鳴
+    rarity: rare
+    type: 秘法
+  - name: fierce_wind_mark
+    name_c: 烈風之痕
+    rarity: rare
+    type: 秘法

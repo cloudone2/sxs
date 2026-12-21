@@ -1,0 +1,51 @@
+class: 鬥士
+class_level: 四轉
+skills:
+  - name: soul_devouring_pierce
+    name_c: 噬魂貫穿
+    rarity: legendary
+    type: 戰技
+  - name: flowing_blade_fire_dance
+    name_c: 流刃火舞
+    rarity: legendary
+    type: 戰技
+  - name: instant_flame_assault
+    name_c: 瞬炎突襲
+    rarity: epic
+    type: 戰技
+  - name: sword_wind_chaos
+    name_c: 劍風亂舞
+    rarity: epic
+    type: 戰技
+  - name: fear_shadow
+    name_c: 恐懼黯影
+    rarity: rare
+    type: 戰技
+  - name: hellfire_doom
+    name_c: 業火絕命
+    rarity: rare
+    type: 戰技
+  - name: assault_armor_break
+    name_c: 強襲破甲
+    rarity: legendary
+    type: 秘法
+  - name: battle_blade_feather
+    name_c: 戰刃飛翎
+    rarity: legendary
+    type: 秘法
+  - name: tactical_response
+    name_c: 戰術應變
+    rarity: epic
+    type: 秘法
+  - name: soul_breaking_blade
+    name_c: 破魂絕刃
+    rarity: epic
+    type: 秘法
+  - name: blazing_aura
+    name_c: 烈焰氣勢
+    rarity: rare
+    type: 秘法
+  - name: vanguard_fighting_spirit
+    name_c: 陷陣鬥魂
+    rarity: rare
+    type: 秘法

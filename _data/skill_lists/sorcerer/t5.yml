@@ -1,0 +1,51 @@
+class: 術士
+class_level: 五轉
+skills:
+  - name: burst_spirit
+    name_c: 爆裂之靈
+    rarity: legendary
+    type: 戰技
+  - name: crimson_cyclone
+    name_c: 深紅旋風
+    rarity: legendary
+    type: 戰技
+  - name: hundred_light_burst
+    name_c: 百裂光爆
+    rarity: epic
+    type: 戰技
+  - name: storm_fantasy
+    name_c: 風暴狂想
+    rarity: epic
+    type: 戰技
+  - name: double_gale
+    name_c: 雙重烈風
+    rarity: rare
+    type: 戰技
+  - name: ice_thorn
+    name_c: 冰魄棘刺
+    rarity: rare
+    type: 戰技
+  - name: light_blink
+    name_c: 光輝折躍
+    rarity: legendary
+    type: 秘法
+  - name: life_rhythm
+    name_c: 生命之律
+    rarity: legendary
+    type: 秘法
+  - name: thunder_mark
+    name_c: 雷光刻印
+    rarity: epic
+    type: 秘法
+  - name: ice_spirit_shield
+    name_c: 冰徹靈護
+    rarity: epic
+    type: 秘法
+  - name: thunder_judgment
+    name_c: 天雷裁決
+    rarity: rare
+    type: 秘法
+  - name: fire_master
+    name_c: 燧火主宰
+    rarity: rare
+    type: 秘法

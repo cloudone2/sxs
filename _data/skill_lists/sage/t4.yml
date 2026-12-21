@@ -1,0 +1,51 @@
+class: 賢者
+class_level: 四轉
+skills:
+  - name: summon_rock_emperor
+    name_c: 喚靈·岩帝
+    rarity: legendary
+    type: 戰技
+  - name: mirror_substitute
+    name_c: 映射替身
+    rarity: legendary
+    type: 戰技
+  - name: heaven_restoring_rain
+    name_c: 回天雨滴
+    rarity: epic
+    type: 戰技
+  - name: dark_star_burst
+    name_c: 黯星爆裂
+    rarity: epic
+    type: 戰技
+  - name: chaos_curse
+    name_c: 混沌咒文
+    rarity: rare
+    type: 戰技
+  - name: spirit_shelter
+    name_c: 靈能庇護
+    rarity: rare
+    type: 戰技
+  - name: phantom_light_strategy
+    name_c: 幻光秘策
+    rarity: legendary
+    type: 秘法
+  - name: true_word_blessing
+    name_c: 真言祝福
+    rarity: legendary
+    type: 秘法
+  - name: spirit_contract_resonance
+    name_c: 靈契共鳴
+    rarity: epic
+    type: 秘法
+  - name: dark_star_descent
+    name_c: 暗星降臨
+    rarity: epic
+    type: 秘法
+  - name: mutation_effect
+    name_c: 異化效應
+    rarity: rare
+    type: 秘法
+  - name: spirit_contract_healing
+    name_c: 靈契療癒
+    rarity: rare
+    type: 秘法

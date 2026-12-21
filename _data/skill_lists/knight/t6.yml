@@ -1,0 +1,51 @@
+class: 騎士
+class_level: 六轉
+skills:
+  - name: radiant_spirit_blade
+    name_c: 耀光靈刃
+    rarity: legendary
+    type: 戰技
+  - name: vast_wave_spiral_dance
+    name_c: 滄瀾漩舞
+    rarity: legendary
+    type: 戰技
+  - name: sky_dome_shield_charge
+    name_c: 天穹盾衝
+    rarity: epic
+    type: 戰技
+  - name: dual_radiance_holy_shield
+    name_c: 雙耀聖盾
+    rarity: epic
+    type: 戰技
+  - name: holy_prism_armor
+    name_c: 神聖棱甲
+    rarity: rare
+    type: 戰技
+  - name: phantom_flow_return
+    name_c: 幻流歸引
+    rarity: rare
+    type: 戰技
+  - name: punishment_force
+    name_c: 懲戒之力
+    rarity: legendary
+    type: 秘法
+  - name: cold_binding_breath
+    name_c: 寒縛之息
+    rarity: legendary
+    type: 秘法
+  - name: sky_dome_condensed_radiance
+    name_c: 天穹凝輝
+    rarity: epic
+    type: 秘法
+  - name: tidal_holy_seal
+    name_c: 潮汐聖印
+    rarity: epic
+    type: 秘法
+  - name: heavenly_light_holy_blessing
+    name_c: 天光聖佑
+    rarity: rare
+    type: 秘法
+  - name: iron_defense_body
+    name_c: 鐵禦之身
+    rarity: rare
+    type: 秘法

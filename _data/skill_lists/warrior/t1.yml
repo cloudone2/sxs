@@ -1,0 +1,107 @@
+class: 戰士
+class_level: 一轉
+skills:
+  - name: super_strike
+    name_c: 超重擊
+    rarity: legendary
+    type: 戰技
+  - name: lion_combo
+    name_c: 獅子連斬
+    rarity: legendary
+    type: 戰技
+  - name: whirlwind_slash
+    name_c: 旋風斬
+    rarity: legendary
+    type: 戰技
+  - name: mountain_crusher
+    name_c: 崩山
+    rarity: legendary
+    type: 戰技
+  - name: wind_blade_slash
+    name_c: 風刃斬
+    rarity: epic
+    type: 戰技
+  - name: four_direction_slash
+    name_c: 四方斬
+    rarity: epic
+    type: 戰技
+  - name: arc_spirit_shield
+    name_c: 弧光靈盾
+    rarity: epic
+    type: 戰技
+  - name: fighting_spirit_boiling
+    name_c: 戰意沸騰
+    rarity: epic
+    type: 戰技
+  - name: phantom_ambush
+    name_c: 幻影奇襲
+    rarity: epic
+    type: 戰技
+  - name: slash
+    name_c: 斬擊
+    rarity: rare
+    type: 戰技
+  - name: jump_cleave
+    name_c: 跳劈
+    rarity: rare
+    type: 戰技
+  - name: pull
+    name_c: 牽引
+    rarity: rare
+    type: 戰技
+  - name: falling_wind_impact
+    name_c: 墮風衝擊
+    rarity: rare
+    type: 戰技
+  - name: insight_eye
+    name_c: 洞悉心眼
+    rarity: legendary
+    type: 秘法
+  - name: counter_sword
+    name_c: 反擊之劍
+    rarity: legendary
+    type: 秘法
+  - name: wailing_blade
+    name_c: 悲鳴之刃
+    rarity: legendary
+    type: 秘法
+  - name: iron_fortress
+    name_c: 金湯鐵壁
+    rarity: legendary
+    type: 秘法
+  - name: blocking_awareness
+    name_c: 格擋意識
+    rarity: epic
+    type: 秘法
+  - name: strength_faith
+    name_c: 力量信仰
+    rarity: epic
+    type: 秘法
+  - name: pure_heart_armor
+    name_c: 淨心護甲
+    rarity: epic
+    type: 秘法
+  - name: desperate_frenzy
+    name_c: 絕境狂飆
+    rarity: epic
+    type: 秘法
+  - name: protective_crystal_armor
+    name_c: 護身晶鎧
+    rarity: rare
+    type: 秘法
+  - name: life_blessing
+    name_c: 生命祝福
+    rarity: rare
+    type: 秘法
+  - name: cat_dance_step
+    name_c: 貓舞步
+    rarity: rare
+    type: 秘法
+  - name: battle_soul
+    name_c: 戰鬥之魂
+    rarity: rare
+    type: 秘法
+  - name: sword_wind_swirl
+    name_c: 劍風繚繞
+    rarity: rare
+    type: 秘法

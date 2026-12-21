@@ -1,0 +1,51 @@
+class: 術士
+class_level: 九轉
+skills:
+  - name: phantom_light_prism
+    name_c: 幻光稜鏡
+    rarity: legendary
+    type: 戰技
+  - name: blazing_flame_breath
+    name_c: 熾焰吐息
+    rarity: legendary
+    type: 戰技
+  - name: wind_rift_scar
+    name_c: 風裂之痕
+    rarity: legendary
+    type: 秘法
+  - name: floating_light_aegis
+    name_c: 浮光之護
+    rarity: legendary
+    type: 秘法
+  - name: searing_light_focus
+    name_c: 灼光聚焦
+    rarity: epic
+    type: 戰技
+  - name: gale_force_field
+    name_c: 風之力場
+    rarity: epic
+    type: 戰技
+  - name: tricolor_rainbow_light
+    name_c: 三色虹光
+    rarity: epic
+    type: 秘法
+  - name: shackles_of_time
+    name_c: 時之枷鎖
+    rarity: epic
+    type: 秘法
+  - name: tempest_wild_dance
+    name_c: 疾風亂舞
+    rarity: rare
+    type: 戰技
+  - name: aqua_curtain_blossom
+    name_c: 水幕天華
+    rarity: rare
+    type: 戰技
+  - name: radiant_light_spread
+    name_c: 輝光蔓延
+    rarity: rare
+    type: 秘法
+  - name: frozen_heart_core
+    name_c: 冰封之心
+    rarity: rare
+    type: 秘法

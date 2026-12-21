@@ -1,0 +1,51 @@
+class: 術士
+class_level: 六轉
+skills:
+  - name: split_sky_wind_wheel
+    name_c: 裂空風輪
+    rarity: legendary
+    type: 戰技
+  - name: heavenly_judgment_thunder
+    name_c: 天譴神雷
+    rarity: legendary
+    type: 戰技
+  - name: extreme_cold_ice_spike
+    name_c: 極寒冰刺
+    rarity: epic
+    type: 戰技
+  - name: scorching_dark_fire
+    name_c: 灼燃暗火
+    rarity: epic
+    type: 戰技
+  - name: source_water_explosion
+    name_c: 源水爆裂
+    rarity: rare
+    type: 戰技
+  - name: gather_flame_explosion
+    name_c: 聚炎爆裂
+    rarity: rare
+    type: 戰技
+  - name: torrent_water_force
+    name_c: 激流水勢
+    rarity: legendary
+    type: 秘法
+  - name: spirit_fire_explosion
+    name_c: 靈火爆破
+    rarity: legendary
+    type: 秘法
+  - name: accumulate_tidal_surge
+    name_c: 蓄流潮湧
+    rarity: epic
+    type: 秘法
+  - name: fierce_storm_strength
+    name_c: 狂嵐風勁
+    rarity: epic
+    type: 秘法
+  - name: myriad_magic_rune
+    name_c: 萬象魔紋
+    rarity: rare
+    type: 秘法
+  - name: radiant_convergence
+    name_c: 光耀聚變
+    rarity: rare
+    type: 秘法

@@ -1,0 +1,51 @@
+class: 賢者
+class_level: 九轉
+skills:
+  - name: gloom_spread
+    name_c: 幽暗蔓延
+    rarity: legendary
+    type: 戰技
+  - name: polar_night_oblivion
+    name_c: 極夜湮沒
+    rarity: legendary
+    type: 戰技
+  - name: undying_covenant
+    name_c: 不滅契約
+    rarity: legendary
+    type: 秘法
+  - name: dawnlight_blessing
+    name_c: 啟明祝福
+    rarity: legendary
+    type: 秘法
+  - name: enfeebling_dark_tide
+    name_c: 衰弱暗潮
+    rarity: epic
+    type: 戰技
+  - name: void_dark_surge
+    name_c: 虛空暗湧
+    rarity: epic
+    type: 戰技
+  - name: spirit_pact_synergy
+    name_c: 靈契協同
+    rarity: epic
+    type: 秘法
+  - name: equilibrium_shift_ritual
+    name_c: 衡轉秘儀
+    rarity: epic
+    type: 秘法
+  - name: summon_blazing_ape
+    name_c: "喚靈:熾焰猩"
+    rarity: rare
+    type: 戰技
+  - name: scar_mark_hunt
+    name_c: 刻痕追獵
+    rarity: rare
+    type: 戰技
+  - name: agony_tremor
+    name_c: 苦痛震顫
+    rarity: rare
+    type: 秘法
+  - name: eternal_night_nexus
+    name_c: 永夜樞機
+    rarity: rare
+    type: 秘法

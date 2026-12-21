@@ -296,6 +296,7 @@ title: 技能升級計算器
 <script>
   window.skillsCalculatorData = {
     raw: {{ site.data.skills | jsonify }},
+    skillLists: {{ site.data.skill_lists | jsonify }},
     config: {{ site.data.calculators_config.skills | jsonify }}
   };
 </script>

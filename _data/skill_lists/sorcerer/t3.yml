@@ -1,0 +1,43 @@
+class: 術士
+class_level: 三轉
+skills:
+  - name: god_fury_thunder
+    name_c: 天神怒雷
+    rarity: legendary
+    type: 戰技
+  - name: hurricane_roar
+    name_c: 飓风怒号
+    rarity: legendary
+    type: 戰技
+  - name: meteor_fire_fall
+    name_c: 流星火陨
+    rarity: epic
+    type: 戰技
+  - name: explosive_flame_art
+    name_c: 爆炎术
+    rarity: epic
+    type: 戰技
+  - name: water_cloud_vortex
+    name_c: 水云漩涡
+    rarity: rare
+    type: 戰技
+  - name: quick_cast
+    name_c: 快速咏唱
+    rarity: legendary
+    type: 秘法
+  - name: ice_guard
+    name_c: 寒冰守护
+    rarity: legendary
+    type: 秘法
+  - name: light_energy_burn
+    name_c: 光能灼射
+    rarity: epic
+    type: 秘法
+  - name: light_incarnation
+    name_c: 光明化身
+    rarity: rare
+    type: 秘法
+  - name: resist_wind
+    name_c: 抗拒之风
+    rarity: rare
+    type: 秘法

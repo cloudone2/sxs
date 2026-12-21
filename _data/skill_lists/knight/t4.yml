@@ -1,0 +1,51 @@
+class: 騎士
+class_level: 四轉
+skills:
+  - name: water_dance_blade
+    name_c: 水舞流刃
+    rarity: legendary
+    type: 戰技
+  - name: heavenly_light_blade
+    name_c: 天光幻刃
+    rarity: legendary
+    type: 戰技
+  - name: light_sword_formation
+    name_c: 光明劍陣
+    rarity: epic
+    type: 戰技
+  - name: shocking_fury_tide
+    name_c: 震盪怒潮
+    rarity: epic
+    type: 戰技
+  - name: restraint_harass
+    name_c: 牽制襲擾
+    rarity: rare
+    type: 戰技
+  - name: vortex_rage
+    name_c: 渦流怒濤
+    rarity: rare
+    type: 戰技
+  - name: protection_oath
+    name_c: 庇護之誓
+    rarity: legendary
+    type: 秘法
+  - name: extreme_cold_aura
+    name_c: 極寒氣場
+    rarity: legendary
+    type: 秘法
+  - name: cold_gleam
+    name_c: 冷冽寒芒
+    rarity: epic
+    type: 秘法
+  - name: life_soul_guard
+    name_c: 命魂守護
+    rarity: epic
+    type: 秘法
+  - name: steel_conviction
+    name_c: 鋼鐵信念
+    rarity: rare
+    type: 秘法
+  - name: holy_spirit_blessing
+    name_c: 聖靈加護
+    rarity: rare
+    type: 秘法

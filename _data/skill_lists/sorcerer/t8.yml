@@ -1,0 +1,51 @@
+class: 術士
+class_level: 八轉
+skills:
+  - name: cinder_annihilation_blaze
+    name_c: 燼滅烈火
+    rarity: legendary
+    type: 戰技
+  - name: radiant_pulse
+    name_c: 輝光脈衝
+    rarity: legendary
+    type: 戰技
+  - name: liquefied_form
+    name_c: 液化身軀
+    rarity: legendary
+    type: 秘法
+  - name: repelling_gale
+    name_c: 斥退之風
+    rarity: legendary
+    type: 秘法
+  - name: frostbind_ring
+    name_c: 霜縛之環
+    rarity: epic
+    type: 戰技
+  - name: capricious_wind_blade
+    name_c: 無常風刃
+    rarity: epic
+    type: 戰技
+  - name: frostflow_covenant
+    name_c: 霜流之契
+    rarity: epic
+    type: 秘法
+  - name: cinderland_territory
+    name_c: 燼土疆域
+    rarity: epic
+    type: 秘法
+  - name: bitter_winter_frost_strike
+    name_c: 凜冬霜襲
+    rarity: rare
+    type: 戰技
+  - name: scorched_earth_hellflame
+    name_c: 焦土獄焰
+    rarity: rare
+    type: 戰技
+  - name: flame_domain_ward
+    name_c: 炎域守護
+    rarity: rare
+    type: 秘法
+  - name: shadow_chasing_light_verdict
+    name_c: 影逐光罰
+    rarity: rare
+    type: 秘法

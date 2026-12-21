@@ -1,0 +1,51 @@
+class: 騎士
+class_level: 七轉
+skills:
+  - name: hundred_battle_edge
+    name_c: 百戰之鋒
+    rarity: legendary
+    type: 戰技
+  - name: charged_light_roar
+    name_c: 蓄能光嘯
+    rarity: legendary
+    type: 戰技
+  - name: counter_stance
+    name_c: 反打勢
+    rarity: epic
+    type: 戰技
+  - name: charged_slash
+    name_c: 蓄能斬
+    rarity: epic
+    type: 戰技
+  - name: wild_dance_strike
+    name_c: 亂舞擊
+    rarity: rare
+    type: 戰技
+  - name: frost_condensed_guard
+    name_c: 凝霜守護
+    rarity: rare
+    type: 戰技
+  - name: holy_covenant_guard
+    name_c: 聖約守護
+    rarity: legendary
+    type: 秘法
+  - name: frost_domain
+    name_c: 冰霜領域
+    rarity: legendary
+    type: 秘法
+  - name: defensive_stance
+    name_c: 守御之勢
+    rarity: epic
+    type: 秘法
+  - name: energy_circulation
+    name_c: 能量流轉
+    rarity: epic
+    type: 秘法
+  - name: united_iron_wall
+    name_c: 同心鐵壁
+    rarity: rare
+    type: 秘法
+  - name: divine_steadfast_body
+    name_c: 神固之軀
+    rarity: rare
+    type: 秘法
