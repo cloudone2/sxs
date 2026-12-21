@@ -119,3 +119,24 @@ tiers:
   - start: 23120
     increment: 280
     index: 30
+  - start: 25380
+    increment: 300
+    index: 31
+  - start: 27800
+    increment: 320
+    index: 32
+  - start: 30380
+    increment: 340
+    index: 33
+  - start: 33120
+    increment: 360
+    index: 34
+  - start: 36020
+    increment: 380
+    index: 35
+  - start: 39080
+    increment: 400
+    index: 36
+  - start: 42300
+    increment: 420
+    index: 37
